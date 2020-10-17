@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "257403859243",
+    "firebase_url": "https://bloodbucket-70168.firebaseio.com",
+    "project_id": "bloodbucket-70168",
+    "storage_bucket": "bloodbucket-70168.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:257403859243:android:c0870fe4f3099d58bc956e",
+        "android_client_info": {
+          "package_name": "com.example.bloodbucket"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "257403859243-j4s5t0ted8bs0bvj4vg5me0ascpbp1c8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyzEv0dtODYeJ3NIzbaKBDmFhInPNo8kE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "257403859243-j4s5t0ted8bs0bvj4vg5me0ascpbp1c8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

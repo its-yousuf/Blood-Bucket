@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".fragments.SignupFragment">
+
+    <ScrollView
+        android:id="@+id/mainSV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/loginTV"
+                android:layout_centerHorizontal="true"
+                android:text="@string/account_login_text"
+                android:layout_alignParentTop="true"
+                android:layout_marginBottom="@dimen/dimen2pt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/loginFAB"
+                android:layout_width="wrap_content"
+                android:src="@drawable/ic_arrow_up"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_below="@id/loginTV"
+                app:fabSize="normal"/>
+
+            <View
+                android:layout_below="@id/loginFAB"
+                android:layout_margin="@dimen/dimen2pt"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dimen1dp"
+                android:background="@color/colorGray"/>
+
+            <ImageView
+                android:id="@+id/profileImageIV"
+                android:layout_below="@id/loginFAB"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/dimen15pt"
+                android:layout_marginBottom="@dimen/dimen10pt"
+                android:src="@drawable/ic_person_add"
+                android:scaleType="fitXY"
+                android:background="@drawable/round_image"
+                android:layout_width="@dimen/size_profile_image"
+                android:layout_height="@dimen/size_profile_image"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/fullNameTIL"
+                android:layout_below="@id/profileImageIV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:startIconDrawable="@drawable/ic_person"
+                style="@style/InfoStyleTIL"
+                android:hint="@string/full_name_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/fullNameTIET"
+                    android:inputType="text"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/emailTIL"
+                android:layout_below="@id/fullNameTIL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/InfoStyleTIL"
+                app:startIconDrawable="@drawable/ic_email"
+                android:hint="@string/email_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/emailTIET"
+                    android:inputType="textEmailAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/numberTIL"
+                android:layout_below="@id/emailTIL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/InfoStyleTIL"
+                app:startIconDrawable="@drawable/ic_phone"
+                android:hint="@string/number_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/numberTIET"
+                    android:inputType="number"
+                    android:maxLength="11"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addressTIL"
+                android:layout_below="@id/numberTIL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/InfoStyleTIL"
+                app:startIconDrawable="@drawable/ic_home"
+                android:hint="@string/address_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/addressTIET"
+                    android:inputType="text"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/bloodTypeTIL"
+                android:layout_below="@id/addressTIL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:startIconDrawable="@drawable/ic_blood"
+                style="@style/DropdownStyleTIL"
+                android:hint="@string/blood_type_hint">
+
+                <AutoCompleteTextView
+                    android:id="@+id/bloodTypeACTV"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:cursorVisible="false"
+                    android:inputType="none" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/signupFAB"
+                android:layout_below="@id/bloodTypeTIL"
+                android:layout_centerHorizontal="true"
+                android:layout_width="wrap_content"
+                android:layout_margin="@dimen/dimen5pt"
+                android:src="@drawable/ic_arrow_right"
+                android:layout_height="wrap_content"
+                app:fabSize="normal"/>
+
+        </RelativeLayout>
+
+    </ScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/addPhotoFAB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_add"
+        app:layout_anchor="@id/profileImageIV"
+        app:layout_anchorGravity="bottom|center"
+        app:fabSize="mini"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

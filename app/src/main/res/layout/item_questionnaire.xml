@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/questionTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAlignment="textStart"
+        android:layout_marginTop="5pt"
+        android:layout_marginLeft="5pt"
+        android:layout_marginRight="5pt"/>
+
+    <RadioGroup
+        android:id="@+id/optionRG"
+        android:layout_below="@id/questionTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/noRB"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="5pt"
+            android:text="@string/no_text"/>
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/yesRB"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="5pt"
+            android:text="@string/yes_text"/>
+
+    </RadioGroup>
+
+</RelativeLayout>
