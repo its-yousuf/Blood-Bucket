@@ -260,7 +260,8 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
         } else if (!utilityClass.isEmailAddressValid(email)) {
             utilityClass.enableEditTextError(emailTIL, "Invalid email address");
             utilityClass.animateView(emailTIL);
-        } else if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled()) {
+        } else if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled()
+                && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled()) {
             Toast.makeText(activity, "Working.", Toast.LENGTH_SHORT).show();
         }
     }
