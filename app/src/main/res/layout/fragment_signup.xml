@@ -65,6 +65,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/fullNameTIET"
                     android:inputType="text"
+                    android:digits="@string/text_restriction"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
@@ -161,6 +162,6 @@
         android:src="@drawable/ic_add"
         app:layout_anchor="@id/profileImageIV"
         app:layout_anchorGravity="bottom|center"
-        app:fabSize="mini"/>
+        app:fabCustomSize="30dp"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

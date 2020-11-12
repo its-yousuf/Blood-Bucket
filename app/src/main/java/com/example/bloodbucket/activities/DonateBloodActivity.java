@@ -3,14 +3,17 @@ package com.example.bloodbucket.activities;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.bloodbucket.R;
@@ -29,6 +32,7 @@ public class DonateBloodActivity extends AppCompatActivity {
     // Donate Blood UI
     private AutoCompleteTextView genderACTV;
     private RecyclerView questionnaireRV;
+    private NestedScrollView mainSV;
     // Data variables
     private List<String> genderList;
     private List<String> questionList;
@@ -47,6 +51,9 @@ public class DonateBloodActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.toolbar);
         toolbarTitleTV = findViewById(R.id.toolbarTitleTV);
         // Donate Blood UI
+        mainSV = findViewById(R.id.mainSV);
+//        mainSV.fullScroll(View.FOCUS_DOWN);
+//        mainSV.setSmoothScrollingEnabled(false);
         genderACTV = findViewById(R.id.genderACTV);
         questionnaireRV = findViewById(R.id.questionnaireRV);
         questionnaireRV.setHasFixedSize(true);

@@ -77,7 +77,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String number = numberTIET.getText().toString().trim();
                 if (!utilityClass.checkIsNullOrEmpty(number)) {
-                    utilityClass.disableEditTextError(numberTIL);
+                    utilityClass.disableTILError(numberTIL);
                 }
             }
 
@@ -104,13 +104,13 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     private void validateFields() {
         String number = numberTIET.getText().toString().trim();
         if (utilityClass.checkIsNullOrEmpty(number)) {
-            utilityClass.enableEditTextError(numberTIL, "Please enter your Number");
+            utilityClass.enableTILError(numberTIL, "Please enter your Number");
             utilityClass.animateView(numberTIL);
         } else if (number.length() < 11) {
-            utilityClass.enableEditTextError(numberTIL, "Your number should contain '11' digits");
+            utilityClass.enableTILError(numberTIL, "Your number should contain '11' digits");
             utilityClass.animateView(numberTIL);
         } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
-            utilityClass.enableEditTextError(numberTIL, "Your number should start from '03'");
+            utilityClass.enableTILError(numberTIL, "Your number should start from '03'");
             utilityClass.animateView(numberTIL);
         } else if (!numberTIL.isErrorEnabled()) {
             Toast.makeText(activity, "Working.", Toast.LENGTH_SHORT).show();

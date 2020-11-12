@@ -14,7 +14,10 @@ import android.view.inputmethod.InputMethodManager;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.bloodbucket.R;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.List;
 
 import static android.content.Context.INPUT_METHOD_SERVICE;
 import static android.content.Context.MODE_PRIVATE;
@@ -62,12 +65,13 @@ public class UtilityClass {
         return sharedPreferences.getString("token", null);
     }
 
-    public void enableEditTextError(TextInputLayout view, String errorMsg){
+    public void enableTILError(TextInputLayout view, String errorMsg){
         view.setErrorEnabled(true);
         view.setError(errorMsg);
+        animateView(view);
     }
 
-    public void disableEditTextError(TextInputLayout view){
+    public void disableTILError(TextInputLayout view){
         view.setErrorEnabled(false);
     }
 
@@ -86,9 +90,19 @@ public class UtilityClass {
     }
 
     public boolean checkIsNullOrEmpty(String value) {
-        if (value.isEmpty() || value.equals("")){
+        if (value == null || value.isEmpty() || value.equals("")){
             return true;
         } else {
+            return false;
+        }
+    }
+
+    public boolean validateField(TextInputEditText textInputEditText, TextInputLayout textInputLayout, String msgTIL) {
+        if (checkIsNullOrEmpty(textInputEditText.getText().toString().trim())) {
+            enableTILError(textInputLayout, msgTIL);
+            return true;
+        } else {
+            disableTILError(textInputLayout);
             return false;
         }
     }

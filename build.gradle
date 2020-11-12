@@ -16,9 +16,8 @@ allprojects {
     repositories {
         google()
         jcenter()
-        maven{
-            url "https://dl.bintray.com/infideap2/Drawer-Behavior"
-        }
+        maven{ url "https://dl.bintray.com/infideap2/Drawer-Behavior" }
+        maven { url "https://jitpack.io" }
     }
 }
 
