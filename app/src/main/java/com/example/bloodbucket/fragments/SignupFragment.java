@@ -1,14 +1,24 @@
 package com.example.bloodbucket.fragments;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,37 +33,54 @@ import com.example.bloodbucket.R;
 import com.example.bloodbucket.models.UserModel;
 import com.example.bloodbucket.models.UtilityClass;
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
-public class SignupFragment extends Fragment implements View.OnClickListener {
+import pl.aprilapps.easyphotopicker.ChooserType;
+import pl.aprilapps.easyphotopicker.DefaultCallback;
+import pl.aprilapps.easyphotopicker.EasyImage;
+import pl.aprilapps.easyphotopicker.MediaFile;
+import pl.aprilapps.easyphotopicker.MediaSource;
+
+public class SignupFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
     private static final String TAG = "SignupFragment";
     private Activity activity;
+    private Fragment fragment;
     private UtilityClass utilityClass;
     // Toolbar UI
     private TextView toolbarTitleTV;
     // Signup UI
-    private FloatingActionButton signupFAB, loginFAB;
+    private FloatingActionButton signupFAB, loginFAB, addPhotoFAB;
     private ImageView profileImageIV;
     private TextInputLayout fullNameTIL, numberTIL, emailTIL, addressTIL, bloodTypeTIL;
     private TextInputEditText fullNameTIET, numberTIET, emailTIET, addressTIET;
     private AutoCompleteTextView bloodACTV;
     // Data variables
     private List<String> bloodTypeList;
-    private int bloodTypePosition;
+    private int bloodTypePosition = -1;
+    // Image variable
+    private EasyImage easyImage;
+    // Firebase variable
+    private FirebaseFirestore firebaseDB;
+    private StorageReference firebaseST;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -70,6 +97,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
 
     private void bindViews(View view) {
         activity = getActivity();
+        fragment = this;
         utilityClass = new UtilityClass(activity);
         // Toolbar UI
         toolbarTitleTV = activity.findViewById(R.id.toolbarTitleTV);
@@ -77,6 +105,8 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
         // Signup UI
         profileImageIV = view.findViewById(R.id.profileImageIV);
         profileImageIV.setClipToOutline(true);
+        profileImageIV.setImageResource(R.drawable.ic_person_add);
+        profileImageIV.setTag(R.drawable.ic_person_add);
         fullNameTIL = view.findViewById(R.id.fullNameTIL);
         numberTIL = view.findViewById(R.id.numberTIL);
         emailTIL = view.findViewById(R.id.emailTIL);
@@ -90,6 +120,12 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
         bloodACTV.setInputType(InputType.TYPE_NULL);
         signupFAB = view.findViewById(R.id.signupFAB);
         loginFAB = view.findViewById(R.id.loginFAB);
+        addPhotoFAB = view.findViewById(R.id.addPhotoFAB);
+        // Image variable
+        easyImage = new EasyImage.Builder(activity).allowMultiple(false).setChooserTitle("Pick media").setChooserType(ChooserType.CAMERA_AND_GALLERY).build();
+        // Firebase variable
+        firebaseDB = FirebaseFirestore.getInstance();
+        firebaseST = FirebaseStorage.getInstance().getReference();
 
         bindListeners();
     }
@@ -97,12 +133,19 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
     private void bindListeners() {
         signupFAB.setOnClickListener(this);
         loginFAB.setOnClickListener(this);
+        addPhotoFAB.setOnClickListener(this);
         bloodACTV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 bloodTypePosition = position;
+                utilityClass.disableTILError(bloodTypeTIL);
             }
         });
+        fullNameTIET.setOnFocusChangeListener(this);
+        numberTIET.setOnFocusChangeListener(this);
+        emailTIET.setOnFocusChangeListener(this);
+        addressTIET.setOnFocusChangeListener(this);
+        bloodACTV.setOnFocusChangeListener(this);
 
         setUpBloodDropdownMenu();
     }
@@ -132,10 +175,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String fullName = fullNameTIET.getText().toString().trim();
-                if (!utilityClass.checkIsNullOrEmpty(fullName)) {
-                    utilityClass.disableEditTextError(fullNameTIL);
-                }
+//                String fullName = fullNameTIET.getText().toString().trim();
+//                if (!utilityClass.checkIsNullOrEmpty(fullName)) {
+//                    utilityClass.disableTILError(fullNameTIL);
+//                }
+                utilityClass.validateField(fullNameTIET, fullNameTIL, null);
             }
 
             @Override
@@ -152,10 +196,12 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String number = numberTIET.getText().toString().trim();
-                if (!utilityClass.checkIsNullOrEmpty(number)) {
-                    utilityClass.disableEditTextError(numberTIL);
-                }
+//                String number = numberTIET.getText().toString().trim();
+//                if (!utilityClass.checkIsNullOrEmpty(number)) {
+//                    utilityClass.disableTILError(numberTIL);
+//                }
+                utilityClass.validateField(numberTIET, numberTIL, null);
+
             }
 
             @Override
@@ -172,10 +218,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String email = emailTIET.getText().toString().trim();
-                if (!utilityClass.checkIsNullOrEmpty(email)) {
-                    utilityClass.disableEditTextError(emailTIL);
-                }
+//                String email = emailTIET.getText().toString().trim();
+//                if (!utilityClass.checkIsNullOrEmpty(email)) {
+//                    utilityClass.disableTILError(emailTIL);
+//                }
+                utilityClass.validateField(emailTIET, emailTIL, null);
             }
 
             @Override
@@ -192,10 +239,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String address = addressTIET.getText().toString().trim();
-                if (!utilityClass.checkIsNullOrEmpty(address)) {
-                    utilityClass.disableEditTextError(addressTIL);
-                }
+//                String address = addressTIET.getText().toString().trim();
+//                if (!utilityClass.checkIsNullOrEmpty(address)) {
+//                    utilityClass.disableTILError(addressTIL);
+//                }
+                utilityClass.validateField(addressTIET, addressTIL, null);
             }
 
             @Override
@@ -216,52 +264,208 @@ public class SignupFragment extends Fragment implements View.OnClickListener {
                     .replace(R.id.fragment_container, new LoginFragment(), "LoginFragment")
 //                    .addToBackStack(null)
                     .commit();
+        } else if (v == addPhotoFAB) {
+            easyImage.openChooser(fragment);
         }
     }
 
+    @SuppressLint("ResourceAsColor")
     private void validateFields() {
-        String fullName = fullNameTIET.getText().toString().trim();
-        String number = numberTIET.getText().toString().trim();
-        String email = emailTIET.getText().toString().trim();
-        String address = addressTIET.getText().toString().trim();
+        Log.e(TAG, "validateFields: " + R.drawable.ic_person_add + " : " + profileImageIV.getTag());
+        if (profileImageIV.getTag().toString().equals(String.valueOf(R.drawable.ic_person_add))) {
+            utilityClass.animateView(profileImageIV);
+            addPhotoFAB.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(activity, android.R.color.holo_red_light)));
+            Toast.makeText(activity, "Please choose/take a picture", Toast.LENGTH_SHORT).show();
+        }
+        utilityClass.validateField(fullNameTIET, fullNameTIL, "Please enter your Full name");
+        utilityClass.validateField(numberTIET, numberTIL, "Please enter your Number");
+        utilityClass.validateField(emailTIET, emailTIL, "Please enter your Email");
+        utilityClass.validateField(addressTIET, addressTIL, "Please enter your Address");
         String bloodType;
         try {
             bloodType = bloodTypeList.get(bloodTypePosition);
         } catch (Exception e) {
             bloodType = null;
         }
-        if (utilityClass.checkIsNullOrEmpty(fullName)
-            || utilityClass.checkIsNullOrEmpty(number)
-            || utilityClass.checkIsNullOrEmpty(email)
-            || utilityClass.checkIsNullOrEmpty(address)
-            || utilityClass.checkIsNullOrEmpty(bloodType)) {
-            if (utilityClass.checkIsNullOrEmpty(fullName)) {
-                utilityClass.enableEditTextError(fullNameTIL, "Please enter your Full name");
-                utilityClass.animateView(fullNameTIL);
-            } if (utilityClass.checkIsNullOrEmpty(number)) {
-                utilityClass.enableEditTextError(numberTIL, "Please enter your Number");
-                utilityClass.animateView(numberTIL);
-            } if (utilityClass.checkIsNullOrEmpty(email)) {
-                utilityClass.enableEditTextError(emailTIL, "Please enter your Email");
-                utilityClass.animateView(emailTIL);
-            }  if (utilityClass.checkIsNullOrEmpty(address)) {
-                utilityClass.enableEditTextError(addressTIL, "Please enter your Address");
-                utilityClass.animateView(addressTIL);
-            }  if (utilityClass.checkIsNullOrEmpty(bloodType)) {
-                utilityClass.enableEditTextError(bloodTypeTIL, "Please select your Blood type");
-                utilityClass.animateView(bloodTypeTIL);
-            }
-        } else if (number.length() < 11) {
-            utilityClass.enableEditTextError(numberTIL, "Your number should contain '11' digits");
-            utilityClass.animateView(numberTIL);
-        } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
-            utilityClass.enableEditTextError(numberTIL, "Your number should start from '03'");
-            utilityClass.animateView(numberTIL);
-        } else if (!utilityClass.isEmailAddressValid(email)) {
-            utilityClass.enableEditTextError(emailTIL, "Invalid email address");
-            utilityClass.animateView(emailTIL);
-        } else if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled()) {
-            Toast.makeText(activity, "Working.", Toast.LENGTH_SHORT).show();
+        if (utilityClass.checkIsNullOrEmpty(bloodType)) {
+            utilityClass.enableTILError(bloodTypeTIL, "Please select your Blood type");
         }
+
+        if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled()) {
+            checkForDuplication();
+        }
+//        String fullName = fullNameTIET.getText().toString().trim();
+//        String number = numberTIET.getText().toString().trim();
+//        String email = emailTIET.getText().toString().trim();
+//        String address = addressTIET.getText().toString().trim();
+//        String bloodType;
+//        try {
+//            bloodType = bloodTypeList.get(bloodTypePosition);
+//        } catch (Exception e) {
+//            bloodType = null;
+//        }
+//        if (utilityClass.checkIsNullOrEmpty(fullName)
+//            || utilityClass.checkIsNullOrEmpty(number)
+//            || utilityClass.checkIsNullOrEmpty(email)
+//            || utilityClass.checkIsNullOrEmpty(address)
+//            || utilityClass.checkIsNullOrEmpty(bloodType)) {
+//            if (utilityClass.checkIsNullOrEmpty(fullName)) {
+//                utilityClass.enableTILError(fullNameTIL, "Please enter your Full name");
+//                utilityClass.animateView(fullNameTIL);
+//            } if (utilityClass.checkIsNullOrEmpty(number)) {
+//                utilityClass.enableTILError(numberTIL, "Please enter your Number");
+//                utilityClass.animateView(numberTIL);
+//            } if (utilityClass.checkIsNullOrEmpty(email)) {
+//                utilityClass.enableTILError(emailTIL, "Please enter your Email");
+//                utilityClass.animateView(emailTIL);
+//            }  if (utilityClass.checkIsNullOrEmpty(address)) {
+//                utilityClass.enableTILError(addressTIL, "Please enter your Address");
+//                utilityClass.animateView(addressTIL);
+//            }  if (utilityClass.checkIsNullOrEmpty(bloodType)) {
+//                utilityClass.enableTILError(bloodTypeTIL, "Please select your Blood type");
+//                utilityClass.animateView(bloodTypeTIL);
+//            }
+//        } else if (number.length() < 11) {
+//            utilityClass.enableTILError(numberTIL, "Your number should contain '11' digits");
+//            utilityClass.animateView(numberTIL);
+//        } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
+//            utilityClass.enableTILError(numberTIL, "Your number should start from '03'");
+//            utilityClass.animateView(numberTIL);
+//        } else if (!utilityClass.isEmailAddressValid(email)) {
+//            utilityClass.enableTILError(emailTIL, "Invalid email address");
+//            utilityClass.animateView(emailTIL);
+//        } else if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled()) {
+//            Toast.makeText(activity, "Working.", Toast.LENGTH_SHORT).show();
+//        }
+    }
+
+    private boolean isOkay = true;
+    private void checkForDuplication() {
+        final String fullName = fullNameTIET.getText().toString().trim();
+        final String number = numberTIET.getText().toString().trim();
+        final String email = emailTIET.getText().toString().trim();
+        final String address = addressTIET.getText().toString().trim();
+        final String bloodType = bloodTypeList.get(bloodTypePosition);;
+        firebaseDB.collection("Users").whereEqualTo("number", number).get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if(task.isSuccessful()){
+                            for(DocumentSnapshot documentSnapshot : task.getResult()){
+                                String fbNumber = documentSnapshot.getString("number");
+                                if(fbNumber.equals(number)) {
+                                    isOkay = false;
+                                    Toast.makeText(activity, "Number already in use", Toast.LENGTH_SHORT).show();
+                                    utilityClass.enableTILError(numberTIL, "Number already in use.");
+                                }
+                            }
+                        }
+                    }
+                });
+        firebaseDB.collection("Users").whereEqualTo("number", email).get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if(task.isSuccessful()){
+                            for(DocumentSnapshot documentSnapshot : task.getResult()){
+                                String fbEmail = documentSnapshot.getString("email");
+                                if(fbEmail.equals(email)) {
+                                    isOkay = false;
+                                    Toast.makeText(activity, "Email already in use", Toast.LENGTH_SHORT).show();
+                                    utilityClass.enableTILError(numberTIL, "Email already in use.");
+                                }
+                            }
+                        }
+                    }
+                });
+
+        if (isOkay) {
+            final String key = FirebaseDatabase.getInstance().getReference().push().getKey();
+            ByteArrayOutputStream byteArray = new ByteArrayOutputStream();
+            ((BitmapDrawable) profileImageIV.getDrawable()).getBitmap().compress(Bitmap.CompressFormat.JPEG, 100, byteArray);
+            final StorageReference imageRef = firebaseST.child("profile_photo_" + key);
+            imageRef.putBytes(byteArray.toByteArray())
+                    .addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
+                            imageRef.getDownloadUrl()
+                                    .addOnCompleteListener(new OnCompleteListener<Uri>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Uri> task) {
+                                            UserModel userModel = new UserModel(
+                                                    task.getResult().toString(),
+                                                    fullName,
+                                                    email,
+                                                    number,
+                                                    address,
+                                                    bloodType
+                                            );
+                                            firebaseDB.collection("Users").document(key).set(userModel)
+                                                    .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                                        @Override
+                                                        public void onSuccess(Void aVoid) {
+                                                            Toast.makeText(activity, "User signed up successfully.", Toast.LENGTH_SHORT).show();
+                                                        }
+                                                    });
+                                        }
+                                    });
+                        }
+                    });
+        }
+    }
+
+    @Override
+    public void onFocusChange(View v, boolean hasFocus) {
+        if (v == fullNameTIET && !hasFocus) {
+            if (!utilityClass.validateField(fullNameTIET, fullNameTIL, "Please enter your Full name")) {
+                String fullName = fullNameTIET.getText().toString().trim();
+                if (fullName.length() < 3) {
+                    utilityClass.enableTILError(fullNameTIL, "Name should contain at least 3 characters");
+                }
+            }
+        } else if (v == numberTIET && !hasFocus) {
+            if (!utilityClass.validateField(numberTIET, numberTIL, "Please enter your Number")) {
+                String number = numberTIET.getText().toString().trim();
+                if (number.length() < 11) {
+                    utilityClass.enableTILError(numberTIL, "Your number should contain '11' digits");
+                } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
+                    utilityClass.enableTILError(numberTIL, "Your number should start from '03'");
+                }
+            }
+        } else if (v == emailTIET && !hasFocus) {
+            if (!utilityClass.validateField(emailTIET, emailTIL, "Please enter your Email")) {
+                String email = emailTIET.getText().toString().trim();
+                if (!utilityClass.isEmailAddressValid(email)) {
+                    utilityClass.enableTILError(emailTIL, "Invalid email address");
+                }
+            }
+        } else if (v == addressTIET && !hasFocus) {
+            utilityClass.validateField(addressTIET, addressTIL, "Please enter your Address");
+        } else if (v == bloodACTV && !hasFocus) {
+            String bloodType;
+            if (bloodTypePosition == -1) {
+                bloodType = null;
+            } else {
+                bloodType = bloodTypeList.get(bloodTypePosition);
+            }
+            if (utilityClass.checkIsNullOrEmpty(bloodType)) {
+                utilityClass.enableTILError(bloodTypeTIL, "Please select your Blood type");
+            }
+        }
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        easyImage.handleActivityResult(requestCode, resultCode, data, activity, new DefaultCallback() {
+            @Override
+            public void onMediaFilesPicked(MediaFile[] mediaFiles, MediaSource mediaSource) {
+                for (MediaFile image: mediaFiles) {
+                    profileImageIV.setImageBitmap(BitmapFactory.decodeFile(image.getFile().getAbsolutePath(), new BitmapFactory.Options()));
+                    profileImageIV.setTag("changed");
+                    addPhotoFAB.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(activity, R.color.colorAccent)));
+                }
+            }
+        });
     }
 }

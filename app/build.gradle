@@ -34,8 +34,11 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
     // Firebase
-    implementation 'com.google.firebase:firebase-database:19.5.0'
-    implementation 'com.google.firebase:firebase-analytics:17.5.0'
+    implementation 'com.google.firebase:firebase-storage:19.2.0'
+    implementation 'com.google.firebase:firebase-analytics:18.0.0'
+    implementation 'com.google.firebase:firebase-auth:20.0.0'
+    implementation 'com.google.firebase:firebase-firestore:22.0.0'
+    implementation 'com.google.firebase:firebase-database:19.5.1'
     // Material Library
     implementation 'com.google.android.material:material:1.2.1'
     // Glide https://github.com/bumptech/glide
@@ -45,5 +48,7 @@ dependencies {
     implementation 'com.github.ybq:Android-SpinKit:1.4.0'
     // Drawer
     implementation 'com.infideap.drawerbehavior:drawer-behavior:1.0.4'
+    //EasyImage
+    implementation 'com.github.jkwiecien:EasyImage:3.0.4'
 
 }
