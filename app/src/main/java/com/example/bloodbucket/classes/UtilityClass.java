@@ -1,4 +1,4 @@
-package com.example.bloodbucket.models;
+package com.example.bloodbucket.classes;
 
 import android.app.Activity;
 import android.content.Context;

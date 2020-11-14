@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import android.os.Handler;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -30,19 +31,18 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.bloodbucket.R;
+import com.example.bloodbucket.activities.OTPActivity;
 import com.example.bloodbucket.models.UserModel;
-import com.example.bloodbucket.models.UtilityClass;
+import com.example.bloodbucket.classes.UtilityClass;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
@@ -50,7 +50,6 @@ import com.google.firebase.storage.UploadTask;
 
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 import pl.aprilapps.easyphotopicker.ChooserType;
@@ -62,6 +61,7 @@ import pl.aprilapps.easyphotopicker.MediaSource;
 public class SignupFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
     private static final String TAG = "SignupFragment";
+    private static final String LOGIN_TAG = "LoginFragment";
     private Activity activity;
     private Fragment fragment;
     private UtilityClass utilityClass;
@@ -76,11 +76,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     // Data variables
     private List<String> bloodTypeList;
     private int bloodTypePosition = -1;
+    private String imagePath;
     // Image variable
     private EasyImage easyImage;
     // Firebase variable
     private FirebaseFirestore firebaseDB;
-    private StorageReference firebaseST;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -125,7 +125,6 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         easyImage = new EasyImage.Builder(activity).allowMultiple(false).setChooserTitle("Pick media").setChooserType(ChooserType.CAMERA_AND_GALLERY).build();
         // Firebase variable
         firebaseDB = FirebaseFirestore.getInstance();
-        firebaseST = FirebaseStorage.getInstance().getReference();
 
         bindListeners();
     }
@@ -146,6 +145,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         emailTIET.setOnFocusChangeListener(this);
         addressTIET.setOnFocusChangeListener(this);
         bloodACTV.setOnFocusChangeListener(this);
+        signupFAB.setOnFocusChangeListener(this);
 
         setUpBloodDropdownMenu();
     }
@@ -258,10 +258,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     public void onClick(View v) {
         if (v == signupFAB) {
             validateFields();
+            utilityClass.hideSoftKeyboard();
         } else if (v == loginFAB) {
             getActivity().getSupportFragmentManager().beginTransaction()
                     .setCustomAnimations(R.anim.slide_in_down, R.anim.slide_out_down)
-                    .replace(R.id.fragment_container, new LoginFragment(), "LoginFragment")
+                    .replace(R.id.fragment_container, new LoginFragment(), LOGIN_TAG)
 //                    .addToBackStack(null)
                     .commit();
         } else if (v == addPhotoFAB) {
@@ -271,10 +272,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
 
     @SuppressLint("ResourceAsColor")
     private void validateFields() {
-        Log.e(TAG, "validateFields: " + R.drawable.ic_person_add + " : " + profileImageIV.getTag());
+        Boolean isProfilePicChanged = true;
         if (profileImageIV.getTag().toString().equals(String.valueOf(R.drawable.ic_person_add))) {
             utilityClass.animateView(profileImageIV);
             addPhotoFAB.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(activity, android.R.color.holo_red_light)));
+            isProfilePicChanged = false;
             Toast.makeText(activity, "Please choose/take a picture", Toast.LENGTH_SHORT).show();
         }
         utilityClass.validateField(fullNameTIET, fullNameTIL, "Please enter your Full name");
@@ -291,7 +293,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
             utilityClass.enableTILError(bloodTypeTIL, "Please select your Blood type");
         }
 
-        if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled()) {
+        if (!fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled() && isProfilePicChanged) {
             checkForDuplication();
         }
 //        String fullName = fullNameTIET.getText().toString().trim();
@@ -355,63 +357,52 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                                 String fbNumber = documentSnapshot.getString("number");
                                 if(fbNumber.equals(number)) {
                                     isOkay = false;
-                                    Toast.makeText(activity, "Number already in use", Toast.LENGTH_SHORT).show();
                                     utilityClass.enableTILError(numberTIL, "Number already in use.");
                                 }
                             }
                         }
-                    }
-                });
-        firebaseDB.collection("Users").whereEqualTo("number", email).get()
-                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                        if(task.isSuccessful()){
-                            for(DocumentSnapshot documentSnapshot : task.getResult()){
-                                String fbEmail = documentSnapshot.getString("email");
-                                if(fbEmail.equals(email)) {
-                                    isOkay = false;
-                                    Toast.makeText(activity, "Email already in use", Toast.LENGTH_SHORT).show();
-                                    utilityClass.enableTILError(numberTIL, "Email already in use.");
-                                }
-                            }
+                        if (task.getResult().size() == 0) {
+                            isOkay = true;
                         }
-                    }
-                });
+                        firebaseDB.collection("Users").whereEqualTo("email", email).get()
+                                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                                        if(task.isSuccessful()){
+                                            for(DocumentSnapshot documentSnapshot : task.getResult()){
+                                                String fbEmail = documentSnapshot.getString("email");
+                                                if(fbEmail.equals(email)) {
+                                                    isOkay = false;
+                                                    utilityClass.enableTILError(emailTIL, "Email already in use.");
+                                                }
+                                            }
+                                        }
+                                        if (task.getResult().size() == 0) {
+                                            isOkay = true;
+                                        }
 
-        if (isOkay) {
-            final String key = FirebaseDatabase.getInstance().getReference().push().getKey();
-            ByteArrayOutputStream byteArray = new ByteArrayOutputStream();
-            ((BitmapDrawable) profileImageIV.getDrawable()).getBitmap().compress(Bitmap.CompressFormat.JPEG, 100, byteArray);
-            final StorageReference imageRef = firebaseST.child("profile_photo_" + key);
-            imageRef.putBytes(byteArray.toByteArray())
-                    .addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                        @Override
-                        public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                            imageRef.getDownloadUrl()
-                                    .addOnCompleteListener(new OnCompleteListener<Uri>() {
-                                        @Override
-                                        public void onComplete(@NonNull Task<Uri> task) {
+                                        if (isOkay) {
                                             UserModel userModel = new UserModel(
-                                                    task.getResult().toString(),
+                                                    imagePath,
                                                     fullName,
                                                     email,
                                                     number,
                                                     address,
-                                                    bloodType
+                                                    bloodType,
+                                                    (long) 0,
+                                                    (long) 0
                                             );
-                                            firebaseDB.collection("Users").document(key).set(userModel)
-                                                    .addOnSuccessListener(new OnSuccessListener<Void>() {
-                                                        @Override
-                                                        public void onSuccess(Void aVoid) {
-                                                            Toast.makeText(activity, "User signed up successfully.", Toast.LENGTH_SHORT).show();
-                                                        }
-                                                    });
+                                            Intent intent = new Intent(activity, OTPActivity.class);
+                                            intent.putExtra("userModel", userModel);
+                                            intent.putExtra("activityName", TAG);
+                                            startActivityForResult(intent, 1);
+                                            getActivity().overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
                                         }
-                                    });
-                        }
-                    });
-        }
+                                    }
+                                });
+                    }
+                });
+
     }
 
     @Override
@@ -457,15 +448,31 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        easyImage.handleActivityResult(requestCode, resultCode, data, activity, new DefaultCallback() {
-            @Override
-            public void onMediaFilesPicked(MediaFile[] mediaFiles, MediaSource mediaSource) {
-                for (MediaFile image: mediaFiles) {
-                    profileImageIV.setImageBitmap(BitmapFactory.decodeFile(image.getFile().getAbsolutePath(), new BitmapFactory.Options()));
-                    profileImageIV.setTag("changed");
-                    addPhotoFAB.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(activity, R.color.colorAccent)));
-                }
+        if (requestCode == 1) {
+            if(resultCode == getActivity().RESULT_OK) {
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        Toast.makeText(activity, "Please login to continue.", Toast.LENGTH_SHORT).show();
+                        getActivity().getSupportFragmentManager().beginTransaction()
+                                .setCustomAnimations(R.anim.slide_in_down, R.anim.slide_out_down)
+                                .replace(R.id.fragment_container, new LoginFragment(), LOGIN_TAG)
+                                .commit();
+                    }
+                }, 1000);
             }
-        });
+        } else {
+            easyImage.handleActivityResult(requestCode, resultCode, data, activity, new DefaultCallback() {
+                @Override
+                public void onMediaFilesPicked(MediaFile[] mediaFiles, MediaSource mediaSource) {
+                    for (MediaFile image: mediaFiles) {
+                        profileImageIV.setImageBitmap(BitmapFactory.decodeFile(image.getFile().getAbsolutePath(), new BitmapFactory.Options()));
+                        profileImageIV.setTag("changed");
+                        imagePath = image.getFile().getAbsolutePath();
+                        addPhotoFAB.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(activity, R.color.colorAccent)));
+                    }
+                }
+            });
+        }
     }
 }

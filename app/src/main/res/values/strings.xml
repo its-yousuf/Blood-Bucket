@@ -58,5 +58,7 @@
     <string name="question_18">Are all your Body parts working?</string>
     <string name="gneder_male">Male</string>
     <string name="gender_female">Female</string>
-    <string name="text_restriction">abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
+    <string name="text_restriction">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
+    <string name="otp_code_text">We have sent you an OTP code on number</string>
+    <string name="verification_code_text">Verification Code Sent</string>
 </resources>

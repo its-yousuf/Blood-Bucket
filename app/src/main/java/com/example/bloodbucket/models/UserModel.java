@@ -8,17 +8,24 @@ public class UserModel implements Serializable {
 
     @DocumentId
     private String userID;
-    String profileImageURL, fullName, email, number, address, bloodType;
+    private String profileImageURL, fullName, email, number, address, bloodType;
+    private Long bloodDonated, bloodReceived;
 
     public UserModel() { }
 
-    public UserModel(String profileImageURL, String fullName, String email, String number, String address, String bloodType) {
+    public UserModel(String profileImageURL, String fullName, String email, String number, String address, String bloodType, Long bloodDonated, Long bloodReceived) {
         this.profileImageURL = profileImageURL;
         this.fullName = fullName;
         this.email = email;
         this.number = number;
         this.address = address;
         this.bloodType = bloodType;
+        this.bloodDonated = bloodDonated;
+        this.bloodReceived = bloodReceived;
+    }
+
+    public void setProfileImageURL(String profileImageURL) {
+        this.profileImageURL = profileImageURL;
     }
 
     public String getUserID() {

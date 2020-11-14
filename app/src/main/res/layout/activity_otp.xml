@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainRL"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.OTPActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_height="@dimen/dimen100pt"
+        android:background="@color/colorPrimary"/>
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/app_toolbar"/>
+
+    <RelativeLayout
+        android:id="@+id/fragment_container"
+        android:layout_below="@id/toolbarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/dimen10pt"
+        android:layout_marginBottom="@dimen/dimen5pt"
+        android:layout_marginLeft="@dimen/dimen3pt"
+        android:layout_marginRight="@dimen/dimen3pt"
+        android:background="@drawable/round_frame_layout"
+        android:elevation="@dimen/dimen5pt">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/backFAB"
+            android:layout_width="wrap_content"
+            android:src="@drawable/ic_arrow_left"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/dimen5pt"
+            app:fabSize="mini"/>
+
+        <TextView
+            android:id="@+id/titleTV"
+            android:layout_below="@id/backFAB"
+            android:layout_margin="5pt"
+            android:text="@string/verification_code_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/numberTV"
+            android:layout_below="@id/titleTV"
+            android:layout_marginLeft="5pt"
+            android:layout_marginRight="5pt"
+            android:text="@string/otp_code_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <com.chaos.view.PinView
+            android:id="@+id/otpCodePV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            style="@style/PinWidget.PinView"
+            app:itemCount="6"
+            app:itemWidth="22pt"
+            app:itemHeight="22pt"
+            app:itemRadius="2pt"
+            app:lineWidth="1.5dp"
+            android:inputType="number"
+            app:lineColor="@drawable/pin_selector_color"/>
+
+    </RelativeLayout>
+
+</RelativeLayout>

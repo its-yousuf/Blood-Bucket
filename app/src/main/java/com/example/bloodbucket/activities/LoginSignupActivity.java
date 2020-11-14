@@ -1,5 +1,6 @@
 package com.example.bloodbucket.activities;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -9,8 +10,12 @@ import androidx.fragment.app.FragmentTransaction;
 
 import android.app.Activity;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.util.Log;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.fragments.LoginFragment;
@@ -19,6 +24,9 @@ import com.example.bloodbucket.fragments.SignupFragment;
 public class LoginSignupActivity extends AppCompatActivity {
 
     private static final String TAG = "LoginSignupActivity";
+    private static final String LOGIN_TAG = "LoginFragment";
+    private static final String SIGNUP_TAG = "SignupFragment";
+
     private Activity activity;
     // Toolbar UI
     private Toolbar toolbar;
@@ -47,7 +55,7 @@ public class LoginSignupActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
 
-        setUpFragment(new LoginFragment(), "LoginFragment", 0, 0);
+        setUpFragment(new LoginFragment(), LOGIN_TAG, 0, 0);
     }
 
     private void setUpFragment(Fragment frag, String tag, int startAnimation, int endAnimation) {
@@ -62,7 +70,13 @@ public class LoginSignupActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        showExitDialog();
+        fragment = fragmentManager.findFragmentById(R.id.fragment_container);
+        if (fragment.getTag().toString().equals(SIGNUP_TAG)) {
+            setUpFragment(new LoginFragment(), LOGIN_TAG, R.anim.slide_in_down, R.anim.slide_out_down);
+        } else {
+            showExitDialog();
+        }
+
     }
 
     private void showExitDialog() {
@@ -86,4 +100,20 @@ public class LoginSignupActivity extends AppCompatActivity {
         dialog.setCanceledOnTouchOutside(false);
         dialog.show();
     }
+
+//    @Override
+//    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if (requestCode == 1) {
+//            if(resultCode == RESULT_OK) {
+//                new Handler().postDelayed(new Runnable() {
+//                    @Override
+//                    public void run() {
+//                        Toast.makeText(activity, "Please login to continue.", Toast.LENGTH_SHORT).show();
+//                        onBackPressed();
+//                    }
+//                }, 1000);
+//            }
+//        }
+//    }
 }

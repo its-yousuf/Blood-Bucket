@@ -162,6 +162,6 @@
         android:src="@drawable/ic_add"
         app:layout_anchor="@id/profileImageIV"
         app:layout_anchorGravity="bottom|center"
-        app:fabCustomSize="30dp"/>
+        app:fabCustomSize="@dimen/dimen_15_pt"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
