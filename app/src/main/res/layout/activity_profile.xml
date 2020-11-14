@@ -112,7 +112,7 @@
                     android:layout_margin="@dimen/dimen3pt"
                     android:src="@drawable/ic_edit"
                     android:layout_alignParentRight="true"
-                    app:fabSize="mini"/>
+                    app:fabCustomSize="@dimen/dimen_15_pt"/>
 
                 <View
                     android:id="@+id/firstVW"
@@ -265,13 +265,13 @@
             </RelativeLayout>
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/addPhotoFAB"
+                android:id="@+id/editPhotoFAB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_edit"
                 app:layout_anchor="@id/profileImageIV"
                 app:layout_anchorGravity="bottom|center"
-                app:fabSize="mini"/>
+                app:fabCustomSize="@dimen/dimen_15_pt"/>
 
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

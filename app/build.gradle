@@ -36,7 +36,7 @@ dependencies {
     // Firebase
     implementation 'com.google.firebase:firebase-storage:19.2.0'
     implementation 'com.google.firebase:firebase-analytics:18.0.0'
-    implementation 'com.google.firebase:firebase-auth:20.0.0'
+    implementation 'com.google.firebase:firebase-auth:20.0.1'
     implementation 'com.google.firebase:firebase-firestore:22.0.0'
     implementation 'com.google.firebase:firebase-database:19.5.1'
     // Material Library
@@ -46,9 +46,11 @@ dependencies {
     annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
     // Progressbar https://github.com/ybq/Android-SpinKit
     implementation 'com.github.ybq:Android-SpinKit:1.4.0'
-    // Drawer
+    // Drawer Library https://github.com/shiburagi/Drawer-Behavior
     implementation 'com.infideap.drawerbehavior:drawer-behavior:1.0.4'
-    //EasyImage
+    // EasyImage Library https://github.com/jkwiecien/EasyImage
     implementation 'com.github.jkwiecien:EasyImage:3.0.4'
+    // PinView Library https://github.com/ChaosLeung/PinView
+    implementation 'com.chaos.view:pinview:1.4.4'
 
 }

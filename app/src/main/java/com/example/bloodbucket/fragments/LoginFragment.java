@@ -1,8 +1,10 @@
 package com.example.bloodbucket.fragments;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import android.text.Editable;
@@ -11,17 +13,24 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.bloodbucket.R;
-import com.example.bloodbucket.models.UtilityClass;
+import com.example.bloodbucket.activities.OTPActivity;
+import com.example.bloodbucket.classes.UtilityClass;
+import com.example.bloodbucket.models.UserModel;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 
 public class LoginFragment extends Fragment implements View.OnClickListener {
 
     private static final String TAG = "LoginFragment";
+    private static final String SIGNUP_TAG = "SignupFragment";
     private Activity activity;
     private UtilityClass utilityClass;
     // Toolbar UI
@@ -30,6 +39,8 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     private TextInputLayout numberTIL;
     private TextInputEditText numberTIET;
     private FloatingActionButton signupFAB, loginFAB;
+    // Firebase variable
+    private FirebaseFirestore firebaseDB;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -40,11 +51,11 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_login, container, false);
 
-        bindViews(view);
+        bindUI(view);
         return view;
     }
 
-    private void bindViews(View view) {
+    private void bindUI(View view) {
         activity = getActivity();
         utilityClass = new UtilityClass(activity);
         // Toolbar UI
@@ -55,6 +66,8 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         numberTIET = view.findViewById(R.id.numberTIET);
         signupFAB = view.findViewById(R.id.signupFAB);
         loginFAB = view.findViewById(R.id.loginFAB);
+        // Firebase variable
+        firebaseDB = FirebaseFirestore.getInstance();
 
         bindListeners();
     }
@@ -75,10 +88,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String number = numberTIET.getText().toString().trim();
-                if (!utilityClass.checkIsNullOrEmpty(number)) {
-                    utilityClass.disableTILError(numberTIL);
-                }
+                utilityClass.validateField(numberTIET, numberTIL, null);
             }
 
             @Override
@@ -92,10 +102,11 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     public void onClick(View v) {
         if (v == loginFAB) {
             validateFields();
+            utilityClass.hideSoftKeyboard();
         } else if (v == signupFAB) {
             getActivity().getSupportFragmentManager().beginTransaction()
                     .setCustomAnimations(R.anim.slide_in_up, R.anim.slide_out_up)
-                    .replace(R.id.fragment_container, new SignupFragment(), "SignupFragment")
+                    .replace(R.id.fragment_container, new SignupFragment(), SIGNUP_TAG)
 //                    .addToBackStack(null)
                     .commit();
         }
@@ -105,15 +116,37 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         String number = numberTIET.getText().toString().trim();
         if (utilityClass.checkIsNullOrEmpty(number)) {
             utilityClass.enableTILError(numberTIL, "Please enter your Number");
-            utilityClass.animateView(numberTIL);
         } else if (number.length() < 11) {
             utilityClass.enableTILError(numberTIL, "Your number should contain '11' digits");
-            utilityClass.animateView(numberTIL);
         } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
             utilityClass.enableTILError(numberTIL, "Your number should start from '03'");
-            utilityClass.animateView(numberTIL);
         } else if (!numberTIL.isErrorEnabled()) {
-            Toast.makeText(activity, "Working.", Toast.LENGTH_SHORT).show();
+            checkIfUserExist(number);
         }
     }
+
+    private void checkIfUserExist(final String number) {
+        firebaseDB.collection("Users").whereEqualTo("number", number).get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()) {
+                            for (DocumentSnapshot documentSnapshot : task.getResult()) {
+                                String fbNumber = documentSnapshot.getString("number");
+                                if (fbNumber.equals(number)) {
+                                    UserModel userModel = documentSnapshot.toObject(UserModel.class);
+                                    Intent intent = new Intent(activity, OTPActivity.class);
+                                    intent.putExtra("activityName", TAG);
+                                    intent.putExtra("userModel", userModel);
+                                    startActivity(intent);
+                                }
+                            }
+                        }
+                        if (task.getResult().size() == 0) {
+                            utilityClass.enableTILError(numberTIL, "Number does not exist. Signup");
+                        }
+                    }
+                });
+    }
+
 }
