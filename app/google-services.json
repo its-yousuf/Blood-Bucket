@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "257403859243-7dgqhmg5977cduvd48s9gr281ci8v9jb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.bloodbucket",
+            "certificate_hash": "db1a1495203ec3da95f59bf6ecf62d75e01f8ccc"
+          }
+        },
+        {
           "client_id": "257403859243-j4s5t0ted8bs0bvj4vg5me0ascpbp1c8.apps.googleusercontent.com",
           "client_type": 3
         }

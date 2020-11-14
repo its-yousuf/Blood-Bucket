@@ -99,6 +99,8 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
         mainRL = findViewById(R.id.mainRL);
         // Firebase variables
         firebaseAuth = FirebaseAuth.getInstance();
+//        firebaseAuth.getFirebaseAuthSettings().setAppVerificationDisabledForTesting(true);
+//        firebaseAuth.getFirebaseAuthSettings().forceRecaptchaFlowForTesting(false);
         firebaseDB = FirebaseFirestore.getInstance();
         firebaseST = FirebaseStorage.getInstance().getReference();
 
