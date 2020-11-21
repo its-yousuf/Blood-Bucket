@@ -17,12 +17,12 @@
             android:layout_height="match_parent">
 
             <ImageView
-                android:layout_width="@dimen/dimen100pt"
-                android:layout_height="@dimen/dimen100pt"
+                android:layout_width="@dimen/dimen_100_pt"
+                android:layout_height="@dimen/dimen_100_pt"
                 android:layout_centerHorizontal="true"
                 android:layout_above="@id/numberTIL"
-                android:layout_marginBottom="5pt"
-                android:src="@mipmap/ic_launcher"/>
+                android:layout_marginBottom="@dimen/dimen_5_pt"
+                android:src="@drawable/app_logo_2"/>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/numberTIL"
@@ -45,11 +45,11 @@
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/loginFAB"
                 android:layout_below="@id/numberTIL"
-                android:layout_centerHorizontal="true"
-                android:layout_width="wrap_content"
-                android:layout_margin="@dimen/dimen5pt"
-                android:src="@drawable/ic_arrow_right"
                 android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_margin="@dimen/dimen_10_pt"
+                android:src="@drawable/ic_arrow_right"
                 app:fabSize="normal"/>
 
             <TextView
@@ -57,9 +57,11 @@
                 android:layout_centerHorizontal="true"
                 android:text="@string/account_signup_text"
                 android:layout_alignParentBottom="true"
-                android:layout_marginTop="@dimen/dimen2pt"
+                android:layout_marginTop="@dimen/dimen_2_pt"
+                android:layout_marginBottom="@dimen/dimen_2_pt"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                style="@style/TVStyle"/>
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/signupFAB"
@@ -72,9 +74,9 @@
 
             <View
                 android:layout_above="@id/signupFAB"
-                android:layout_margin="@dimen/dimen2pt"
+                android:layout_margin="@dimen/dimen_2_pt"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/dimen1dp"
+                android:layout_height="@dimen/dimen_1_dp"
                 android:background="@color/colorGray"/>
 
         </RelativeLayout>

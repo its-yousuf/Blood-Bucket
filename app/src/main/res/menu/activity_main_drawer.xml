@@ -5,25 +5,25 @@
 
     <item
         android:id="@+id/nav_home"
-        android:icon="@drawable/ic_menu_camera"
+        android:icon="@drawable/ic_home"
         android:title="@string/menu_home" />
     <item
         android:id="@+id/nav_donate_blood"
-        android:icon="@drawable/ic_menu_gallery"
+        android:icon="@drawable/ic_blood_donate"
         android:title="@string/menu_donate_blood" />
     <item
         android:id="@+id/nav_request_blood"
-        android:icon="@drawable/ic_menu_slideshow"
+        android:icon="@drawable/ic_blood_receive"
         android:title="@string/menu_request_blood" />
 
     <item
         android:id="@+id/nav_profile"
-        android:icon="@drawable/ic_menu_slideshow"
+        android:icon="@drawable/ic_profile"
         android:title="@string/menu_profile" />
 
     <item
         android:id="@+id/nav_logout"
-        android:icon="@drawable/ic_menu_slideshow"
+        android:icon="@drawable/ic_logout"
         android:title="@string/menu_logout" />
 
 </menu>

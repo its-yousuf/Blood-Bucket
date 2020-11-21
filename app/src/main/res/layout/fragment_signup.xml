@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -16,46 +16,52 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <TextView
-                android:id="@+id/loginTV"
-                android:layout_centerHorizontal="true"
-                android:text="@string/account_login_text"
-                android:layout_alignParentTop="true"
-                android:layout_marginBottom="@dimen/dimen2pt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <com.google.android.material.floatingactionbutton.FloatingActionButton
-                android:id="@+id/loginFAB"
-                android:layout_width="wrap_content"
-                android:src="@drawable/ic_arrow_up"
-                android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:layout_below="@id/loginTV"
-                app:fabSize="normal"/>
-
-            <View
-                android:layout_below="@id/loginFAB"
-                android:layout_margin="@dimen/dimen2pt"
+            <RelativeLayout
+                android:id="@+id/topRL"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/dimen1dp"
-                android:background="@color/colorGray"/>
+                android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/profileImageIV"
-                android:layout_below="@id/loginFAB"
+                <TextView
+                    android:id="@+id/loginTV"
+                    android:layout_centerHorizontal="true"
+                    android:text="@string/account_login_text"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginBottom="@dimen/dimen_2_pt"
+                    android:layout_marginTop="@dimen/dimen_2_pt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/TVStyle"/>
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/loginFAB"
+                    android:layout_width="wrap_content"
+                    android:src="@drawable/ic_arrow_up"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_below="@id/loginTV"
+                    app:fabSize="normal"/>
+
+                <View
+                    android:layout_below="@id/loginFAB"
+                    android:layout_margin="@dimen/dimen_2_pt"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_1_dp"
+                    android:background="@color/colorGray"/>
+
+            </RelativeLayout>
+
+
+            <include layout="@layout/component_profile_image"
+                android:id="@+id/profileImageLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/topRL"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="@dimen/dimen15pt"
-                android:layout_marginBottom="@dimen/dimen10pt"
-                android:src="@drawable/ic_person_add"
-                android:scaleType="fitXY"
-                android:background="@drawable/round_image"
-                android:layout_width="@dimen/size_profile_image"
-                android:layout_height="@dimen/size_profile_image"/>
+                android:layout_marginTop="@dimen/dimen_10_pt"/>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/fullNameTIL"
-                android:layout_below="@id/profileImageIV"
+                android:layout_below="@id/profileImageLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:startIconDrawable="@drawable/ic_person"
@@ -106,13 +112,14 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/addressTIL"
                 android:layout_below="@id/numberTIL"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 style="@style/InfoStyleTIL"
-                app:startIconDrawable="@drawable/ic_home"
+                app:startIconDrawable="@drawable/ic_address"
                 android:hint="@string/address_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -141,12 +148,31 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/dobTIL"
+                android:layout_below="@id/bloodTypeTIL"
+                android:layout_width="match_parent"
+                android:layout_marginStart="@dimen/dimen_5_pt"
+                android:layout_marginEnd="@dimen/dimen_5_pt"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/dobBN"
+                    android:layout_width="match_parent"
+                    android:layout_height="30pt"
+                    android:text="@string/date_of_birth_text"
+                    android:gravity="center"
+                    android:drawableLeft="@drawable/ic_calendar"
+                    android:drawableTint="@android:color/white"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/signupFAB"
-                android:layout_below="@id/bloodTypeTIL"
+                android:layout_below="@id/dobTIL"
                 android:layout_centerHorizontal="true"
                 android:layout_width="wrap_content"
-                android:layout_margin="@dimen/dimen5pt"
+                android:layout_margin="@dimen/dimen_10_pt"
                 android:src="@drawable/ic_arrow_right"
                 android:layout_height="wrap_content"
                 app:fabSize="normal"/>
@@ -155,13 +181,5 @@
 
     </ScrollView>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/addPhotoFAB"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_add"
-        app:layout_anchor="@id/profileImageIV"
-        app:layout_anchorGravity="bottom|center"
-        app:fabCustomSize="@dimen/dimen_15_pt"/>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</RelativeLayout>

@@ -1,8 +1,11 @@
 package com.example.bloodbucket.classes;
 
+import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
@@ -12,11 +15,14 @@ import android.view.animation.CycleInterpolator;
 import android.view.inputmethod.InputMethodManager;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.app.ActivityCompat;
 
 import com.example.bloodbucket.R;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static android.content.Context.INPUT_METHOD_SERVICE;
@@ -30,20 +36,48 @@ public class UtilityClass {
         this.activity = activity;
     }
 
+    private List<String> getPermissionList() {
+        List<String> permissionList = new ArrayList<>();
+        permissionList.add(Manifest.permission.INTERNET);
+        permissionList.add(Manifest.permission.CAMERA);
+        permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        return permissionList;
+    }
+
+    @SuppressLint("NewApi")
+    public boolean checkAllPermissions() {
+        String[] permissionArray = new String[1];
+        List<String> permissionList= getPermissionList();
+        for (String permission: permissionList) {
+            if (ActivityCompat.checkSelfPermission(activity, permission) != PackageManager.PERMISSION_GRANTED) {
+                permissionArray[permissionArray.length - 1] = permission;
+                permissionArray = Arrays.copyOf(permissionArray, permissionArray.length + 1);
+            }
+        }
+
+        if (permissionArray.length == 1) {
+            return true;
+        } else {
+            permissionArray = Arrays.copyOf(permissionArray, permissionArray.length - 1);
+            activity.requestPermissions(permissionArray, 1);
+            return false;
+        }
+    }
+
     public void putValueInSharedPreference(String key, String value) {
-        SharedPreferences.Editor editor = activity.getSharedPreferences("driverDetails", MODE_PRIVATE).edit();
+        SharedPreferences.Editor editor = activity.getSharedPreferences("userDetails", MODE_PRIVATE).edit();
         editor.putString(key, value);
         editor.apply();
         editor.commit();
     }
 
     public String getValueFromSharedPreference(String key) {
-        SharedPreferences sharedPreferences = activity.getSharedPreferences("driverDetails", MODE_PRIVATE);
+        SharedPreferences sharedPreferences = activity.getSharedPreferences("userDetails", MODE_PRIVATE);
         return sharedPreferences.getString(key, null);
     }
 
     public void clearSharedPreference() {
-        SharedPreferences.Editor editor = activity.getSharedPreferences("driverDetails", MODE_PRIVATE).edit();
+        SharedPreferences.Editor editor = activity.getSharedPreferences("userDetails", MODE_PRIVATE).edit();
         editor.clear().apply();
     }
 
@@ -99,7 +133,8 @@ public class UtilityClass {
 
     public boolean validateField(TextInputEditText textInputEditText, TextInputLayout textInputLayout, String msgTIL) {
         if (checkIsNullOrEmpty(textInputEditText.getText().toString().trim())) {
-            enableTILError(textInputLayout, msgTIL);
+            if (msgTIL != null)
+                enableTILError(textInputLayout, msgTIL);
             return true;
         } else {
             disableTILError(textInputLayout);

@@ -1,28 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="dimen1dp">1dp</dimen>
-    <dimen name="dimen1pt">1pt</dimen>
-    <dimen name="dimen2pt">2pt</dimen>
-    <dimen name="dimen3pt">3pt</dimen>
-    <dimen name="dimen4pt">4pt</dimen>
-    <dimen name="dimen5pt">5pt</dimen>
-    <dimen name="negative_dimen5pt">-5pt</dimen>
-    <dimen name="dimen10pt">10pt</dimen>
-    <dimen name="width_of_button">85pt</dimen>
-    <dimen name="size_splash_gif">150pt</dimen>
-    <dimen name="size_profile_image">50pt</dimen>
-    <dimen name="dimen15pt">15pt</dimen>
-    <dimen name="dimen130pt">130pt</dimen>
-    <dimen name="dimen100pt">100pt</dimen>
-    <dimen name="dimen10dp">10dp</dimen>
-    <dimen name="dimen20dp">20dp</dimen>
-    <dimen name="dimen50pt">50pt</dimen>
-    <!-- Default screen margins, per the Android Design guidelines. -->
-    <dimen name="activity_horizontal_margin">16dp</dimen>
-    <dimen name="activity_vertical_margin">16dp</dimen>
-    <dimen name="nav_header_vertical_spacing">8dp</dimen>
-    <dimen name="nav_header_height">176dp</dimen>
-    <dimen name="fab_margin">16dp</dimen>
+    <dimen name="dimen_1_dp">1dp</dimen>
+    <dimen name="dimen_1_pt">1pt</dimen>
+    <dimen name="dimen_2_pt">2pt</dimen>
+    <dimen name="dimen_3_pt">3pt</dimen>
+    <dimen name="dimen_4_pt">4pt</dimen>
+    <dimen name="dimen_5_pt">5pt</dimen>
     <dimen name="dimen_90_pt">90pt</dimen>
     <dimen name="dimen_15_pt">15pt</dimen>
+    <dimen name="negative_dimen5_pt">-5pt</dimen>
+    <dimen name="dimen_10_pt">10pt</dimen>
+    <dimen name="width_of_button">85pt</dimen>
+    <dimen name="size_splash_gif">150pt</dimen>
+    <dimen name="size_profile_image">80pt</dimen>
+    <dimen name="dimen_130_pt">130pt</dimen>
+    <dimen name="dimen_100_pt">100pt</dimen>
+    <dimen name="dimen_10_dp">10dp</dimen>
+    <dimen name="dimen_20_dp">20dp</dimen>
+    <dimen name="dimen_50_pt">50pt</dimen>
+    <dimen name="dimen_22_pt">22pt</dimen>
+    <dimen name="dimen_20_pt">20pt</dimen>
+    <dimen name="dimen_8_pt">8pt</dimen>
 </resources>

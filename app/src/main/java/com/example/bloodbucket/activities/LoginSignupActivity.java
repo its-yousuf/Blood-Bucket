@@ -1,5 +1,6 @@
 package com.example.bloodbucket.activities;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,19 +15,21 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.fragments.SignupFragment;
+import com.example.bloodbucket.models.UserModel;
 
 public class LoginSignupActivity extends AppCompatActivity {
 
     private static final String TAG = "LoginSignupActivity";
     private static final String LOGIN_TAG = "LoginFragment";
     private static final String SIGNUP_TAG = "SignupFragment";
-
+    private static final String PROFILE_TAG = "ProfileActivity";
     private Activity activity;
     // Toolbar UI
     private Toolbar toolbar;
@@ -34,11 +37,25 @@ public class LoginSignupActivity extends AppCompatActivity {
     private FragmentManager fragmentManager;
     private FragmentTransaction fragmentTransaction;
     private Fragment fragment;
+    // Data variables
+    private String activityName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login_signup);
+
+        getValuesOnCreate();
+    }
+
+    private void getValuesOnCreate() {
+        Bundle bundle = getIntent().getExtras();
+        if (bundle != null) {
+            activityName = bundle.getString("activityName", null);
+//            if (activityName.equalsIgnoreCase(ProfileTAG)) {
+//                oldNumber = bundle.getString("oldNumber", null);
+//            }
+        }
 
         bindViews();
     }
@@ -55,13 +72,22 @@ public class LoginSignupActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
 
-        setUpFragment(new LoginFragment(), LOGIN_TAG, 0, 0);
+        if (activityName != null && activityName.equals(PROFILE_TAG)) {
+            setUpFragment(new SignupFragment(), PROFILE_TAG, 0, 0);
+        } else {
+            setUpFragment(new LoginFragment(), LOGIN_TAG, 0, 0);
+        }
     }
 
     private void setUpFragment(Fragment frag, String tag, int startAnimation, int endAnimation) {
         fragmentManager = getSupportFragmentManager();
         fragmentTransaction = fragmentManager.beginTransaction();
         fragment = frag;
+        if (activityName != null && activityName.equals(PROFILE_TAG)) {
+            Bundle bundle = new Bundle();
+            bundle.putString("activityName", PROFILE_TAG);
+            fragment.setArguments(bundle);
+        }
         fragmentTransaction.setCustomAnimations(startAnimation, endAnimation);
         fragmentTransaction.replace(R.id.fragment_container, fragment, tag);
 //        fragmentTransaction.addToBackStack(null);
@@ -71,12 +97,23 @@ public class LoginSignupActivity extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         fragment = fragmentManager.findFragmentById(R.id.fragment_container);
-        if (fragment.getTag().toString().equals(SIGNUP_TAG)) {
+        if (fragment.getTag().equals(SIGNUP_TAG)) {
             setUpFragment(new LoginFragment(), LOGIN_TAG, R.anim.slide_in_down, R.anim.slide_out_down);
+        } else if (fragment.getTag().equals(PROFILE_TAG)) {
+            super.onBackPressed();
         } else {
             showExitDialog();
         }
 
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == android.R.id.home) {
+            onBackPressed();
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void showExitDialog() {
