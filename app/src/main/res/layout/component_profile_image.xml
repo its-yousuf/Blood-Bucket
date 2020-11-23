@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.mikhaellopez.circularimageview.CircularImageView
+        android:id="@+id/profileImageIV"
+        android:layout_width="@dimen/size_profile_image"
+        android:layout_height="@dimen/size_profile_image"
+        android:src="@drawable/ic_person_add"
+        app:civ_border_color="@color/colorPrimary"
+        app:civ_border_width="@dimen/dimen_1_pt"
+        app:civ_shadow="true"
+        app:civ_shadow_radius="@dimen/dimen_5_pt"
+        app:civ_shadow_color="@android:color/black"
+        app:civ_shadow_gravity="center"/>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/profileFAB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_add"
+        app:layout_anchor="@id/profileImageIV"
+        app:layout_anchorGravity="center"
+        app:fabCustomSize="@dimen/dimen_15_pt"
+        android:layout_marginTop="65pt"
+        android:layout_marginBottom="@dimen/dimen_10_pt"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

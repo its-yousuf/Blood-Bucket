@@ -9,7 +9,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_alignParentTop="true"
-        android:layout_height="@dimen/dimen100pt"
+        android:layout_height="@dimen/dimen_100_pt"
         android:background="@color/colorPrimary"/>
 
     <include
@@ -21,12 +21,12 @@
         android:layout_below="@id/toolbarLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="@dimen/dimen10pt"
-        android:layout_marginBottom="@dimen/dimen5pt"
-        android:layout_marginLeft="@dimen/dimen3pt"
-        android:layout_marginRight="@dimen/dimen3pt"
+        android:layout_marginTop="@dimen/dimen_10_pt"
+        android:layout_marginBottom="@dimen/dimen_5_pt"
+        android:layout_marginLeft="@dimen/dimen_3_pt"
+        android:layout_marginRight="@dimen/dimen_3_pt"
         android:background="@drawable/round_frame_layout"
-        android:elevation="@dimen/dimen5pt">
+        android:elevation="@dimen/dimen_5_pt">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -272,7 +272,7 @@
                 android:layout_below="@id/questionnaireRV"
                 android:layout_centerHorizontal="true"
                 android:layout_width="wrap_content"
-                android:layout_margin="@dimen/dimen5pt"
+                android:layout_margin="@dimen/dimen_10_pt"
                 android:src="@drawable/ic_arrow_right"
                 android:layout_height="wrap_content"
                 app:fabSize="normal"/>

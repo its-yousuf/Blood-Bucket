@@ -17,7 +17,7 @@
         android:id="@+id/mainLL"
         android:layout_width="match_parent"
         android:layout_alignParentTop="true"
-        android:layout_height="@dimen/dimen100pt"
+        android:layout_height="wrap_content"
         android:background="@color/colorPrimary"
         android:orientation="horizontal"
         android:paddingTop="?actionBarSize">
@@ -28,17 +28,9 @@
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center|right"
-            android:layout_marginRight="@dimen/dimen2pt">
+            android:layout_marginRight="@dimen/dimen_2_pt">
 
-            <ImageView
-                android:id="@+id/profileImageIV"
-                android:layout_below="@id/loginFAB"
-                android:layout_centerHorizontal="true"
-                android:src="@drawable/ic_person_add"
-                android:scaleType="fitXY"
-                android:background="@drawable/round_image"
-                android:layout_width="@dimen/size_profile_image"
-                android:layout_height="@dimen/size_profile_image"/>
+            <include layout="@layout/component_profile_image"/>
 
         </LinearLayout>
 
@@ -48,22 +40,24 @@
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:layout_marginLeft="@dimen/dimen2pt">
+            android:layout_marginLeft="@dimen/dimen_2_pt">
 
             <TextView
                 android:id="@+id/nameTV"
                 android:text="Name"
-                android:textColor="@android:color/white"
-                android:layout_marginBottom="@dimen/dimen3pt"
+                android:layout_marginBottom="@dimen/dimen_3_pt"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                style="@style/TVStyle4"/>
 
             <TextView
                 android:id="@+id/addressTV"
                 android:text="Address"
-                android:textColor="@android:color/white"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:maxLines="2"
+                android:ellipsize="end"
+                style="@style/TVStyle4"/>
 
         </LinearLayout>
 
@@ -83,15 +77,15 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/donateBloodCV"
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/dimen5pt"
-            android:layout_marginBottom="@dimen/dimen5pt"
-            android:layout_marginLeft="@dimen/dimen3pt"
-            android:layout_marginRight="@dimen/dimen3pt"
+            android:layout_marginTop="@dimen/dimen_5_pt"
+            android:layout_marginBottom="@dimen/dimen_5_pt"
+            android:layout_marginLeft="@dimen/dimen_3_pt"
+            android:layout_marginRight="@dimen/dimen_3_pt"
             android:layout_height="0dp"
-            app:strokeWidth="@dimen/dimen1pt"
+            app:strokeWidth="@dimen/dimen_1_pt"
             app:strokeColor="@color/colorGray"
-            app:cardElevation="@dimen/dimen3pt"
-            app:cardCornerRadius="@dimen/dimen3pt"
+            app:cardElevation="@dimen/dimen_3_pt"
+            app:cardCornerRadius="@dimen/dimen_3_pt"
             android:layout_weight="1">
 
             <RelativeLayout
@@ -116,15 +110,15 @@
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/receiveBloodCV"
             android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/dimen5pt"
-            android:layout_marginBottom="@dimen/dimen5pt"
-            android:layout_marginLeft="@dimen/dimen3pt"
-            android:layout_marginRight="@dimen/dimen3pt"
+            android:layout_marginTop="@dimen/dimen_5_pt"
+            android:layout_marginBottom="@dimen/dimen_5_pt"
+            android:layout_marginLeft="@dimen/dimen_3_pt"
+            android:layout_marginRight="@dimen/dimen_3_pt"
             android:layout_height="0dp"
-            app:strokeWidth="@dimen/dimen1pt"
+            app:strokeWidth="@dimen/dimen_1_pt"
             app:strokeColor="@color/colorGray"
-            app:cardElevation="@dimen/dimen3pt"
-            app:cardCornerRadius="@dimen/dimen3pt"
+            app:cardElevation="@dimen/dimen_3_pt"
+            app:cardCornerRadius="@dimen/dimen_3_pt"
             android:layout_weight="1">
 
             <RelativeLayout
@@ -156,8 +150,11 @@
         android:layout_gravity="start"
         android:fitsSystemWindows="true"
         android:theme="@style/ThemeOverlay.AppCompat.Dark"
-        android:background="@color/colorPrimary"
+        android:background="@color/colorPrimaryLight"
         app:headerLayout="@layout/nav_header_main"
-        app:menu="@menu/activity_main_drawer" />
+        app:menu="@menu/activity_main_drawer"
+        app:itemIconTint="@color/colorPrimaryDark"
+        app:itemTextAppearance="@style/TextAppearance.AppCompat.Medium"
+        app:itemTextColor="@android:color/white"/>
 
 </com.infideap.drawerbehavior.Advance3DDrawerLayout>

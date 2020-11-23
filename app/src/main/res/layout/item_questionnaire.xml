@@ -8,16 +8,18 @@
         android:id="@+id/questionTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAlignment="textStart"
-        android:layout_marginTop="5pt"
-        android:layout_marginLeft="5pt"
-        android:layout_marginRight="5pt"/>
+        style="@style/TVStyle3"
+        android:gravity="left"
+        android:layout_marginTop="@dimen/dimen_5_pt"
+        android:layout_alignLeft="@id/optionRG"
+        android:layout_alignRight="@id/optionRG"/>
 
     <RadioGroup
         android:id="@+id/optionRG"
         android:layout_below="@id/questionTV"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_margin="@dimen/dimen_5_pt"
         android:orientation="horizontal">
 
         <com.google.android.material.radiobutton.MaterialRadioButton
@@ -25,7 +27,6 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_margin="5pt"
             android:text="@string/no_text"/>
 
         <com.google.android.material.radiobutton.MaterialRadioButton
@@ -33,7 +34,6 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_margin="5pt"
             android:text="@string/yes_text"/>
 
     </RadioGroup>

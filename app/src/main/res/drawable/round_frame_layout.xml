@@ -3,8 +3,8 @@
     <solid
         android:color="@android:color/white"/>
     <corners
-        android:radius="@dimen/dimen5pt" />
+        android:radius="@dimen/dimen_5_pt" />
     <stroke
-        android:width="@dimen/dimen1dp"
+        android:width="@dimen/dimen_1_dp"
         android:color="@color/colorGray"/>
 </shape>

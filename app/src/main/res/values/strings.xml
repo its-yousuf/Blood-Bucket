@@ -11,7 +11,7 @@
     <string name="account_login_text"><u>Already have an account? Login</u></string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="account_signup_text">Don\'t have an account? Signup</string>
+    <string name="account_signup_text"><u>Don\'t have an account? Signup</u></string>
     <string name="title_activity_main">MainActivity</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
@@ -36,8 +36,6 @@
     <string name="hct_hint">HCT</string>
     <string name="count_plt_hint">Count PLT</string>
     <string name="wbc_hint">WBC</string>
-    <string name="no_text">No</string>
-    <string name="yes_text">Yes</string>
     <string name="question_1">Are you feeling well?</string>
     <string name="question_2">Did you had Jaundice in last 2 years? Or are you in close contact with people having Hepatitis C,B or HIV?</string>
     <string name="question_3">Are you having Flu or Throat pain?</string>
@@ -60,5 +58,17 @@
     <string name="gender_female">Female</string>
     <string name="text_restriction">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
     <string name="otp_code_text">We have sent you an OTP code on number</string>
+    <string name="otp_another_code_text">We have sent you an OTP code on your new number</string>
     <string name="verification_code_text">Verification Code Sent</string>
+    <string name="dialog_exit_title">EXIT APPLICATION</string>
+    <string name="dialog_exit_msg">Do you wish to exit the application?</string>
+    <string name="no_text">NO</string>
+    <string name="yes_text">YES</string>
+    <string name="logout_text">LOGOUT</string>
+    <string name="cancel_text">CANCEL</string>
+    <string name="dialog_logout_title">LOGOUT</string>
+    <string name="dialog_logout_msg">Do you want to logout?</string>
+    <string name="date_of_birth_text">Date of birth</string>
+    <string name="date_text">SELECT A DATE</string>
+    <string name="tag_date_picker">DATE_PICKER</string>
 </resources>

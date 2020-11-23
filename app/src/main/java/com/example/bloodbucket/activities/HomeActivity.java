@@ -1,18 +1,21 @@
 package com.example.bloodbucket.activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 
 import android.app.Activity;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
@@ -23,6 +26,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.Gson;
 import com.infideap.drawerbehavior.Advance3DDrawerLayout;
+import com.mikhaellopez.circularimageview.CircularImageView;
 
 public class HomeActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, View.OnClickListener {
 
@@ -35,9 +39,10 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     // Home UI
     private Advance3DDrawerLayout drawerLayout;
     private NavigationView navigationView;
-    private ImageView profileImageIV, nav_profileImageIV;
-    private TextView nav_nameTV, nav_emailTV, nameTV, addressTV;
+    private CircularImageView profileImageIV;
+    private TextView nameTV, addressTV;
     private MaterialCardView donateBloodCV;
+    private LinearLayout mainLL;
     // Data variables
     private UserModel userModel;
 
@@ -57,8 +62,9 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         toolbarTitleTV = activity.findViewById(R.id.toolbarTitleTV);
         toolbarTitleTV.setText("home");
         // Home UI
+        mainLL = findViewById(R.id.mainLL);
         profileImageIV = findViewById(R.id.profileImageIV);
-        profileImageIV.setClipToOutline(true);
+        findViewById(R.id.profileFAB).setVisibility(View.GONE);
         nameTV = findViewById(R.id.nameTV);
         addressTV = findViewById(R.id.addressTV);
         donateBloodCV = findViewById(R.id.donateBloodCV);
@@ -71,11 +77,6 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         drawerLayout.setContrastThreshold(3); //set maximum of contrast ratio between white text and background color.
         drawerLayout.setRadius(GravityCompat.START, 25); //set end container's corner radius (dimension)
         navigationView = findViewById(R.id.navigationView);
-        nav_profileImageIV = navigationView.getHeaderView(0).findViewById(R.id.nav_profileImageIV);
-        nav_profileImageIV.setClipToOutline(true);
-        nav_nameTV = navigationView.getHeaderView(0).findViewById(R.id.nav_emailTV);
-        nav_emailTV = navigationView.getHeaderView(0).findViewById(R.id.nav_emailTV);
-
 
         setUpToolbar();
     }
@@ -94,6 +95,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         toggle.syncState();
         navigationView.setNavigationItemSelectedListener(this);
         donateBloodCV.setOnClickListener(this);
+        mainLL.setOnClickListener(this);
 
         getUserFromSharedPreference();
     }
@@ -110,19 +112,17 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         nameTV.setText(userModel.getFullName());
         addressTV.setText(userModel.getAddress());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
-
-        nav_nameTV.setText(userModel.getFullName());
-        nav_emailTV.setText(userModel.getEmail());
-        Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(nav_profileImageIV);
     }
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
 
         if (item.getItemId() == R.id.nav_profile) {
-            startActivity(new Intent(activity, ProfileActivity.class));
+            startActivityForResult(new Intent(activity, ProfileActivity.class), 1);
         } else if (item.getItemId() == R.id.nav_donate_blood) {
             startActivity(new Intent(activity, DonateBloodActivity.class));
+        } else if (item.getItemId() == R.id.nav_logout) {
+            showLogoutDialog();
         }
 
         drawerLayout.closeDrawers();
@@ -133,6 +133,75 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     public void onClick(View v) {
         if (v == donateBloodCV) {
             startActivity(new Intent(activity, DonateBloodActivity.class));
+        } else if (v == mainLL) {
+            startActivityForResult(new Intent(activity, ProfileActivity.class), 1);
         }
+     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1) {
+            if(resultCode == RESULT_OK) {
+                getUserFromSharedPreference();
+            }
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+//        super.onBackPressed();
+        showExitDialog();
+    }
+
+    private void showExitDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setTitle(R.string.dialog_exit_title);
+        builder.setMessage(R.string.dialog_exit_msg);
+        builder.setPositiveButton(R.string.yes_text, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                finishAffinity();
+            }
+        });
+        builder.setNegativeButton(R.string.no_text, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+        AlertDialog dialog = builder.create();
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.show();
+    }
+
+    private void showLogoutDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setTitle(R.string.dialog_logout_title);
+        builder.setMessage(R.string.dialog_logout_msg);
+        builder.setPositiveButton(R.string.logout_text, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                logoutMethod();
+            }
+        });
+        builder.setNegativeButton(R.string.cancel_text, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+        AlertDialog dialog = builder.create();
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.show();
+    }
+
+    private void logoutMethod() {
+        utilityClass.clearSharedPreference();
+        startActivity(new Intent(activity, LoginSignupActivity.class));
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
+        finish();
     }
 }

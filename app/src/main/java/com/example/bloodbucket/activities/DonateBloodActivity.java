@@ -102,6 +102,7 @@ public class DonateBloodActivity extends AppCompatActivity {
         questionList.add(getString(R.string.question_16));
         questionList.add(getString(R.string.question_17));
         questionList.add(getString(R.string.question_18));
+
         QuestionnaireRVAdapter adapter = new QuestionnaireRVAdapter(activity, questionList);
         questionnaireRV.setAdapter(adapter);
     }
