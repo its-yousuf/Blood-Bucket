@@ -39,7 +39,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
     private UtilityClass utilityClass;
     // Profile UI
     private CircularImageView profileImageIV;
-    private TextView nameTV, emailTV, numberTV, addressTV, bloodTypeTV;
+    private TextView nameTV, emailTV, numberTV, addressTV, bloodTypeTV, dateOfBirthTV;
     private FloatingActionButton editProfileFAB, backFAB;
     private MaterialCardView profileCV;
     // Data variables
@@ -70,6 +70,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
         numberTV = findViewById(R.id.numberTV);
         addressTV = findViewById(R.id.addressTV);
         bloodTypeTV = findViewById(R.id.bloodTypeTV);
+        dateOfBirthTV = findViewById(R.id.dateOfBirthTV);
         editProfileFAB = findViewById(R.id.editProfileFAB);
         backFAB = findViewById(R.id.backFAB);
 
@@ -98,6 +99,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
         numberTV.setText(userModel.getNumber());
         addressTV.setText(userModel.getAddress());
         bloodTypeTV.setText(userModel.getBloodType());
+        dateOfBirthTV.setText(userModel.getDateOfBirth());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
     }
 
@@ -114,7 +116,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
 //            expandedImageView.bringToFront();
 //            backFAB.bringToFront();
 
-            zoomImageFromThumb();
+//            zoomImageFromThumb();
         } else if (v == editProfileFAB) {
             Intent intent = new Intent(activity, LoginSignupActivity.class);
             intent.putExtra("activityName", TAG);
