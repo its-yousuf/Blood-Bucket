@@ -71,6 +71,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/fullNameTIET"
                     android:inputType="text"
+                    android:imeOptions="actionNext"
                     android:digits="@string/text_restriction"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
@@ -89,6 +90,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/emailTIET"
                     android:inputType="textEmailAddress"
+                    android:imeOptions="actionNext"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
@@ -106,6 +108,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/numberTIET"
                     android:inputType="number"
+                    android:imeOptions="actionNext"
                     android:maxLength="11"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
@@ -125,6 +128,7 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/addressTIET"
                     android:inputType="text"
+                    android:imeOptions="actionNext"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 

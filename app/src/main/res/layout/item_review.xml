@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/questionTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/TVStyle3"
+        android:gravity="left"
+        android:layout_margin="@dimen/dimen_5_pt"/>
+
+    <TextView
+        android:id="@+id/answerTV"
+        android:layout_below="@id/questionTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearance"
+        android:textColor="@android:color/black"
+        android:layout_alignLeft="@id/questionTV"
+        android:layout_alignRight="@id/questionTV"
+        android:gravity="left"
+        android:layout_marginBottom="@dimen/dimen_5_pt"/>
+
+</RelativeLayout>

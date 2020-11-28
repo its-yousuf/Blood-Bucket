@@ -45,6 +45,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private LinearLayout mainLL;
     // Data variables
     private UserModel userModel;
+    private String donateBloodRequestId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -104,7 +105,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         String userJson = utilityClass.getValueFromSharedPreference("userJson");
         Gson gson = new Gson();
         userModel = gson.fromJson(userJson, UserModel.class);
-
+        donateBloodRequestId = utilityClass.getValueFromSharedPreference("donateBloodRequestId");
         showData();
     }
 
@@ -112,15 +113,19 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         nameTV.setText(userModel.getFullName());
         addressTV.setText(userModel.getAddress());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
+
+        if (donateBloodRequestId != null) {
+            openDonateBloodActivity();
+        }
     }
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
 
         if (item.getItemId() == R.id.nav_profile) {
-            startActivityForResult(new Intent(activity, ProfileActivity.class), 1);
+            openProfileActivity();
         } else if (item.getItemId() == R.id.nav_donate_blood) {
-            startActivity(new Intent(activity, DonateBloodActivity.class));
+            openDonateBloodActivity();
         } else if (item.getItemId() == R.id.nav_logout) {
             showLogoutDialog();
         }
@@ -129,12 +134,22 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         return true;
     }
 
+    private void openDonateBloodActivity() {
+        startActivity(new Intent(activity, DonateBloodActivity.class));
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
+    }
+
+    private void openProfileActivity() {
+        startActivityForResult(new Intent(activity, ProfileActivity.class), 1);
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
+    }
+
     @Override
     public void onClick(View v) {
         if (v == donateBloodCV) {
-            startActivity(new Intent(activity, DonateBloodActivity.class));
+            openDonateBloodActivity();
         } else if (v == mainLL) {
-            startActivityForResult(new Intent(activity, ProfileActivity.class), 1);
+            openProfileActivity();
         }
      }
 

@@ -12,7 +12,6 @@ import android.content.Intent;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
@@ -22,13 +21,9 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
-import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.models.UserModel;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.StorageReference;
 import com.google.gson.Gson;
 import com.mikhaellopez.circularimageview.CircularImageView;
 
@@ -46,10 +41,6 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
     private Animator currentAnimator;
     private int shortAnimationDuration;
     private UserModel userModel;
-    // Firebase variable
-    private FirebaseAuth firebaseAuth;
-    private FirebaseFirestore firebaseDB;
-    private StorageReference firebaseST;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

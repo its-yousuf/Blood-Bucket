@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".fragments.ReviewFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/mainNSV"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/backFAB"
+                android:layout_width="wrap_content"
+                android:src="@drawable/ic_arrow_left"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:layout_margin="@dimen/dimen_5_pt"
+                app:fabSize="mini"/>
+
+            <TextView
+                android:id="@+id/titleTV"
+                android:layout_below="@id/backFAB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/review_text"
+                android:layout_centerHorizontal="true"
+                android:layout_marginBottom="@dimen/dimen_10_pt"
+                android:gravity="center"
+                style="@style/TVStyle2"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/reviewRV"
+                android:layout_below="@id/titleTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:listitem="@layout/item_review"/>
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/doneFAB"
+                android:layout_below="@id/reviewRV"
+                android:layout_centerHorizontal="true"
+                android:layout_width="wrap_content"
+                android:layout_margin="@dimen/dimen_10_pt"
+                android:src="@drawable/ic_arrow_right"
+                android:layout_height="wrap_content"
+                app:fabSize="normal"/>
+
+        </RelativeLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</RelativeLayout>
