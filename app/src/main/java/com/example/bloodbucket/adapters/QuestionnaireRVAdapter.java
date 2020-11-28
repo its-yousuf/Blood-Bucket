@@ -1,6 +1,5 @@
 package com.example.bloodbucket.adapters;
 
-import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,23 +15,21 @@ import java.util.List;
 
 public class QuestionnaireRVAdapter extends RecyclerView.Adapter<QuestionnaireRVAdapter.ItemQuestionnaire> {
 
-    private Activity activity;
     private List<String> questionnaireList;
 
-    public QuestionnaireRVAdapter(Activity activity, List<String> questionnaireList) {
-        this.activity = activity;
+    public QuestionnaireRVAdapter(List<String> questionnaireList) {
         this.questionnaireList = questionnaireList;
     }
 
     @NonNull
     @Override
     public ItemQuestionnaire onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new ItemQuestionnaire(LayoutInflater.from(activity).inflate(R.layout.item_questionnaire, parent, false));
+        return new ItemQuestionnaire(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_questionnaire, parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull ItemQuestionnaire holder, int position) {
-        holder.bindView(questionnaireList.get(position));
+        holder.bind(questionnaireList.get(position));
     }
 
     @Override
@@ -51,7 +48,7 @@ public class QuestionnaireRVAdapter extends RecyclerView.Adapter<QuestionnaireRV
             optionRG = itemView.findViewById(R.id.optionRG);
         }
 
-        private void bindView(String question) {
+        private void bind(String question) {
             questionTV.setText(question);
         }
     }

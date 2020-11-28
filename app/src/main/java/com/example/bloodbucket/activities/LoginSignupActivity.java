@@ -104,7 +104,6 @@ public class LoginSignupActivity extends AppCompatActivity {
         } else {
             showExitDialog();
         }
-
     }
 
     @Override

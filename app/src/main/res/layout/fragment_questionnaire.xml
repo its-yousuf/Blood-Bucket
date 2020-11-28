@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".fragments.QuestionnaireFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/mainNSV"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/cnicTIL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/InfoStyleTIL"
+                android:hint="@string/cnic_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/cnicTIET"
+                    android:inputType="number"
+                    android:digits="1234567890-"
+                    android:maxLength="15"
+                    android:layout_width="match_parent"
+                    android:imeOptions="actionNext"
+                    android:layout_height="match_parent" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/age_genderLL"
+                android:layout_below="@id/cnicTIL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/ageTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/age_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/ageTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/genderTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/DropdownStyleTIL"
+                    android:hint="@string/gender_hint">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/genderACTV"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:cursorVisible="false"
+                        android:inputType="none" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/weight_temperatureLL"
+                android:layout_below="@id/age_genderLL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/weightTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:suffixText=" KG"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/weight_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/weightTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/temperatureTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:suffixText=" °C"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/temperature_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/temperatureTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pulse_bpLL"
+                android:layout_below="@id/weight_temperatureLL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/pulseTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/pulse_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/pulseTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/bloodPressureTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/blood_pressure_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/bloodPressureTIET"
+                        android:inputType="number"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/hemo_hctLL"
+                android:layout_below="@id/weight_temperatureLL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/hemoglobinTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/hemoglobin_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/hemoglobinTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/hctTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/hct_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/hctTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/plt_wbcLL"
+                android:layout_below="@id/hemo_hctLL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/countPLTTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/count_plt_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/countPLTTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionNext"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/wbcTIL"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    style="@style/InfoStyleTIL"
+                    android:hint="@string/wbc_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/wbcTIET"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/questionnaireRV"
+                android:layout_below="@id/plt_wbcLL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:listitem="@layout/item_questionnaire"/>
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/doneFAB"
+                android:layout_below="@id/questionnaireRV"
+                android:layout_centerHorizontal="true"
+                android:layout_width="wrap_content"
+                android:layout_margin="@dimen/dimen_10_pt"
+                android:src="@drawable/ic_arrow_right"
+                android:layout_height="wrap_content"
+                app:fabSize="normal"/>
+
+        </RelativeLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

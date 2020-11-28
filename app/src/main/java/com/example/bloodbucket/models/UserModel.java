@@ -1,9 +1,13 @@
 package com.example.bloodbucket.models;
 
+import com.google.firebase.firestore.DocumentId;
+
 import java.io.Serializable;
 
 public class UserModel implements Serializable {
 
+    @DocumentId
+    private String id;
     private String profileImageURL, fullName, email, number, address, bloodType, dateOfBirth;
     private Long bloodDonated, bloodReceived;
 
@@ -59,5 +63,9 @@ public class UserModel implements Serializable {
 
     public Long getBloodReceived() {
         return bloodReceived;
+    }
+
+    public String getId() {
+        return id;
     }
 }

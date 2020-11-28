@@ -12,7 +12,6 @@ import android.content.Intent;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
@@ -22,13 +21,9 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
-import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.models.UserModel;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.StorageReference;
 import com.google.gson.Gson;
 import com.mikhaellopez.circularimageview.CircularImageView;
 
@@ -39,17 +34,13 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
     private UtilityClass utilityClass;
     // Profile UI
     private CircularImageView profileImageIV;
-    private TextView nameTV, emailTV, numberTV, addressTV, bloodTypeTV;
+    private TextView nameTV, emailTV, numberTV, addressTV, bloodTypeTV, dateOfBirthTV;
     private FloatingActionButton editProfileFAB, backFAB;
     private MaterialCardView profileCV;
     // Data variables
     private Animator currentAnimator;
     private int shortAnimationDuration;
     private UserModel userModel;
-    // Firebase variable
-    private FirebaseAuth firebaseAuth;
-    private FirebaseFirestore firebaseDB;
-    private StorageReference firebaseST;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,6 +61,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
         numberTV = findViewById(R.id.numberTV);
         addressTV = findViewById(R.id.addressTV);
         bloodTypeTV = findViewById(R.id.bloodTypeTV);
+        dateOfBirthTV = findViewById(R.id.dateOfBirthTV);
         editProfileFAB = findViewById(R.id.editProfileFAB);
         backFAB = findViewById(R.id.backFAB);
 
@@ -98,6 +90,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
         numberTV.setText(userModel.getNumber());
         addressTV.setText(userModel.getAddress());
         bloodTypeTV.setText(userModel.getBloodType());
+        dateOfBirthTV.setText(userModel.getDateOfBirth());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
     }
 
@@ -114,7 +107,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
 //            expandedImageView.bringToFront();
 //            backFAB.bringToFront();
 
-            zoomImageFromThumb();
+//            zoomImageFromThumb();
         } else if (v == editProfileFAB) {
             Intent intent = new Intent(activity, LoginSignupActivity.class);
             intent.putExtra("activityName", TAG);
