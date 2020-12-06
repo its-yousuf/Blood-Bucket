@@ -621,6 +621,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                         addPhotoFAB.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(activity, R.color.colorAccent)));
                     }
                 }
+                @Override
+                public void onImagePickerError(@NonNull Throwable error, @NonNull MediaSource source) {
+                    //Some error handling
+                    error.printStackTrace();
+                }
             });
         }
     }
