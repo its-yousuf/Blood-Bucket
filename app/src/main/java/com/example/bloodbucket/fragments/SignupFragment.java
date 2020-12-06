@@ -197,7 +197,6 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
             signupFAB.setOnFocusChangeListener(this);
         }
 
-
         setUpBloodDropdownMenu();
     }
 
@@ -576,6 +575,8 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
             }
         } else if (v == addressTIET && !hasFocus) {
             utilityClass.validateField(addressTIET, addressTIL, "Please enter your Address");
+        } else if (v == bloodTypeACTV && hasFocus) {
+            utilityClass.hideSoftKeyboard();
         } else if (v == bloodTypeACTV && !hasFocus) {
             String bloodType;
             if (bloodTypePosition == -1) {

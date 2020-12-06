@@ -1,41 +1,41 @@
 package com.example.bloodbucket.activities;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.widget.NestedScrollView;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.app.Activity;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.example.bloodbucket.R;
-import com.example.bloodbucket.adapters.QuestionnaireRVAdapter;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.example.bloodbucket.classes.UtilityClass;
+import com.example.bloodbucket.fragments.ConfirmationFragment;
+import com.example.bloodbucket.fragments.QuestionnaireFragment;
 
 public class DonateBloodActivity extends AppCompatActivity {
 
     private static final String TAG = "DonateBloodActivity";
+    private static final String QUESTIONNAIRE_TAG = "QuestionnaireFragment";
+    private static final String CONFIRMATION_TAG = "ConfirmationFragment";
     private Activity activity;
+    private UtilityClass utilityClass;
     // Toolbar UI
     private Toolbar toolbar;
     private TextView toolbarTitleTV;
-    // Donate Blood UI
-    private AutoCompleteTextView genderACTV;
-    private RecyclerView questionnaireRV;
-    private NestedScrollView mainSV;
     // Data variables
-    private List<String> genderList;
-    private List<String> questionList;
+    private String donateBloodRequestId;
+    // Fragment variables
+    private FragmentManager fragmentManager;
+    private FragmentTransaction fragmentTransaction;
+    private Fragment fragment;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,19 +45,16 @@ public class DonateBloodActivity extends AppCompatActivity {
         bindViews();
     }
 
+
+
     private void bindViews() {
         activity = this;
+        utilityClass = new UtilityClass(activity);
         // Toolbar UI
         toolbar = findViewById(R.id.toolbar);
         toolbarTitleTV = findViewById(R.id.toolbarTitleTV);
         // Donate Blood UI
-        mainSV = findViewById(R.id.mainSV);
-//        mainSV.fullScroll(View.FOCUS_DOWN);
-//        mainSV.setSmoothScrollingEnabled(false);
-        genderACTV = findViewById(R.id.genderACTV);
-        questionnaireRV = findViewById(R.id.questionnaireRV);
-        questionnaireRV.setHasFixedSize(true);
-        questionnaireRV.setLayoutManager(new LinearLayoutManager(activity));
+
 
         setUpToolbar();
     }
@@ -69,43 +66,28 @@ public class DonateBloodActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayShowHomeEnabled(true);
         toolbarTitleTV.setText("Donate Blood");
 
-        setUpGenderMenu();
+        getDonateBloodRequestIdFromSharedPreference();
     }
 
-    private void setUpGenderMenu() {
-        genderList = new ArrayList<>();
-        genderList.add(getString(R.string.gneder_male));
-        genderList.add(getString(R.string.gender_female));
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, genderList);
-        genderACTV.setAdapter(adapter);
+    private void getDonateBloodRequestIdFromSharedPreference() {
+        donateBloodRequestId = utilityClass.getValueFromSharedPreference("donateBloodRequestId");
 
-        setUpQuestionnaireList();
+        if (donateBloodRequestId != null) {
+            setUpFragment(new ConfirmationFragment(), CONFIRMATION_TAG, 0, 0);
+        } else {
+            setUpFragment(new QuestionnaireFragment(), QUESTIONNAIRE_TAG, 0, 0);
+        }
     }
 
-    private void setUpQuestionnaireList() {
-        questionList = new ArrayList<>();
-        questionList.add(getString(R.string.question_1));
-        questionList.add(getString(R.string.question_2));
-        questionList.add(getString(R.string.question_3));
-        questionList.add(getString(R.string.question_4));
-        questionList.add(getString(R.string.question_5));
-        questionList.add(getString(R.string.question_6));
-        questionList.add(getString(R.string.question_7));
-        questionList.add(getString(R.string.question_8));
-        questionList.add(getString(R.string.question_9));
-        questionList.add(getString(R.string.question_10));
-        questionList.add(getString(R.string.question_11));
-        questionList.add(getString(R.string.question_12));
-        questionList.add(getString(R.string.question_13));
-        questionList.add(getString(R.string.question_14));
-        questionList.add(getString(R.string.question_15));
-        questionList.add(getString(R.string.question_16));
-        questionList.add(getString(R.string.question_17));
-        questionList.add(getString(R.string.question_18));
-
-        QuestionnaireRVAdapter adapter = new QuestionnaireRVAdapter(activity, questionList);
-        questionnaireRV.setAdapter(adapter);
+    private void setUpFragment(Fragment frag, String tag, int startAnimation, int endAnimation) {
+        fragmentManager = getSupportFragmentManager();
+        fragmentTransaction = fragmentManager.beginTransaction();
+        fragment = frag;
+        fragmentTransaction.setCustomAnimations(startAnimation, endAnimation);
+        fragmentTransaction.replace(R.id.fragment_container, fragment, tag);
+        fragmentTransaction.commit();
     }
+
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
@@ -114,5 +96,38 @@ public class DonateBloodActivity extends AppCompatActivity {
             onBackPressed();
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public void onBackPressed() {
+        fragment = fragmentManager.findFragmentById(R.id.fragment_container);
+        if (fragment.getTag().equals(CONFIRMATION_TAG)) {
+            showExitDialog();
+        } else {
+            super.onBackPressed();
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
+        }
+    }
+
+    private void showExitDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setTitle("EXIT APPLICATION");
+        builder.setMessage("Do you wish to exit the application?");
+        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                finishAffinity();
+            }
+        });
+        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+        AlertDialog dialog = builder.create();
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.show();
     }
 }

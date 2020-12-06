@@ -139,6 +139,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
                                     intent.putExtra("activityName", TAG);
                                     intent.putExtra("userModel", userModel);
                                     startActivity(intent);
+                                    getActivity().overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
                                 }
                             }
                         }
