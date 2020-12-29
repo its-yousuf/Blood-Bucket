@@ -8,6 +8,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.app.Activity;
 import android.content.DialogInterface;
@@ -23,6 +24,7 @@ import com.example.bloodbucket.R;
 import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.fragments.SignupFragment;
 import com.example.bloodbucket.models.UserModel;
+import com.example.bloodbucket.view_models.LoginFragmentVM;
 
 public class LoginSignupActivity extends AppCompatActivity {
 
@@ -39,6 +41,7 @@ public class LoginSignupActivity extends AppCompatActivity {
     private Fragment fragment;
     // Data variables
     private String activityName;
+    private LoginFragmentVM loginFragmentVM;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,6 +79,7 @@ public class LoginSignupActivity extends AppCompatActivity {
             setUpFragment(new SignupFragment(), PROFILE_TAG, 0, 0);
         } else {
             setUpFragment(new LoginFragment(), LOGIN_TAG, 0, 0);
+//            loginFragmentVM = new ViewModelProvider(this).get(LoginFragmentVM.class);
         }
     }
 

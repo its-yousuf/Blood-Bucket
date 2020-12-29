@@ -40,7 +40,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private Advance3DDrawerLayout drawerLayout;
     private NavigationView navigationView;
     private CircularImageView profileImageIV;
-    private TextView nameTV, addressTV;
+    private TextView nameTV, bloodTypeTV;
     private MaterialCardView donateBloodCV;
     private LinearLayout mainLL;
     // Data variables
@@ -67,7 +67,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         profileImageIV = findViewById(R.id.profileImageIV);
         findViewById(R.id.profileFAB).setVisibility(View.GONE);
         nameTV = findViewById(R.id.nameTV);
-        addressTV = findViewById(R.id.addressTV);
+        bloodTypeTV = findViewById(R.id.bloodTypeTV);
         donateBloodCV = findViewById(R.id.donateBloodCV);
         drawerLayout = findViewById(R.id.drawerLayout);
         drawerLayout.setViewRotation(GravityCompat.START, 15); // set degree of Y-rotation ( value : 0 -> 45)
@@ -111,7 +111,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
 
     private void showData() {
         nameTV.setText(userModel.getFullName());
-        addressTV.setText(userModel.getAddress());
+        bloodTypeTV.setText(userModel.getBloodType());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
 
         if (donateBloodRequestId != null) {

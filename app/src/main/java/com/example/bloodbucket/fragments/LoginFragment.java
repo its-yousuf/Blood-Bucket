@@ -6,6 +6,9 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelProviders;
 
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -13,11 +16,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.activities.OTPActivity;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.UserModel;
+import com.example.bloodbucket.view_models.LoginFragmentVM;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -41,6 +46,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     private FloatingActionButton signupFAB, loginFAB;
     // Firebase variable
     private FirebaseFirestore firebaseDB;
+    private LoginFragmentVM loginFragmentVM;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -121,6 +127,17 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
             utilityClass.enableTILError(numberTIL, "Your number should start from '03'");
         } else if (!numberTIL.isErrorEnabled()) {
+//            loginFragmentVM = new ViewModelProvider(requireActivity()).get(LoginFragmentVM.class);
+//            loginFragmentVM.checkIfUserExists(number).observe(this, new Observer<UserModel>() {
+//                @Override
+//                public void onChanged(UserModel userModel) {
+//                    if (userModel != null) {
+//                        Toast.makeText(activity, "Exist", Toast.LENGTH_SHORT).show();
+//                    } else {
+//                        utilityClass.enableTILError(numberTIL, "Number does not exist. Signup");
+//                    }
+//                }
+//            });
             checkIfUserExist(number);
         }
     }
