@@ -98,7 +98,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         View view = inflater.inflate(R.layout.fragment_signup, container, false);
 
         getValuesOnCreate();
-        bindViews(view);
+        bindUI(view);
         return view;
     }
 
@@ -109,7 +109,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         }
     }
 
-    private void bindViews(View view) {
+    private void bindUI(View view) {
         activity = getActivity();
         fragment = this;
         utilityClass = new UtilityClass(activity);

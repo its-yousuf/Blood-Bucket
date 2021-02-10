@@ -41,7 +41,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private NavigationView navigationView;
     private CircularImageView profileImageIV;
     private TextView nameTV, bloodTypeTV;
-    private MaterialCardView donateBloodCV;
+    private MaterialCardView donateBloodCV, receiveBloodCV;
     private LinearLayout mainLL;
     // Data variables
     private UserModel userModel;
@@ -69,6 +69,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         nameTV = findViewById(R.id.nameTV);
         bloodTypeTV = findViewById(R.id.bloodTypeTV);
         donateBloodCV = findViewById(R.id.donateBloodCV);
+        receiveBloodCV = findViewById(R.id.receiveBloodCV);
         drawerLayout = findViewById(R.id.drawerLayout);
         drawerLayout.setViewRotation(GravityCompat.START, 15); // set degree of Y-rotation ( value : 0 -> 45)
         drawerLayout.setViewScale(GravityCompat.START, 0.9f); //set height scale for main view (0f to 1f)
@@ -96,6 +97,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         toggle.syncState();
         navigationView.setNavigationItemSelectedListener(this);
         donateBloodCV.setOnClickListener(this);
+        receiveBloodCV.setOnClickListener(this);
         mainLL.setOnClickListener(this);
 
         getUserFromSharedPreference();
@@ -134,6 +136,17 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         return true;
     }
 
+    @Override
+    public void onClick(View v) {
+        if (v == donateBloodCV) {
+            openDonateBloodActivity();
+        } else if (v == receiveBloodCV) {
+            openReceiveBloodActivity();
+        } else if (v == mainLL) {
+            openProfileActivity();
+        }
+    }
+
     private void openDonateBloodActivity() {
         startActivity(new Intent(activity, DonateBloodActivity.class));
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
@@ -144,14 +157,10 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
     }
 
-    @Override
-    public void onClick(View v) {
-        if (v == donateBloodCV) {
-            openDonateBloodActivity();
-        } else if (v == mainLL) {
-            openProfileActivity();
-        }
-     }
+    private void openReceiveBloodActivity() {
+        startActivity(new Intent(activity, ReceiveBloodActivity.class));
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {

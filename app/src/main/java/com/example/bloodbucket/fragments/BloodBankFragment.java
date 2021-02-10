@@ -1,4 +1,4 @@
-package com.example.bloodbucket.activities;
+package com.example.bloodbucket.fragments;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -15,7 +15,6 @@ import android.widget.AutoCompleteTextView;
 
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
-import com.example.bloodbucket.fragments.ReviewFragment;
 import com.example.bloodbucket.models.ReviewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputLayout;
@@ -49,7 +48,7 @@ public class BloodBankFragment extends Fragment implements View.OnClickListener,
         View view = inflater.inflate(R.layout.fragment_blood_bank, container, false);
 
         getValuesOnCreate();
-        bindView(view);
+        bindUI(view);
         return view;
     }
 
@@ -60,7 +59,7 @@ public class BloodBankFragment extends Fragment implements View.OnClickListener,
         }
     }
 
-    private void bindView(View view) {
+    private void bindUI(View view) {
         activity = getActivity();
         utilityClass = new UtilityClass(activity);
         // Blood Bank

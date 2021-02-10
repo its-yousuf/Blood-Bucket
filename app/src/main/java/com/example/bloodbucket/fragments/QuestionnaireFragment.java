@@ -26,7 +26,6 @@ import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import com.example.bloodbucket.R;
-import com.example.bloodbucket.activities.BloodBankFragment;
 import com.example.bloodbucket.adapters.QuestionnaireRVAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.ReviewModel;
@@ -65,11 +64,11 @@ public class QuestionnaireFragment extends Fragment implements View.OnClickListe
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_questionnaire, container, false);
 
-        bindViews(view);
+        bindUI(view);
         return view;
     }
 
-    private void bindViews(View view) {
+    private void bindUI(View view) {
         activity = getActivity();
         utilityClass = new UtilityClass(activity);
         // Questionnaire UI

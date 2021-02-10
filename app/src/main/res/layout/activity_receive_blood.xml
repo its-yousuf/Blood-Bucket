@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.ReceiveBloodActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_height="@dimen/dimen_100_pt"
+        android:background="@color/colorPrimary"/>
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/app_toolbar"/>
+
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_below="@id/toolbarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/dimen_10_pt"
+        android:layout_marginBottom="@dimen/dimen_5_pt"
+        android:layout_marginLeft="@dimen/dimen_3_pt"
+        android:layout_marginRight="@dimen/dimen_3_pt"
+        android:background="@drawable/round_frame_layout"
+        android:elevation="@dimen/dimen_5_pt" />
+
+</RelativeLayout>

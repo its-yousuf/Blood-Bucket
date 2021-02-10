@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragments.ReceivingRequirementFragment">
+
+    <TextView
+        android:id="@+id/titleTV"
+        android:layout_above="@id/headingTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dimen_20_pt"
+        android:text="@string/blood_requirement_form_text"
+        android:layout_centerHorizontal="true"
+        android:layout_marginLeft="@dimen/dimen_5_pt"
+        android:layout_marginRight="@dimen/dimen_5_pt"
+        android:gravity="center"
+        style="@style/TVStyle2"/>
+
+    <TextView
+        android:id="@+id/headingTV"
+        android:layout_above="@id/requirementLL"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/dimen_10_pt"
+        android:text="@string/following_details_text"
+        android:layout_marginLeft="@dimen/dimen_5_pt"
+        android:layout_marginRight="@dimen/dimen_5_pt"
+        style="@style/TVStyle5"
+        android:gravity="center" />
+
+    <RelativeLayout
+        android:id="@+id/requirementLL"
+        android:layout_centerInParent="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/bloodTypeTIL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/DropdownStyleTIL"
+            android:hint="@string/blood_type_hint">
+
+            <AutoCompleteTextView
+                android:id="@+id/bloodTypeACTV"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:cursorVisible="false"
+                android:imeOptions="actionNext"
+                android:inputType="none" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/quantityTIL"
+            android:layout_below="@id/bloodTypeTIL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/InfoStyleTIL"
+            android:hint="Number of Bottles">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/quantityTIET"
+                android:inputType="number"
+                android:digits="1234567890"
+                android:maxLength="2"
+                android:layout_width="match_parent"
+                android:imeOptions="actionNext"
+                android:layout_height="match_parent" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/bloodBankTIL"
+            android:layout_below="@id/quantityTIL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/DropdownStyleTIL"
+            android:hint="@string/blood_bank_hint">
+
+            <AutoCompleteTextView
+                android:id="@+id/bloodBankACTV"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:cursorVisible="false"
+                android:inputType="none" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/timeTIL"
+            android:layout_below="@id/bloodBankTIL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/DropdownStyleTIL"
+            android:hint="@string/time_period_hint">
+
+            <AutoCompleteTextView
+                android:id="@+id/timeACTV"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:cursorVisible="false"
+                android:inputType="none" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </RelativeLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/doneFAB"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_width="wrap_content"
+        android:layout_margin="@dimen/dimen_10_pt"
+        android:src="@drawable/ic_arrow_right"
+        android:layout_height="wrap_content"
+        app:fabSize="normal"/>
+
+</RelativeLayout>
