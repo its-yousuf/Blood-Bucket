@@ -1,29 +1,20 @@
 package com.example.bloodbucket.activities;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
-import androidx.lifecycle.ViewModelProvider;
 
 import android.app.Activity;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.util.Log;
 import android.view.MenuItem;
-import android.widget.TextView;
-import android.widget.Toast;
-
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.fragments.SignupFragment;
-import com.example.bloodbucket.models.UserModel;
 import com.example.bloodbucket.view_models.LoginFragmentVM;
 
 public class LoginSignupActivity extends AppCompatActivity {
@@ -60,10 +51,10 @@ public class LoginSignupActivity extends AppCompatActivity {
 //            }
         }
 
-        bindViews();
+        bindUI();
     }
 
-    private void bindViews() {
+    private void bindUI() {
         activity = this;
         // Toolbar UI
         toolbar = findViewById(R.id.toolbar);

@@ -1,13 +1,10 @@
 package com.example.bloodbucket.fragments;
 
 import android.app.Activity;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -17,11 +14,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.DataSource;
-import com.bumptech.glide.load.engine.GlideException;
-import com.bumptech.glide.load.resource.gif.GifDrawable;
-import com.bumptech.glide.request.RequestListener;
-import com.bumptech.glide.request.target.Target;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -53,11 +45,11 @@ public class ConfirmationFragment extends Fragment implements View.OnClickListen
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_confirmation, container, false);
 
-        bindViews(view);
+        bindUI(view);
         return view;
     }
 
-    private void bindViews(View view) {
+    private void bindUI(View view) {
         activity = getActivity();
         utilityClass = new UtilityClass(activity);
         // Blood Bank

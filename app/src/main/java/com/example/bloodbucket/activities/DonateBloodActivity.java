@@ -42,19 +42,17 @@ public class DonateBloodActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_donate_blood);
 
-        bindViews();
+        bindUI();
     }
 
 
 
-    private void bindViews() {
+    private void bindUI() {
         activity = this;
         utilityClass = new UtilityClass(activity);
         // Toolbar UI
         toolbar = findViewById(R.id.toolbar);
         toolbarTitleTV = findViewById(R.id.toolbarTitleTV);
-        // Donate Blood UI
-
 
         setUpToolbar();
     }

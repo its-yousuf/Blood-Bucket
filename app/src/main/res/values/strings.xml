@@ -97,4 +97,7 @@
     <string name="review_text">Review</string>
     <string name="awaiting_confrimation_title">awaiting confrimation</string>
     <string name="request_accepted_text">Request Accepted</string>
+    <string name="time_period_hint">Time Period</string>
+    <string name="blood_requirement_form_text">Blood Requirement Form</string>
+    <string name="following_details_text">Please fill out the following details</string>
 </resources>
