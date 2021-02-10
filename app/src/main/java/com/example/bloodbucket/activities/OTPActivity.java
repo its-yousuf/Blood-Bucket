@@ -292,6 +292,7 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
         });
     }
 
+
 //    private void updateUserProfile(String url) {
 //        if (url != null) {
 //            userModel.setProfileImageURL(url);

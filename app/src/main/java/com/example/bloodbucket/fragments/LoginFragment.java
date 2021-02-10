@@ -72,7 +72,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         numberTIET = view.findViewById(R.id.numberTIET);
         signupFAB = view.findViewById(R.id.signupFAB);
         loginFAB = view.findViewById(R.id.loginFAB);
-        // Firebase variable
+        // Firebase variable// establish connection
         firebaseDB = FirebaseFirestore.getInstance();
 
         bindListeners();
@@ -81,6 +81,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     private void bindListeners() {
         signupFAB.setOnClickListener(this);
         loginFAB.setOnClickListener(this);
+
 
         setUpTIETTextWatcher();
     }
