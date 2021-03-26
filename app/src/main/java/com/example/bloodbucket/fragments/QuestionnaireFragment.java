@@ -39,8 +39,7 @@ import java.util.List;
 
 public class QuestionnaireFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
-    private static final String TAG = "QuestionnaireFragment";
-    private static final String BLOOD_BANK_TAG = "BloodBankFragment";
+    public static final String TAG = "QuestionnaireFragment";
     private Activity activity;
     private UtilityClass utilityClass;
     // Questionnaire UI
@@ -70,7 +69,7 @@ public class QuestionnaireFragment extends Fragment implements View.OnClickListe
 
     private void bindUI(View view) {
         activity = getActivity();
-        utilityClass = new UtilityClass(activity);
+        utilityClass = new UtilityClass(this);
         // Questionnaire UI
         mainNSV = view.findViewById(R.id.mainNSV);
         questionnaireRV = view.findViewById(R.id.questionnaireRV);
@@ -402,7 +401,7 @@ public class QuestionnaireFragment extends Fragment implements View.OnClickListe
             fragment.setArguments(bundle);
             getActivity().getSupportFragmentManager().beginTransaction()
                     .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left)
-                    .replace(R.id.fragment_container, fragment, BLOOD_BANK_TAG)
+                    .replace(R.id.fragment_container, fragment, BloodBankFragment.TAG)
                     .addToBackStack(null)
                     .commit();
         }

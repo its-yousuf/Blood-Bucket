@@ -5,6 +5,4 @@
     <stroke android:width="@dimen/dimen_1_pt"
         android:color="@color/colorPrimaryDark"/>
 
-    <solid android:color="@color/colorGray"/>
-
 </shape>

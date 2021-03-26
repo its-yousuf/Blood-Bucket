@@ -7,30 +7,58 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
+import androidx.core.widget.NestedScrollView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
+import com.example.bloodbucket.adapters.RequestRVAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
+import com.example.bloodbucket.models.DonorStatusModel;
+import com.example.bloodbucket.models.RequestModel;
+import com.example.bloodbucket.models.ReceiveBloodRequestModel;
 import com.example.bloodbucket.models.UserModel;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.navigation.NavigationView;
-import com.google.gson.Gson;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.infideap.drawerbehavior.Advance3DDrawerLayout;
 import com.mikhaellopez.circularimageview.CircularImageView;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.List;
+
 public class HomeActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, View.OnClickListener {
 
-    private static final String TAG = "HomeActivity";
+    public static final String TAG = "HomeActivity";
     private Activity activity;
     private UtilityClass utilityClass;
     // Toolbar UI
@@ -40,12 +68,20 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private Advance3DDrawerLayout drawerLayout;
     private NavigationView navigationView;
     private CircularImageView profileImageIV;
-    private TextView nameTV, bloodTypeTV;
+    private TextView nameTV, bloodTypeTV, noRequestTV;
     private MaterialCardView donateBloodCV, receiveBloodCV;
+    private MaterialButton refreshBN;
     private LinearLayout mainLL;
+    private SwipeRefreshLayout swipeRL;
+    private NestedScrollView homeNSV;
+    private RecyclerView requestRV;
     // Data variables
     private UserModel userModel;
     private String donateBloodRequestId;
+    private List<RequestModel> requestModelList;
+    private boolean executedOnce = false;
+    // Firebase variables
+    private DatabaseReference firebaseRTDB;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +91,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         bindUI();
     }
 
+    @SuppressLint("NewApi")
     private void bindUI() {
         activity = this;
         utilityClass = new UtilityClass(activity);
@@ -64,12 +101,17 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         toolbarTitleTV.setText("home");
         // Home UI
         mainLL = findViewById(R.id.mainLL);
+        homeNSV = findViewById(R.id.homeNSV);
+        swipeRL = findViewById(R.id.swipeRL);
+        swipeRL.setColorSchemeColors(getColor(R.color.colorPrimaryDark), getColor(R.color.colorPrimary), getColor(R.color.colorPrimaryLight));
         profileImageIV = findViewById(R.id.profileImageIV);
         findViewById(R.id.profileFAB).setVisibility(View.GONE);
+        noRequestTV = findViewById(R.id.noRequestTV);
         nameTV = findViewById(R.id.nameTV);
         bloodTypeTV = findViewById(R.id.bloodTypeTV);
         donateBloodCV = findViewById(R.id.donateBloodCV);
         receiveBloodCV = findViewById(R.id.receiveBloodCV);
+        refreshBN = findViewById(R.id.refreshBN);
         drawerLayout = findViewById(R.id.drawerLayout);
         drawerLayout.setViewRotation(GravityCompat.START, 15); // set degree of Y-rotation ( value : 0 -> 45)
         drawerLayout.setViewScale(GravityCompat.START, 0.9f); //set height scale for main view (0f to 1f)
@@ -79,6 +121,12 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         drawerLayout.setContrastThreshold(3); //set maximum of contrast ratio between white text and background color.
         drawerLayout.setRadius(GravityCompat.START, 25); //set end container's corner radius (dimension)
         navigationView = findViewById(R.id.navigationView);
+        requestRV = findViewById(R.id.requestRV);
+        requestRV.setNestedScrollingEnabled(false);
+        requestRV.setHasFixedSize(true);
+        requestRV.setLayoutManager(new LinearLayoutManager(this));
+        // Firebase variables
+        firebaseRTDB = FirebaseDatabase.getInstance().getReference();
 
         setUpToolbar();
     }
@@ -98,15 +146,44 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         navigationView.setNavigationItemSelectedListener(this);
         donateBloodCV.setOnClickListener(this);
         receiveBloodCV.setOnClickListener(this);
+        refreshBN.setOnClickListener(this);
         mainLL.setOnClickListener(this);
+        swipeRL.setOnRefreshListener(refreshListener);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            homeNSV.setOnScrollChangeListener(new View.OnScrollChangeListener() {
+                @Override
+                public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+                    if (scrollY == 0)
+                        swipeRL.setEnabled(true);
+                    else
+                        swipeRL.setEnabled(false);
+
+                }
+            });
+        }
+
 
         getUserFromSharedPreference();
     }
 
+    private SwipeRefreshLayout.OnRefreshListener refreshListener = new SwipeRefreshLayout.OnRefreshListener() {
+        @Override
+        public void onRefresh() {
+            swipeRL.setRefreshing(false);
+            refreshMethod();
+        }
+    };
+
+    private void refreshMethod() {
+        utilityClass.showProgressbar();
+        executedOnce = false;
+        refreshBN.setVisibility(View.GONE);
+        firebaseRTDB.child("Receive-Blood-Request").removeEventListener(allPendingRequestsListener);
+        firebaseRTDB.child("Receive-Blood-Request").addValueEventListener(allPendingRequestsListener);
+    }
+
     private void getUserFromSharedPreference() {
-        String userJson = utilityClass.getValueFromSharedPreference("userJson");
-        Gson gson = new Gson();
-        userModel = gson.fromJson(userJson, UserModel.class);
+        userModel = utilityClass.getUser();
         donateBloodRequestId = utilityClass.getValueFromSharedPreference("donateBloodRequestId");
         showData();
     }
@@ -116,18 +193,91 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         bloodTypeTV.setText(userModel.getBloodType());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
 
+        utilityClass.showProgressbar();
+        firebaseRTDB.child("Receive-Blood-Request").addValueEventListener(allPendingRequestsListener);
+
         if (donateBloodRequestId != null) {
-            openDonateBloodActivity();
+            openActivityWithAnimation(DonateBloodActivity.class);
         }
     }
 
+    private ValueEventListener allPendingRequestsListener = new ValueEventListener() {
+        @Override
+        public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+            requestModelList = new ArrayList<>();
+            for (DataSnapshot singleUser: dataSnapshot.getChildren()) {
+                for (DataSnapshot singleRequest: singleUser.getChildren()) {
+                    String requestStatus = singleRequest.child("requestStatus").getValue(String.class);
+                    int quantity = singleRequest.child("number_of_Bottles").getValue(Integer.class);
+                    List<DonorStatusModel> donorStatusModelList;
+                    try {
+                        donorStatusModelList = (List<DonorStatusModel>) singleRequest.child("donorStatusModelList").getValue();
+                    } catch (Exception e) {
+                        Log.e(TAG, "Donor list not found");
+                        donorStatusModelList = null;
+                    }
+                    if (requestStatus.equalsIgnoreCase("pending") && (donorStatusModelList == null ||donorStatusModelList.size() != quantity)) {
+                        requestModelList.add(new RequestModel(
+                                singleUser.getKey(),
+                                singleRequest.getKey(),
+                                singleRequest.getValue(ReceiveBloodRequestModel.class)
+                        ));
+                    }
+                }
+            }
+            if (requestModelList != null && requestModelList.size() != 0) {
+                Collections.sort(requestModelList, new Comparator<RequestModel>() {
+                    public int compare(RequestModel o1, RequestModel o2) {
+                        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy, hh:mm a");
+                        Date o1_date = null;
+                        Date o2_date = null;
+                        try {
+                            o1_date = formatter.parse(o1.getReceiveBloodRequestModel().requestDateTime);
+                            o2_date = formatter.parse(o2.getReceiveBloodRequestModel().requestDateTime);
+                        } catch (ParseException e) {
+                            Log.e(TAG, "calculateDateTime: " + e);
+                            e.printStackTrace();
+                            return 0;
+                        }
+                        return o2_date.compareTo(o1_date);
+                    }
+                });
+                if (!executedOnce) {
+                    RequestRVAdapter adapter = new RequestRVAdapter(requestModelList);
+                    requestRV.setAdapter(adapter);
+                    executedOnce = true;
+                    noRequestTV.setVisibility(View.GONE);
+                    requestRV.setVisibility(View.VISIBLE);
+                    utilityClass.hideProgressbar();
+                } else {
+                    refreshBN.setVisibility(View.VISIBLE);
+                    Animation animation = AnimationUtils.loadAnimation(activity, R.anim.top_to_bottom);
+                    refreshBN.startAnimation(animation);
+                }
+
+            } else {
+                noRequestTV.setVisibility(View.VISIBLE);
+                requestRV.setVisibility(View.GONE);
+            }
+        }
+
+        @Override
+        public void onCancelled(@NonNull DatabaseError databaseError) {
+            Toast.makeText(activity, "" + databaseError.getMessage(), Toast.LENGTH_SHORT).show();
+            Log.e(TAG, "allPendingRequestsListener: onCancelled: " + databaseError);
+        }
+    };
+
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-
         if (item.getItemId() == R.id.nav_profile) {
-            openProfileActivity();
+            openActivityWithAnimation(ProfileActivity.class, 1);
         } else if (item.getItemId() == R.id.nav_donate_blood) {
-            openDonateBloodActivity();
+            openActivityWithAnimation(DonateBloodActivity.class);
+        } else if (item.getItemId() == R.id.nav_request_blood) {
+            openActivityWithAnimation(RequestBloodActivity.class);
+        } else if (item.getItemId() == R.id.nav_history) {
+            openActivityWithAnimation(HistoryActivity.class);
         } else if (item.getItemId() == R.id.nav_logout) {
             showLogoutDialog();
         }
@@ -139,26 +289,24 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     @Override
     public void onClick(View v) {
         if (v == donateBloodCV) {
-            openDonateBloodActivity();
+            openActivityWithAnimation(DonateBloodActivity.class);
         } else if (v == receiveBloodCV) {
-            openReceiveBloodActivity();
+            openActivityWithAnimation(RequestBloodActivity.class);
         } else if (v == mainLL) {
-            openProfileActivity();
+            openActivityWithAnimation(ProfileActivity.class, 1);
+        } else if (v == refreshBN) {
+            homeNSV.fullScroll(ScrollView.FOCUS_UP);
+            refreshMethod();
         }
     }
 
-    private void openDonateBloodActivity() {
-        startActivity(new Intent(activity, DonateBloodActivity.class));
+    private void openActivityWithAnimation(Class activityClass) {
+        startActivity(new Intent(activity, activityClass));
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
     }
 
-    private void openProfileActivity() {
-        startActivityForResult(new Intent(activity, ProfileActivity.class), 1);
-        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
-    }
-
-    private void openReceiveBloodActivity() {
-        startActivity(new Intent(activity, ReceiveBloodActivity.class));
+    private void openActivityWithAnimation(Class activityClass, int requestCode) {
+        startActivityForResult(new Intent(activity, activityClass), requestCode);
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
     }
 
@@ -167,6 +315,8 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 1) {
             if(resultCode == RESULT_OK) {
+                executedOnce = false;
+                firebaseRTDB.child("Receive-Blood-Request").removeEventListener(allPendingRequestsListener);
                 getUserFromSharedPreference();
             }
         }
@@ -174,7 +324,6 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
 
     @Override
     public void onBackPressed() {
-//        super.onBackPressed();
         showExitDialog();
     }
 

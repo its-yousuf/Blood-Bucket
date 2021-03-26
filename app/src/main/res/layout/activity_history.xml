@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".activities.HistoryActivity">
+
+    <include
+        android:id="@+id/toolbarLayout"
+        layout="@layout/app_toolbar"/>
+
+    <androidx.viewpager.widget.ViewPager
+        android:layout_below="@id/toolbarLayout"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/historyVP"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/historyTL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </androidx.viewpager.widget.ViewPager>
+
+</RelativeLayout>

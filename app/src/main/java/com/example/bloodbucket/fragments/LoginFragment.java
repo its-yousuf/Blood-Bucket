@@ -22,7 +22,6 @@ import com.example.bloodbucket.R;
 import com.example.bloodbucket.activities.OTPActivity;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.UserModel;
-import com.example.bloodbucket.view_models.LoginFragmentVM;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -34,8 +33,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 
 public class LoginFragment extends Fragment implements View.OnClickListener {
 
-    private static final String TAG = "LoginFragment";
-    private static final String SIGNUP_TAG = "SignupFragment";
+    public static final String TAG = "LoginFragment";
     private Activity activity;
     private UtilityClass utilityClass;
     // Toolbar UI
@@ -46,7 +44,6 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     private FloatingActionButton signupFAB, loginFAB;
     // Firebase variable
     private FirebaseFirestore firebaseDB;
-    private LoginFragmentVM loginFragmentVM;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -63,7 +60,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
 
     private void bindUI(View view) {
         activity = getActivity();
-        utilityClass = new UtilityClass(activity);
+        utilityClass = new UtilityClass(this);
         // Toolbar UI
         toolbarTitleTV = activity.findViewById(R.id.toolbarTitleTV);
         toolbarTitleTV.setText("login");
@@ -112,8 +109,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         } else if (v == signupFAB) {
             getActivity().getSupportFragmentManager().beginTransaction()
                     .setCustomAnimations(R.anim.slide_in_up, R.anim.slide_out_up)
-                    .replace(R.id.fragment_container, new SignupFragment(), SIGNUP_TAG)
-//                    .addToBackStack(null)
+                    .replace(R.id.fragment_container, new SignupFragment(), SignupFragment.TAG)
                     .commit();
         }
     }
@@ -127,22 +123,12 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         } else if (!(number.charAt(0) + "" + number.charAt(1)).equalsIgnoreCase("03")) {
             utilityClass.enableTILError(numberTIL, "Your number should start from '03'");
         } else if (!numberTIL.isErrorEnabled()) {
-//            loginFragmentVM = new ViewModelProvider(requireActivity()).get(LoginFragmentVM.class);
-//            loginFragmentVM.checkIfUserExists(number).observe(this, new Observer<UserModel>() {
-//                @Override
-//                public void onChanged(UserModel userModel) {
-//                    if (userModel != null) {
-//                        Toast.makeText(activity, "Exist", Toast.LENGTH_SHORT).show();
-//                    } else {
-//                        utilityClass.enableTILError(numberTIL, "Number does not exist. Signup");
-//                    }
-//                }
-//            });
             checkIfUserExist(number);
         }
     }
 
     private void checkIfUserExist(final String number) {
+        utilityClass.showProgressbar();
         firebaseDB.collection("Users").whereEqualTo("number", number).get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
@@ -157,11 +143,13 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
                                     intent.putExtra("userModel", userModel);
                                     startActivity(intent);
                                     getActivity().overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
+                                    utilityClass.hideProgressbar();
                                 }
                             }
                         }
                         if (task.getResult().size() == 0) {
                             utilityClass.enableTILError(numberTIL, "Number does not exist. Signup");
+                            utilityClass.hideProgressbar();
                         }
                     }
                 });

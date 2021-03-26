@@ -15,10 +15,11 @@ import android.widget.TextView;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.fragments.ReceivingRequirementFragment;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-public class ReceiveBloodActivity extends AppCompatActivity {
+public class RequestBloodActivity extends AppCompatActivity {
 
-    public static final String TAG = "ReceiveBloodActivity";
+    public static final String TAG = "RequestBloodActivity";
     private Activity activity;
     private UtilityClass utilityClass;
     // Toolbar UI
@@ -34,7 +35,7 @@ public class ReceiveBloodActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_receive_blood);
+        setContentView(R.layout.activity_request_blood);
 
         bindUI();
     }
@@ -79,4 +80,10 @@ public class ReceiveBloodActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
+        FirebaseMessaging.getInstance().subscribeToTopic("/topics/Receive");
+    }
 }

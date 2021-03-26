@@ -1,6 +1,7 @@
 package com.example.bloodbucket.activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -10,20 +11,22 @@ import androidx.fragment.app.FragmentTransaction;
 
 import android.app.Activity;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.MenuItem;
+import android.widget.Toast;
+
 import com.example.bloodbucket.R;
+import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.fragments.SignupFragment;
-import com.example.bloodbucket.view_models.LoginFragmentVM;
 
 public class LoginSignupActivity extends AppCompatActivity {
 
-    private static final String TAG = "LoginSignupActivity";
-    private static final String LOGIN_TAG = "LoginFragment";
-    private static final String SIGNUP_TAG = "SignupFragment";
-    private static final String PROFILE_TAG = "ProfileActivity";
+    public static final String TAG = "LoginSignupActivity";
     private Activity activity;
+    private UtilityClass utilityClass;
     // Toolbar UI
     private Toolbar toolbar;
     // Fragment variables
@@ -32,7 +35,6 @@ public class LoginSignupActivity extends AppCompatActivity {
     private Fragment fragment;
     // Data variables
     private String activityName;
-    private LoginFragmentVM loginFragmentVM;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +58,7 @@ public class LoginSignupActivity extends AppCompatActivity {
 
     private void bindUI() {
         activity = this;
+        utilityClass = new UtilityClass(activity);
         // Toolbar UI
         toolbar = findViewById(R.id.toolbar);
 
@@ -66,11 +69,10 @@ public class LoginSignupActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
 
-        if (activityName != null && activityName.equals(PROFILE_TAG)) {
-            setUpFragment(new SignupFragment(), PROFILE_TAG, 0, 0);
+        if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
+            setUpFragment(new SignupFragment(), ProfileActivity.TAG, 0, 0);
         } else {
-            setUpFragment(new LoginFragment(), LOGIN_TAG, 0, 0);
-//            loginFragmentVM = new ViewModelProvider(this).get(LoginFragmentVM.class);
+            setUpFragment(new LoginFragment(), LoginFragment.TAG, 0, 0);
         }
     }
 
@@ -78,23 +80,22 @@ public class LoginSignupActivity extends AppCompatActivity {
         fragmentManager = getSupportFragmentManager();
         fragmentTransaction = fragmentManager.beginTransaction();
         fragment = frag;
-        if (activityName != null && activityName.equals(PROFILE_TAG)) {
+        if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
             Bundle bundle = new Bundle();
-            bundle.putString("activityName", PROFILE_TAG);
+            bundle.putString("activityName", ProfileActivity.TAG);
             fragment.setArguments(bundle);
         }
         fragmentTransaction.setCustomAnimations(startAnimation, endAnimation);
         fragmentTransaction.replace(R.id.fragment_container, fragment, tag);
-//        fragmentTransaction.addToBackStack(null);
         fragmentTransaction.commit();
     }
 
     @Override
     public void onBackPressed() {
         fragment = fragmentManager.findFragmentById(R.id.fragment_container);
-        if (fragment.getTag().equals(SIGNUP_TAG)) {
-            setUpFragment(new LoginFragment(), LOGIN_TAG, R.anim.slide_in_down, R.anim.slide_out_down);
-        } else if (fragment.getTag().equals(PROFILE_TAG)) {
+        if (fragment.getTag().equals(SignupFragment.TAG)) {
+            setUpFragment(new LoginFragment(), LoginFragment.TAG, R.anim.slide_in_down, R.anim.slide_out_down);
+        } else if (fragment.getTag().equals(ProfileActivity.TAG)) {
             super.onBackPressed();
         } else {
             showExitDialog();
@@ -132,19 +133,4 @@ public class LoginSignupActivity extends AppCompatActivity {
         dialog.show();
     }
 
-//    @Override
-//    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-//        super.onActivityResult(requestCode, resultCode, data);
-//        if (requestCode == 1) {
-//            if(resultCode == RESULT_OK) {
-//                new Handler().postDelayed(new Runnable() {
-//                    @Override
-//                    public void run() {
-//                        Toast.makeText(activity, "Please login to continue.", Toast.LENGTH_SHORT).show();
-//                        onBackPressed();
-//                    }
-//                }, 1000);
-//            }
-//        }
-//    }
 }

@@ -13,135 +13,15 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-    <LinearLayout
-        android:id="@+id/mainLL"
-        android:layout_width="match_parent"
-        android:layout_alignParentTop="true"
-        android:layout_height="wrap_content"
-        android:background="@color/colorPrimary"
-        android:orientation="horizontal"
-        android:paddingTop="?actionBarSize">
+        <include
+            android:id="@+id/toolbarLayout"
+            layout="@layout/app_toolbar"/>
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center|right"
-            android:layout_marginRight="@dimen/dimen_2_pt">
+        <include layout="@layout/layout_home_content"/>
 
-            <include layout="@layout/component_profile_image"/>
+        <include layout="@layout/layout_bottom_nav"/>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center|left"
-            android:layout_marginLeft="@dimen/dimen_2_pt">
-
-            <TextView
-                android:id="@+id/nameTV"
-                android:text="Name"
-                android:layout_marginBottom="@dimen/dimen_3_pt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                style="@style/TVStyle4"/>
-
-            <TextView
-                android:id="@+id/bloodTypeTV"
-                android:text="Blood Type"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:maxLines="2"
-                android:ellipsize="end"
-                style="@style/TVStyle4"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <include
-        android:id="@+id/toolbarLayout"
-        layout="@layout/app_toolbar"/>
-
-    <LinearLayout
-        android:layout_below="@id/mainLL"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@android:color/white">
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/donateBloodCV"
-            android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/dimen_5_pt"
-            android:layout_marginBottom="@dimen/dimen_5_pt"
-            android:layout_marginLeft="@dimen/dimen_3_pt"
-            android:layout_marginRight="@dimen/dimen_3_pt"
-            android:layout_height="0dp"
-            app:strokeWidth="@dimen/dimen_1_pt"
-            app:strokeColor="@color/colorGray"
-            app:cardElevation="@dimen/dimen_3_pt"
-            app:cardCornerRadius="@dimen/dimen_3_pt"
-            android:layout_weight="1">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center">
-
-                <TextView
-                    android:text="Donate Blood"
-                    android:textSize="40sp"
-                    android:textStyle="bold"
-                    android:textAllCaps="true"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-
-            </RelativeLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/receiveBloodCV"
-            android:layout_width="match_parent"
-            android:layout_marginTop="@dimen/dimen_5_pt"
-            android:layout_marginBottom="@dimen/dimen_5_pt"
-            android:layout_marginLeft="@dimen/dimen_3_pt"
-            android:layout_marginRight="@dimen/dimen_3_pt"
-            android:layout_height="0dp"
-            app:strokeWidth="@dimen/dimen_1_pt"
-            app:strokeColor="@color/colorGray"
-            app:cardElevation="@dimen/dimen_3_pt"
-            app:cardCornerRadius="@dimen/dimen_3_pt"
-            android:layout_weight="1">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center">
-
-                <TextView
-                    android:text="Request Blood"
-                    android:textSize="40sp"
-                    android:textStyle="bold"
-                    android:textAllCaps="true"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-
-            </RelativeLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-    </LinearLayout>
-
-</RelativeLayout>
+    </RelativeLayout>
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigationView"

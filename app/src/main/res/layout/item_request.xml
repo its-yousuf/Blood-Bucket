@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardElevation="@dimen/dimen_3_pt"
+    app:cardCornerRadius="0dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginBottom="@dimen/dimen_5_pt">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:padding="@dimen/dimen_2_pt"
+            android:layout_width="@dimen/dimen_70_pt"
+            android:layout_height="wrap_content"
+            android:background="@drawable/round_time_type"
+            android:layout_gravity="left|bottom">
+
+            <TextView
+                android:id="@+id/timeTypeTV"
+                android:text="Urgent"
+                android:layout_centerInParent="true"
+                android:textColor="@android:color/white"
+                style="@style/TVStyle3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"/>
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <com.mikhaellopez.circularimageview.CircularImageView
+                android:id="@+id/profileImageIV"
+                android:layout_width="50pt"
+                android:layout_height="50pt"
+                android:src="@drawable/ic_person_add"
+                app:civ_border_color="@color/colorPrimary"
+                app:civ_border_width="@dimen/dimen_1_pt"
+                app:civ_shadow="true"
+                app:civ_shadow_radius="@dimen/dimen_5_pt"
+                app:civ_shadow_color="@android:color/black"
+                app:civ_shadow_gravity="center"/>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_toLeftOf="@id/fabLL"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextView
+                            android:id="@+id/nameTV"
+                            android:text="Name"
+                            style="@style/TVStyle2"
+                            android:textAllCaps="false"
+                            android:layout_marginTop="@dimen/dimen_7_pt"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="@dimen/dimen_5_pt"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:text="looking for"
+                                style="@style/TextAppearance.AppCompat.Small"
+                                android:layout_marginRight="@dimen/dimen_3_pt"
+                                android:maxLines="1"
+                                android:ellipsize="end"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+
+                            <LinearLayout
+                                android:layout_width="@dimen/dimen_17_pt"
+                                android:layout_height="@dimen/dimen_17_pt"
+                                android:layout_marginRight="@dimen/dimen_3_pt"
+                                android:background="@drawable/round_blood_type"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/bloodTypeTV"
+                                    android:text="AB+"
+                                    style="@style/TextAppearance.AppCompat.Small"
+                                    android:textColor="@android:color/white"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"/>
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/quantityTV"
+                                android:text="qty"
+                                style="@style/TextAppearance.AppCompat.Small"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/fabLL"
+                    android:layout_alignParentRight="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/detailsFAB"
+                        android:layout_width="wrap_content"
+                        android:src="@drawable/ic_arrow_right"
+                        android:layout_height="wrap_content"
+                        android:elevation="@dimen/dimen_3_pt"
+                        app:elevation="@dimen/dimen_3_pt"
+                        android:layout_margin="@dimen/dimen_5_pt"
+                        app:fabSize="mini"/>
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/descriptionTV"
+            android:text="Description"
+            style="@style/TVStyle3"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/dimen_3_pt"
+            android:layout_marginLeft="@dimen/dimen_10_pt"
+            android:layout_marginRight="@dimen/dimen_10_pt"
+            android:layout_marginBottom="@dimen/dimen_3_pt"
+            android:layout_height="wrap_content"
+            android:maxLines="3"
+            android:ellipsize="end"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dimen_10_pt"
+            android:layout_marginRight="@dimen/dimen_10_pt"
+            android:layout_marginBottom="@dimen/dimen_3_pt"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:src="@drawable/ic_address"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:tint="@color/colorAccent" />
+
+            <TextView
+                android:id="@+id/addressTV"
+                android:text="location"
+                style="@style/TextAppearance.AppCompat.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="3"
+                android:ellipsize="end"/>
+
+        </LinearLayout>
+
+
+
+        <RelativeLayout
+            android:padding="@dimen/dimen_2_pt"
+            android:layout_width="@dimen/dimen_70_pt"
+            android:layout_height="wrap_content"
+            android:background="@drawable/round_time"
+            android:layout_gravity="right|bottom">
+
+            <TextView
+                android:id="@+id/timeTV"
+                android:text="57 seconds ago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:textColor="@android:color/white"
+                style="@style/TVStyle3"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"/>
+
+        </RelativeLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorGray"/>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

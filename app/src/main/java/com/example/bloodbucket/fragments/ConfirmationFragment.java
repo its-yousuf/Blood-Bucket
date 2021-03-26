@@ -25,7 +25,7 @@ import com.google.firebase.database.ValueEventListener;
 
 public class ConfirmationFragment extends Fragment implements View.OnClickListener {
 
-    private static final String TAG = "ConfirmationFragment";
+    public static final String TAG = "ConfirmationFragment";
     private Activity activity;
     private UtilityClass utilityClass;
     // Confirmation UI
@@ -51,7 +51,7 @@ public class ConfirmationFragment extends Fragment implements View.OnClickListen
 
     private void bindUI(View view) {
         activity = getActivity();
-        utilityClass = new UtilityClass(activity);
+        utilityClass = new UtilityClass(this);
         // Blood Bank
         titleTV = view.findViewById(R.id.titleTV);
         textTV = view.findViewById(R.id.textTV);
@@ -125,6 +125,8 @@ public class ConfirmationFragment extends Fragment implements View.OnClickListen
         utilityClass.putValueInSharedPreference("donateBloodRequestId", null);
         utilityClass.putValueInSharedPreference("bloodBankName", null);
         activity.finish();
+        activity.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
+
     }
 
     @Override

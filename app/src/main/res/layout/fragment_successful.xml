@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:gravity="center"
+    tools:context=".fragments.SuccessfulFragment">
+
+    <TextView
+        android:text="Your request has been posted successfully. To check the status of your request go to History -> Receiver Section."
+        android:layout_margin="@dimen/dimen_5_pt"
+        android:textColor="@color/colorPrimary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textAlignment="center"
+        style="@style/TVStyle2"
+        android:textAllCaps="false"/>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/doneFAB"
+        android:layout_width="wrap_content"
+        android:layout_margin="@dimen/dimen_10_pt"
+        android:src="@drawable/ic_done"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/dimen_3_pt"
+        app:elevation="@dimen/dimen_3_pt"
+        app:fabSize="normal"/>
+
+</LinearLayout>

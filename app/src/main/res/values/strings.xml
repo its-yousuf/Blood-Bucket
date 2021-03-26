@@ -23,6 +23,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_donate_blood">Donate Blood</string>
     <string name="menu_request_blood">Request Blood</string>
+    <string name="menu_history">History</string>
     <string name="menu_profile">Profile</string>
     <string name="menu_logout">Logout</string>
     <string name="cnic_hint">CNIC</string>
@@ -100,4 +101,7 @@
     <string name="time_period_hint">Time Period</string>
     <string name="blood_requirement_form_text">Blood Requirement Form</string>
     <string name="following_details_text">Please fill out the following details</string>
+    <string name="title_activity_maps">Map</string>
+    <string name="description_hint">Description</string>
+    <string name="text_view_profile"><u>View Profile ></u></string>
 </resources>

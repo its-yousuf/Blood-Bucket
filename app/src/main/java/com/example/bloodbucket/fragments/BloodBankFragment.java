@@ -25,8 +25,7 @@ import java.util.List;
 
 public class BloodBankFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
-    private static final String TAG = "BloodBankFragment";
-    private static final String REVIEW_TAG = "ReviewFragment";
+    public static final String TAG = "BloodBankFragment";
     private Activity activity;
     private UtilityClass utilityClass;
     // Blood Bank UI
@@ -61,7 +60,7 @@ public class BloodBankFragment extends Fragment implements View.OnClickListener,
 
     private void bindUI(View view) {
         activity = getActivity();
-        utilityClass = new UtilityClass(activity);
+        utilityClass = new UtilityClass(this);
         // Blood Bank
         backFAB = view.findViewById(R.id.backFAB);
         doneFAB = view.findViewById(R.id.doneFAB);
@@ -124,7 +123,7 @@ public class BloodBankFragment extends Fragment implements View.OnClickListener,
             fragment.setArguments(bundle);
             getActivity().getSupportFragmentManager().beginTransaction()
                     .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left)
-                    .replace(R.id.fragment_container, fragment, REVIEW_TAG)
+                    .replace(R.id.fragment_container, fragment, ReviewFragment.TAG)
                     .addToBackStack(null)
                     .commit();
         }

@@ -8,16 +8,40 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.widget.Toast;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
+import com.example.bloodbucket.interfaces.API;
+import com.example.bloodbucket.models.NotificationModel;
+import com.example.bloodbucket.models.PushNotificationModel;
 import com.example.bloodbucket.models.UserModel;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.Gson;
+
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
 
 public class SplashActivity extends AppCompatActivity {
 
-    private static final String TAG = "SplashActivity";
+    public static final String TAG = "SplashActivity";
     private Activity activity;
     private UtilityClass utilityClass;
 
@@ -33,15 +57,16 @@ public class SplashActivity extends AppCompatActivity {
         activity = this;
         utilityClass = new UtilityClass(this);
 
+        // Subscribing to Firebase Notification
+        FirebaseMessaging.getInstance().subscribeToTopic("/topics/Receive");
+
         if (utilityClass.checkAllPermissions()) {
             checkIfAlreadyLoggedIn();
         }
     }
 
     private void checkIfAlreadyLoggedIn() {
-        String userJson = utilityClass.getValueFromSharedPreference("userJson");
-        Gson gson = new Gson();
-        UserModel userModel = gson.fromJson(userJson, UserModel.class);
+        UserModel userModel = utilityClass.getUser();
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
