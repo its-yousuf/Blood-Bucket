@@ -21,6 +21,8 @@ import android.widget.Toast;
 
 import com.chaos.view.PinView;
 import com.example.bloodbucket.R;
+import com.example.bloodbucket.fragments.LoginFragment;
+import com.example.bloodbucket.fragments.SignupFragment;
 import com.example.bloodbucket.models.UserModel;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -49,10 +51,7 @@ import java.util.concurrent.TimeUnit;
 
 public class OTPActivity extends AppCompatActivity implements View.OnClickListener {
 
-    private static final String TAG = "OTPActivity";
-    private static final String LOGIN_TAG = "LoginFragment";
-    private static final String SIGNUP_TAG = "SignupFragment";
-    private static final String PROFILE_TAG = "ProfileActivity";
+    public static final String TAG = "OTPActivity";
     private Activity activity;
     private UtilityClass utilityClass;
     // OTP UI
@@ -85,7 +84,7 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
         if (bundle != null) {
             activityName = bundle.getString("activityName", null);
             userModel = (UserModel) bundle.getSerializable("userModel");
-            if (activityName.equalsIgnoreCase(PROFILE_TAG)) {
+            if (activityName.equalsIgnoreCase(ProfileActivity.TAG)) {
                 oldNumber = bundle.getString("oldNumber", null);
             }
         }
@@ -100,7 +99,7 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
         backFAB = findViewById(R.id.backFAB);
         codePV = findViewById(R.id.otpCodePV);
         numberTV = findViewById(R.id.numberTV);
-        if (activityName.equals(PROFILE_TAG)) {
+        if (activityName.equals(ProfileActivity.TAG)) {
             numberTV.setText(getString(R.string.otp_code_text) + " " + oldNumber);
         } else {
             numberTV.setText(getString(R.string.otp_code_text) + " " + userModel.getNumber());
@@ -141,7 +140,7 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
             }
         });
 
-        if (activityName.equals(PROFILE_TAG)) {
+        if (activityName.equals(ProfileActivity.TAG)) {
             sendVerificationCode("+92" + oldNumber.substring(1));
         } else {
             sendVerificationCode("+92" + userModel.getNumber().substring(1));
@@ -150,14 +149,14 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
     }
 
     private void verifyCode(String code){
+        utilityClass.showProgressbar();
         try {
-//            progressDialog.show();
             credential = PhoneAuthProvider.getCredential(firebaseVerificationId, code);
             signInWithCredential(credential);
         } catch (Exception e){
             Log.e(TAG, "verifyCode: " + e);
             Toast.makeText(activity, "Invalid Code", Toast.LENGTH_SHORT).show();
-//            progressDialog.dismiss();
+            utilityClass.hideProgressbar();
         }
     }
 
@@ -167,21 +166,21 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
                     @Override
                     public void onComplete(Task<AuthResult> task) {
                         if (task.isSuccessful()) {
-                            if (activityName.equalsIgnoreCase(LOGIN_TAG)) {
+                            if (activityName.equalsIgnoreCase(LoginFragment.TAG)) {
                                 loginUser();
-                            } else if (activityName.equalsIgnoreCase(SIGNUP_TAG) || activityName.equalsIgnoreCase(PROFILE_TAG)) {
+                            } else if (activityName.equalsIgnoreCase(SignupFragment.TAG) || activityName.equalsIgnoreCase(ProfileActivity.TAG)) {
                                 uploadPicture();
                             }
                         } else {
                             Toast.makeText(getApplicationContext(), "Invalid Code", Toast.LENGTH_LONG).show();
-//                            progressDialog.dismiss();
+                            utilityClass.hideProgressbar();
                         }
                     }
                 });
     }
 
     private void uploadPicture() {
-        if (activityName.equals(PROFILE_TAG) && userModel.getProfileImageURL().contains("https")) {
+        if (activityName.equals(ProfileActivity.TAG) && userModel.getProfileImageURL().contains("https")) {
             updateUserProfile(null);
         } else {
             ByteArrayOutputStream byteArray = new ByteArrayOutputStream();
@@ -196,9 +195,9 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
                                     .addOnCompleteListener(new OnCompleteListener<Uri>() {
                                         @Override
                                         public void onComplete(@NonNull Task<Uri> task) {
-                                            if (activityName.equals(SIGNUP_TAG)) {
+                                            if (activityName.equals(SignupFragment.TAG)) {
                                                 signupUser(task.getResult().toString());
-                                            } else if (activityName.equals(PROFILE_TAG)) {
+                                            } else if (activityName.equals(ProfileActivity.TAG)) {
                                                 updateUserProfile(task.getResult().toString());
                                             }
                                         }
@@ -215,38 +214,8 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
         startActivity(new Intent(activity, HomeActivity.class));
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
         finishAffinity();
-//        progressDialog.dismiss();
+        utilityClass.hideProgressbar();
     }
-
-//    private void signupUser() {
-//        ByteArrayOutputStream byteArray = new ByteArrayOutputStream();
-//        Bitmap bitmap = BitmapFactory.decodeFile(userModel.getProfileImageURL(), new BitmapFactory.Options());
-//        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArray);
-//        final StorageReference imageRef = firebaseST.child("profile_photo_" + firebaseAuth.getUid());
-//        imageRef.putBytes(byteArray.toByteArray())
-//                .addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-//                    @Override
-//                    public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-//                        imageRef.getDownloadUrl()
-//                                .addOnCompleteListener(new OnCompleteListener<Uri>() {
-//                                    @Override
-//                                    public void onComplete(@NonNull Task<Uri> task) {
-//                                        userModel.setProfileImageURL(task.getResult().toString());
-//                                        firebaseDB.collection("Users").document(firebaseAuth.getUid()).set(userModel)
-//                                                .addOnSuccessListener(new OnSuccessListener<Void>() {
-//                                                    @Override
-//                                                    public void onSuccess(Void aVoid) {
-//                                                        Toast.makeText(activity, "User signed up successfully.", Toast.LENGTH_SHORT).show();
-//                                                        setResult(RESULT_OK);
-//                                                        finish();
-//                                                    }
-//                                                });
-//                                    }
-//                                });
-//                    }
-//                });
-//
-//    }
 
     private void signupUser(String url) {
         userModel.setProfileImageURL(url);
@@ -257,6 +226,7 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
                         Toast.makeText(activity, "User signed up successfully.", Toast.LENGTH_SHORT).show();
                         setResult(RESULT_OK);
                         finish();
+                        utilityClass.hideProgressbar();
                     }
                 });
 
@@ -266,82 +236,34 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
         if (url != null) {
             userModel.setProfileImageURL(url);
         }
-        firebaseDB.collection("Users").whereEqualTo("number", oldNumber)
-                .get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                if (task.isSuccessful()) {
-                    for (QueryDocumentSnapshot document : task.getResult()) {
-                        firebaseDB.collection("Users").document(document.getId())
-                                .set(userModel, SetOptions.merge())
-                                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                                    @Override
-                                    public void onSuccess(Void aVoid) {
-                                        Toast.makeText(activity, "Your profile has been updated.", Toast.LENGTH_SHORT).show();
-                                        Gson gson = new Gson();
-                                        String userJson = gson.toJson(userModel);
-                                        utilityClass.putValueInSharedPreference("userJson", userJson);
-                                        Intent intent = new Intent();
-                                        setResult(RESULT_OK, intent);
-                                        finish();
-                                    }
-                                });
+        firebaseDB.collection("Users").whereEqualTo("number", oldNumber).get()
+                .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()) {
+                            for (QueryDocumentSnapshot document : task.getResult()) {
+                                firebaseDB.collection("Users").document(document.getId())
+                                        .set(userModel, SetOptions.merge())
+                                        .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                            @Override
+                                            public void onSuccess(Void aVoid) {
+                                                Toast.makeText(activity, "Your profile has been updated.", Toast.LENGTH_SHORT).show();
+                                                Gson gson = new Gson();
+                                                String userJson = gson.toJson(userModel);
+                                                utilityClass.putValueInSharedPreference("userJson", userJson);
+                                                Intent intent = new Intent();
+                                                setResult(RESULT_OK, intent);
+                                                finish();
+                                                utilityClass.hideProgressbar();
+                                            }
+                                        });
+                            }
+                        }
                     }
-                }
-            }
-        });
+                });
     }
 
-
-//    private void updateUserProfile(String url) {
-//        if (url != null) {
-//            userModel.setProfileImageURL(url);
-//        }
-//        firebaseDB.collection("Users").document(firebaseAuth.getUid())
-//                .set(userModel, SetOptions.merge())
-//                .addOnSuccessListener(new OnSuccessListener<Void>() {
-//                    @Override
-//                    public void onSuccess(Void aVoid) {
-//                        PhoneAuthOptions options =
-//                                PhoneAuthOptions.newBuilder(firebaseAuth)
-//                                        .setPhoneNumber(userModel.getNumber())       // Phone number to verify
-//                                        .setTimeout(60L, TimeUnit.SECONDS) // Timeout and unit
-//                                        .setActivity(activity)                 // Activity (for callback binding)
-//                                        .setCallbacks(updateNumberCallback)          // OnVerificationStateChangedCallbacks
-//                                        .build();
-//                        PhoneAuthProvider.verifyPhoneNumber(options);
-//                        Toast.makeText(activity, "Your profile has been updated.", Toast.LENGTH_SHORT).show();
-//                        Gson gson = new Gson();
-//                        String userJson = gson.toJson(userModel);
-//                        utilityClass.putValueInSharedPreference("userJson", userJson);
-//                        Intent intent = new Intent();
-//                        setResult(RESULT_OK, intent);
-//                        finish();
-//                    }
-//                });
-//    }
-
-//    private String updatedVerificationId;
-//    private PhoneAuthProvider.OnVerificationStateChangedCallbacks updateNumberCallback = new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-//        @Override
-//        public void onVerificationCompleted(@NonNull PhoneAuthCredential phoneAuthCredential) {
-//            PhoneAuthCredential credential = PhoneAuthProvider.getCredential(updatedVerificationId, phoneAuthCredential.getSmsCode());
-//            firebaseAuth.getCurrentUser().updatePhoneNumber(credential);
-//        }
-//
-//        @Override
-//        public void onVerificationFailed(@NonNull FirebaseException e) {
-//
-//        }
-//
-//        @Override
-//        public void onCodeSent(@NonNull String s, @NonNull PhoneAuthProvider.ForceResendingToken forceResendingToken) {
-//            super.onCodeSent(s, forceResendingToken);
-//            updatedVerificationId = s;
-//        }
-//    };
-
-        private void sendVerificationCode(final String number){
+    private void sendVerificationCode(final String number){
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
                 number,
                 60,

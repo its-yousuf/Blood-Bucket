@@ -8,6 +8,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
@@ -19,8 +20,10 @@ import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.bloodbucket.R;
+import com.example.bloodbucket.models.UserModel;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,10 +34,19 @@ import static android.content.Context.MODE_PRIVATE;
 
 public class UtilityClass {
 
+    private static final String TAG = "UtilityClass";
     private Activity activity;
+    private Fragment fragment;
+    private static AlertDialog progressbarDialog;
 
     public UtilityClass(Activity activity) {
         this.activity = activity;
+        initializeProgressBar();
+    }
+
+    public UtilityClass(Fragment fragment) {
+        this.fragment = fragment;
+        this.activity = fragment.getActivity();
     }
 
     private List<String> getPermissionList() {
@@ -42,6 +54,9 @@ public class UtilityClass {
         permissionList.add(Manifest.permission.INTERNET);
         permissionList.add(Manifest.permission.CAMERA);
         permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        permissionList.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        permissionList.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+        permissionList.add(Manifest.permission.CALL_PHONE);
         return permissionList;
     }
 
@@ -82,7 +97,12 @@ public class UtilityClass {
         editor.clear().apply();
     }
 
-    public AlertDialog initializeProgressBar() {
+    public UserModel getUser() {
+        String userJson = getValueFromSharedPreference("userJson");
+        return new Gson().fromJson(userJson, UserModel.class);
+    }
+
+    private void initializeProgressBar() {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         LayoutInflater inflater = activity.getLayoutInflater();
         View dialogView = inflater.inflate(R.layout.dialog_progress_bar, null);
@@ -92,12 +112,21 @@ public class UtilityClass {
         progressDialog.setCanceledOnTouchOutside(false);
         progressDialog.setCancelable(false);
         progressDialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        return progressDialog;
+        progressbarDialog = progressDialog;
     }
 
-    public String getToken(){
-        SharedPreferences sharedPreferences = activity.getSharedPreferences("clientDetails", Context.MODE_PRIVATE);
-        return sharedPreferences.getString("token", null);
+    public void showProgressbar() {
+        try {
+            progressbarDialog.show();
+        } catch (Exception e) {
+            Log.e(TAG, "showProgressbar: Unable to show progressbar: " + e);
+            initializeProgressBar();
+            showProgressbar();
+        }
+    }
+
+    public void hideProgressbar() {
+        progressbarDialog.dismiss();
     }
 
     public void enableTILError(TextInputLayout view, String errorMsg){

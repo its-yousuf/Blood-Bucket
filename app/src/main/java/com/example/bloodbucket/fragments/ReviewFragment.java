@@ -30,8 +30,7 @@ import java.util.List;
 
 public class ReviewFragment extends Fragment implements View.OnClickListener {
 
-    private static final String TAG = "ReviewFragment";
-    private static final String CONFIRMATION_TAG = "ConfirmationFragment";
+    public static final String TAG = "ReviewFragment";
     private Activity activity;
     private UtilityClass utilityClass;
     // Review UI
@@ -65,7 +64,7 @@ public class ReviewFragment extends Fragment implements View.OnClickListener {
 
     private void bindView(View view) {
         activity = getActivity();
-        utilityClass = new UtilityClass(activity);
+        utilityClass = new UtilityClass(this);
         // Review UI
         reviewRV = view.findViewById(R.id.reviewRV);
         reviewRV.setHasFixedSize(true);
@@ -100,10 +99,9 @@ public class ReviewFragment extends Fragment implements View.OnClickListener {
     }
 
     private void generateRequest() {
+        utilityClass.showProgressbar();
         String requestID = firebaseRTDB.push().getKey();
-        String userJson = utilityClass.getValueFromSharedPreference("userJson");
-        Gson gson = new Gson();
-        UserModel userModel = gson.fromJson(userJson, UserModel.class);
+        UserModel userModel = utilityClass.getUser();
         firebaseRTDB.child("Donate-Blood-Request").child(requestID)
                 .setValue(new DonateBloodRequestModel(
                         userModel,
@@ -126,15 +124,17 @@ public class ReviewFragment extends Fragment implements View.OnClickListener {
                         utilityClass.putValueInSharedPreference("bloodBankName", reviewModelList.get(reviewModelList.size()-1).getAnswer());
                         getActivity().getSupportFragmentManager().beginTransaction()
                                 .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left)
-                                .replace(R.id.fragment_container, new ConfirmationFragment(), CONFIRMATION_TAG)
+                                .replace(R.id.fragment_container, new ConfirmationFragment(), ConfirmationFragment.TAG)
                                 .addToBackStack(null)
                                 .commit();
+                        utilityClass.hideProgressbar();
                     }
                 })
                 .addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         Log.e(TAG, "onFailure: " + e);
+                        utilityClass.hideProgressbar();
                     }
                 });
     }

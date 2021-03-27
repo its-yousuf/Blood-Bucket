@@ -8,12 +8,12 @@ public class UserModel implements Serializable {
 
     @DocumentId
     private String id;
-    private String profileImageURL, fullName, email, number, address, bloodType, dateOfBirth;
+    private String profileImageURL, fullName, email, number, address, bloodType, dateOfBirth, lastDonationDate;
     private Long bloodDonated, bloodReceived;
 
     public UserModel() { }
 
-    public UserModel(String profileImageURL, String fullName, String email, String number, String address, String bloodType, String dateOfBirth, Long bloodDonated, Long bloodReceived) {
+    public UserModel(String profileImageURL, String fullName, String email, String number, String address, String bloodType, String dateOfBirth, Long bloodDonated, Long bloodReceived, String lastDonationDate) {
         this.profileImageURL = profileImageURL;
         this.fullName = fullName;
         this.email = email;
@@ -23,6 +23,7 @@ public class UserModel implements Serializable {
         this.dateOfBirth = dateOfBirth;
         this.bloodDonated = bloodDonated;
         this.bloodReceived = bloodReceived;
+        this.lastDonationDate = lastDonationDate;
     }
 
     public void setProfileImageURL(String profileImageURL) {
@@ -67,5 +68,13 @@ public class UserModel implements Serializable {
 
     public String getId() {
         return id;
+    }
+
+    public String getLastDonationDate() {
+        return lastDonationDate;
+    }
+
+    public void setLastDonationDate(String lastDonationDate) {
+        this.lastDonationDate = lastDonationDate;
     }
 }

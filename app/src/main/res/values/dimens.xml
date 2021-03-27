@@ -21,4 +21,9 @@
     <dimen name="dimen_22_pt">22pt</dimen>
     <dimen name="dimen_20_pt">20pt</dimen>
     <dimen name="dimen_8_pt">8pt</dimen>
+    <dimen name="dimen_12_pt">12pt</dimen>
+    <dimen name="dimen_7_pt">7pt</dimen>
+    <dimen name="dimen_17_pt">17pt</dimen>
+    <dimen name="dimen_70_pt">70pt</dimen>
+    <dimen name="dimen_30_pt">30pt</dimen>
 </resources>

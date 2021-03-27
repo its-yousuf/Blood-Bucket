@@ -31,6 +31,7 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.activities.OTPActivity;
+import com.example.bloodbucket.activities.ProfileActivity;
 import com.example.bloodbucket.models.UserModel;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -60,9 +61,7 @@ import pl.aprilapps.easyphotopicker.MediaSource;
 
 public class SignupFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
-    private static final String TAG = "SignupFragment";
-    private static final String LOGIN_TAG = "LoginFragment";
-    private static final String PROFILE_TAG = "ProfileActivity";
+    public static final String TAG = "SignupFragment";
     private Activity activity;
     private Fragment fragment;
     private UtilityClass utilityClass;
@@ -112,7 +111,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     private void bindUI(View view) {
         activity = getActivity();
         fragment = this;
-        utilityClass = new UtilityClass(activity);
+        utilityClass = new UtilityClass(this);
         // Toolbar UI
         toolbar = activity.findViewById(R.id.toolbar);
         toolbarTitleTV = activity.findViewById(R.id.toolbarTitleTV);
@@ -142,7 +141,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         // Firebase variable
         firebaseDB = FirebaseFirestore.getInstance();
 
-        if (activityName != null && activityName.equals(PROFILE_TAG)) {
+        if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
             toolbarTitleTV.setText("edit profile");
             ((AppCompatActivity)getActivity()).setSupportActionBar(toolbar);
             ((AppCompatActivity)getActivity()).getSupportActionBar().setDisplayShowTitleEnabled(false);
@@ -157,9 +156,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
             addressTIL.setHint("");
             bloodTypeTIL.setHint("");
 
-            String userJson = utilityClass.getValueFromSharedPreference("userJson");
-            Gson gson = new Gson();
-            userModel = gson.fromJson(userJson, UserModel.class);
+            userModel = utilityClass.getUser();
 
             Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
             fullNameTIET.setHint(userModel.getFullName());
@@ -307,7 +304,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     @Override
     public void onClick(View v) {
         if (v == signupFAB) {
-            if (activityName != null && activityName.equals(PROFILE_TAG)) {
+            if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
                 validateEditProfileFields();
             } else {
                 validateSignupFields();
@@ -316,7 +313,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         } else if (v == loginFAB) {
             getActivity().getSupportFragmentManager().beginTransaction()
                     .setCustomAnimations(R.anim.slide_in_down, R.anim.slide_out_down)
-                    .replace(R.id.fragment_container, new LoginFragment(), LOGIN_TAG)
+                    .replace(R.id.fragment_container, new LoginFragment(), LoginFragment.TAG)
 //                    .addToBackStack(null)
                     .commit();
         } else if (v == addPhotoFAB) {
@@ -383,7 +380,8 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                         bloodType,
                         dateOfBirth,
                         userModel.getBloodDonated(),
-                        userModel.getBloodReceived()
+                        userModel.getBloodReceived(),
+                        userModel.getLastDonationDate()
                 );
                 checkForDuplication(updatedUserModel);
             }
@@ -392,6 +390,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     }
 
     private void checkForDuplication(UserModel updatedUserModel) {
+        utilityClass.showProgressbar();
         firebaseDB.collection("Users").whereEqualTo("number", updatedUserModel.getNumber()).get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
@@ -421,11 +420,12 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                                         if (isOkay) {
                                             Intent intent = new Intent(activity, OTPActivity.class);
                                             intent.putExtra("userModel", updatedUserModel);
-                                            intent.putExtra("activityName", PROFILE_TAG);
+                                            intent.putExtra("activityName", ProfileActivity.TAG);
                                             intent.putExtra("oldNumber", userModel.getNumber());
                                             startActivityForResult(intent, 2);
                                             getActivity().overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
                                         }
+                                        utilityClass.hideProgressbar();
                                     }
                                 });
                     }
@@ -458,7 +458,6 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
             utilityClass.enableTILError(dobTIL, "Please choose date of birth");
         }
 
-
         if (isProfilePicChanged && !fullNameTIL.isErrorEnabled() && !numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled() && !addressTIL.isErrorEnabled() && !bloodTypeTIL.isErrorEnabled() && !dobTIL.isErrorEnabled()) {
             checkForDuplication();
         }
@@ -466,6 +465,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     }
 
     private void checkForDuplication() {
+        utilityClass.showProgressbar();
         final String fullName = fullNameTIET.getText().toString().trim();
         final String number = numberTIET.getText().toString().trim();
         final String email = emailTIET.getText().toString().trim();
@@ -480,13 +480,9 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                             for(DocumentSnapshot documentSnapshot : task.getResult()){
                                 String fbNumber = documentSnapshot.getString("number");
                                 if(fbNumber.equals(number)) {
-                                    isOkay = false;
                                     utilityClass.enableTILError(numberTIL, "Number already in use.");
                                 }
                             }
-                        }
-                        if (task.getResult().size() == 0) {
-                            isOkay = true;
                         }
                         firebaseDB.collection("Users").whereEqualTo("email", email).get()
                                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -496,16 +492,11 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                                             for(DocumentSnapshot documentSnapshot : task.getResult()){
                                                 String fbEmail = documentSnapshot.getString("email");
                                                 if(fbEmail.equals(email)) {
-                                                    isOkay = false;
                                                     utilityClass.enableTILError(emailTIL, "Email already in use.");
                                                 }
                                             }
                                         }
-                                        if (task.getResult().size() == 0) {
-                                            isOkay = true;
-                                        }
-
-                                        if (isOkay) {
+                                        if (!numberTIL.isErrorEnabled() && !emailTIL.isErrorEnabled()) {
                                             UserModel userModel = new UserModel(
                                                     imagePath,
                                                     fullName,
@@ -515,7 +506,8 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                                                     bloodType,
                                                     dateOfBirth,
                                                     (long) 0,
-                                                    (long) 0
+                                                    (long) 0,
+                                                    ""
                                             );
                                             Intent intent = new Intent(activity, OTPActivity.class);
                                             intent.putExtra("userModel", userModel);
@@ -523,6 +515,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                                             startActivityForResult(intent, 1);
                                             getActivity().overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
                                         }
+                                        utilityClass.hideProgressbar();
                                     }
                                 });
                     }
@@ -601,7 +594,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                         Toast.makeText(activity, "Please login to continue.", Toast.LENGTH_SHORT).show();
                         getActivity().getSupportFragmentManager().beginTransaction()
                                 .setCustomAnimations(R.anim.slide_in_down, R.anim.slide_out_down)
-                                .replace(R.id.fragment_container, new LoginFragment(), LOGIN_TAG)
+                                .replace(R.id.fragment_container, new LoginFragment(), LoginFragment.TAG)
                                 .commit();
                     }
                 }, 1000);

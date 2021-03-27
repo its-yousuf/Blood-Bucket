@@ -21,9 +21,7 @@ import com.example.bloodbucket.fragments.QuestionnaireFragment;
 
 public class DonateBloodActivity extends AppCompatActivity {
 
-    private static final String TAG = "DonateBloodActivity";
-    private static final String QUESTIONNAIRE_TAG = "QuestionnaireFragment";
-    private static final String CONFIRMATION_TAG = "ConfirmationFragment";
+    public static final String TAG = "DonateBloodActivity";
     private Activity activity;
     private UtilityClass utilityClass;
     // Toolbar UI
@@ -71,9 +69,9 @@ public class DonateBloodActivity extends AppCompatActivity {
         donateBloodRequestId = utilityClass.getValueFromSharedPreference("donateBloodRequestId");
 
         if (donateBloodRequestId != null) {
-            setUpFragment(new ConfirmationFragment(), CONFIRMATION_TAG, 0, 0);
+            setUpFragment(new ConfirmationFragment(), ConfirmationFragment.TAG, 0, 0);
         } else {
-            setUpFragment(new QuestionnaireFragment(), QUESTIONNAIRE_TAG, 0, 0);
+            setUpFragment(new QuestionnaireFragment(), QuestionnaireFragment.TAG, 0, 0);
         }
     }
 
@@ -99,7 +97,7 @@ public class DonateBloodActivity extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         fragment = fragmentManager.findFragmentById(R.id.fragment_container);
-        if (fragment.getTag().equals(CONFIRMATION_TAG)) {
+        if (fragment.getTag().equals(ConfirmationFragment.TAG)) {
             showExitDialog();
         } else {
             super.onBackPressed();

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginLeft="@dimen/dimen_3_pt"
+    android:layout_marginRight="@dimen/dimen_3_pt"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <LinearLayout
+            android:layout_width="@dimen/dimen_15_pt"
+            android:layout_height="@dimen/dimen_15_pt"
+            android:background="@drawable/round_image"/>
+
+        <View
+            android:layout_width="@dimen/dimen_1_pt"
+            android:layout_height="match_parent"
+            android:background="@color/colorGray"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/statusTV"
+                android:text="Status"
+                android:textColor="@color/colorPrimary"
+                android:layout_marginLeft="@dimen/dimen_10_pt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/TVStyle2"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="@dimen/dimen_7_pt"
+                android:orientation="horizontal">
+
+                <com.mikhaellopez.circularimageview.CircularImageView
+                    android:id="@+id/profileImageIV"
+                    android:layout_width="50pt"
+                    android:layout_height="50pt"
+                    android:src="@drawable/ic_person_add"
+                    app:civ_border_color="@color/colorPrimary"
+                    app:civ_border_width="@dimen/dimen_1_pt"
+                    app:civ_shadow="true"
+                    app:civ_shadow_radius="@dimen/dimen_5_pt"
+                    app:civ_shadow_color="@android:color/black"
+                    app:civ_shadow_gravity="center"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/nameTV"
+                        android:text="Name"
+                        style="@style/TVStyle2"
+                        android:textAllCaps="false"
+                        android:layout_marginTop="@dimen/dimen_7_pt"
+                        android:layout_marginRight="@dimen/dimen_3_pt"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.floatingactionbutton.FloatingActionButton
+                            android:id="@+id/callFAB"
+                            android:layout_width="wrap_content"
+                            android:src="@drawable/ic_call"
+                            android:layout_height="wrap_content"
+                            android:elevation="@dimen/dimen_3_pt"
+                            app:elevation="@dimen/dimen_3_pt"
+                            android:layout_margin="@dimen/dimen_5_pt"
+                            app:fabSize="mini"/>
+
+                        <com.google.android.material.floatingactionbutton.FloatingActionButton
+                            android:id="@+id/viewProfileFAB"
+                            android:layout_width="wrap_content"
+                            android:src="@drawable/ic_person_white"
+                            android:layout_height="wrap_content"
+                            android:elevation="@dimen/dimen_3_pt"
+                            app:elevation="@dimen/dimen_3_pt"
+                            android:layout_margin="@dimen/dimen_5_pt"
+                            app:fabSize="mini"/>
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

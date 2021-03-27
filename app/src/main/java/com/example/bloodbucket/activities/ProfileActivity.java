@@ -29,12 +29,12 @@ import com.mikhaellopez.circularimageview.CircularImageView;
 
 public class ProfileActivity extends AppCompatActivity implements View.OnClickListener {
 
-    private static final String TAG = "ProfileActivity";
+    public static final String TAG = "ProfileActivity";
     private Activity activity;
     private UtilityClass utilityClass;
     // Profile UI
     private CircularImageView profileImageIV;
-    private TextView nameTV, emailTV, numberTV, addressTV, bloodTypeTV, dateOfBirthTV;
+    private TextView nameTV, emailTV, numberTV, addressTV, bloodTypeTV, dateOfBirthTV, lastDonationDateTV;
     private FloatingActionButton editProfileFAB, backFAB;
     private MaterialCardView profileCV;
     // Data variables
@@ -62,6 +62,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
         addressTV = findViewById(R.id.addressTV);
         bloodTypeTV = findViewById(R.id.bloodTypeTV);
         dateOfBirthTV = findViewById(R.id.dateOfBirthTV);
+        lastDonationDateTV = findViewById(R.id.lastDonationDateTV);
         editProfileFAB = findViewById(R.id.editProfileFAB);
         backFAB = findViewById(R.id.backFAB);
 
@@ -77,9 +78,7 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
     }
 
     private void getUserFromSharedPreference() {
-        String userJson = utilityClass.getValueFromSharedPreference("userJson");
-        Gson gson = new Gson();
-        userModel = gson.fromJson(userJson, UserModel.class);
+        userModel = utilityClass.getUser();
 
         showData();
     }
@@ -91,14 +90,14 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
         addressTV.setText(userModel.getAddress());
         bloodTypeTV.setText(userModel.getBloodType());
         dateOfBirthTV.setText(userModel.getDateOfBirth());
+        lastDonationDateTV.setText(userModel.getLastDonationDate().equals("") ? "-" : userModel.getLastDonationDate());
         Glide.with(activity).load(userModel.getProfileImageURL()).placeholder(R.drawable.ic_person_add).into(profileImageIV);
     }
 
     @Override
     public void onClick(View v) {
         if (v == backFAB) {
-            setResult(RESULT_OK);
-            finish();
+            onBackPressed();
         } else if (v == profileImageIV) {
 //            final ImageView expandedImageView = (ImageView) findViewById(
 //                    R.id.expanded_image);
@@ -113,6 +112,12 @@ public class ProfileActivity extends AppCompatActivity implements View.OnClickLi
             intent.putExtra("activityName", TAG);
             startActivityForResult(intent, 1);
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        setResult(RESULT_OK);
+        finish();
     }
 
     @Override
