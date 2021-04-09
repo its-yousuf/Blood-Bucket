@@ -41,7 +41,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activities.StatusDetailActivity"></activity>
+        <activity android:name=".activities.HistoryDonorRequestDetailActivity"></activity>
+        <activity android:name=".activities.DonorDonationActivity" />
+        <activity android:name=".activities.HistoryReceiverRequestDetailActivity" />
         <activity android:name=".activities.RequestDetailActivity" />
 
         <service

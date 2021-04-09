@@ -49,6 +49,7 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 import static android.app.Activity.RESULT_OK;
+import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
 
 @SuppressLint("LongLogTag")
 public class ReceivingRequirementFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
@@ -65,8 +66,6 @@ public class ReceivingRequirementFragment extends Fragment implements View.OnCli
     private List<String> bloodTypeList, timeList;
     private int bloodTypePosition = -1, timePosition = -1;
     private BloodBankLocationModel bloodBankLocationModel;
-    // Firebase variables
-    private DatabaseReference firebaseRTDB;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -98,8 +97,6 @@ public class ReceivingRequirementFragment extends Fragment implements View.OnCli
         timeACTV = view.findViewById(R.id.timeACTV);
         timeACTV.setInputType(InputType.TYPE_NULL);
         doneFAB = view.findViewById(R.id.doneFAB);
-        // Firebase variables
-        firebaseRTDB = FirebaseDatabase.getInstance().getReference();
 
         bindListeners();
     }

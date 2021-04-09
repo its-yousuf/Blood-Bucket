@@ -33,10 +33,12 @@ import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.adapters.RequestRVAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
+import com.example.bloodbucket.models.DonateBloodRequestModel;
 import com.example.bloodbucket.models.DonorStatusModel;
 import com.example.bloodbucket.models.RequestModel;
 import com.example.bloodbucket.models.ReceiveBloodRequestModel;
 import com.example.bloodbucket.models.UserModel;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.navigation.NavigationView;
@@ -55,6 +57,9 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+
+import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
+import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
 
 public class HomeActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener, View.OnClickListener {
 
@@ -77,11 +82,9 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private RecyclerView requestRV;
     // Data variables
     private UserModel userModel;
-    private String donateBloodRequestId;
+    private String donateBloodRequestId, receiveBloodRequestId, receiveBloodUserId;
     private List<RequestModel> requestModelList;
     private boolean executedOnce = false;
-    // Firebase variables
-    private DatabaseReference firebaseRTDB;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -125,8 +128,6 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         requestRV.setNestedScrollingEnabled(false);
         requestRV.setHasFixedSize(true);
         requestRV.setLayoutManager(new LinearLayoutManager(this));
-        // Firebase variables
-        firebaseRTDB = FirebaseDatabase.getInstance().getReference();
 
         setUpToolbar();
     }
@@ -185,6 +186,8 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
     private void getUserFromSharedPreference() {
         userModel = utilityClass.getUser();
         donateBloodRequestId = utilityClass.getValueFromSharedPreference("donateBloodRequestId");
+        receiveBloodUserId = utilityClass.getValueFromSharedPreference("receiveBloodUserId");
+        receiveBloodRequestId = utilityClass.getValueFromSharedPreference("receiveBloodRequestId");
         showData();
     }
 
@@ -196,14 +199,82 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         utilityClass.showProgressbar();
         firebaseRTDB.child("Receive-Blood-Request").addValueEventListener(allPendingRequestsListener);
 
-        if (donateBloodRequestId != null) {
+        if (receiveBloodUserId != null && receiveBloodRequestId != null) {
+            openDonorDonationActivity();
+        } else if (donateBloodRequestId != null) {
             openActivityWithAnimation(DonateBloodActivity.class);
         }
+    }
+
+    private void openDonorDonationActivity() {
+        utilityClass.showProgressbar();
+        firebaseRTDB.child("Receive-Blood-Request").child(receiveBloodUserId).child(receiveBloodRequestId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        String requestStatus = snapshot.child("requestStatus").getValue(String.class);
+                        ReceiveBloodRequestModel c_receiveBloodRequestModel = snapshot.getValue(ReceiveBloodRequestModel.class);
+                        if (requestStatus.equalsIgnoreCase("Pending")) {
+                            Intent intent = new Intent(activity, DonorDonationActivity.class);
+                            intent.putExtra("requestModel", new RequestModel(receiveBloodUserId, receiveBloodRequestId, c_receiveBloodRequestModel));
+                            startActivity(intent);
+                            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
+                            utilityClass.hideProgressbar();
+                        } else if (requestStatus.equalsIgnoreCase("Completed")) {
+                            DonateBloodRequestModel model = new DonateBloodRequestModel(
+                                    c_receiveBloodRequestModel.receiverUserModel.getFullName(),
+                                    c_receiveBloodRequestModel.receiverUserModel.getNumber(),
+                                    c_receiveBloodRequestModel.bloodType,
+                                    c_receiveBloodRequestModel.time,
+                                    "Rejected",
+                                    c_receiveBloodRequestModel.bloodBankLocationModel
+                            );
+                            firebaseDB.collection("Users").document(userModel.getId())
+                                    .collection("Donor-History").document(receiveBloodRequestId).set(model)
+                                    .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                        @Override
+                                        public void onSuccess(Void aVoid) {
+                                            utilityClass.putValueInSharedPreference("receiveBloodUserId", null);
+                                            utilityClass.putValueInSharedPreference("receiveBloodRequestId", null);
+                                            showAlertDialog();
+                                            utilityClass.hideProgressbar();
+                                        }
+                                    });
+                        }
+
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(activity, "" + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        Log.e(TAG, "showData: onCancelled: " + error);
+                        utilityClass.hideProgressbar();
+                    }
+                });
+    }
+
+    private void showAlertDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setTitle("DONATION");
+        builder.setMessage("Unfortunately you did not donate on time, the request has been completed.");
+
+        builder.setNeutralButton("OK", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.dismiss();
+            }
+        });
+
+        AlertDialog dialog = builder.create();
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.show();
     }
 
     private ValueEventListener allPendingRequestsListener = new ValueEventListener() {
         @Override
         public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+            List<RequestModel> previousRequestModelList = requestModelList;
             requestModelList = new ArrayList<>();
             for (DataSnapshot singleUser: dataSnapshot.getChildren()) {
                 for (DataSnapshot singleRequest: singleUser.getChildren()) {
@@ -225,7 +296,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
                     }
                 }
             }
-            if (requestModelList != null && requestModelList.size() != 0) {
+            if ((previousRequestModelList != null && previousRequestModelList.size() > 0) || requestModelList.size() > 0) {
                 Collections.sort(requestModelList, new Comparator<RequestModel>() {
                     public int compare(RequestModel o1, RequestModel o2) {
                         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy, hh:mm a");
@@ -235,7 +306,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
                             o1_date = formatter.parse(o1.getReceiveBloodRequestModel().requestDateTime);
                             o2_date = formatter.parse(o2.getReceiveBloodRequestModel().requestDateTime);
                         } catch (ParseException e) {
-                            Log.e(TAG, "calculateDateTime: " + e);
+                            Log.e(TAG, "allPendingRequestsListener: Sorting Exception: " + e);
                             e.printStackTrace();
                             return 0;
                         }
@@ -275,7 +346,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         } else if (item.getItemId() == R.id.nav_donate_blood) {
             openActivityWithAnimation(DonateBloodActivity.class);
         } else if (item.getItemId() == R.id.nav_request_blood) {
-            openActivityWithAnimation(RequestBloodActivity.class);
+            openActivityWithAnimation(RequestBloodActivity.class, 1);
         } else if (item.getItemId() == R.id.nav_history) {
             openActivityWithAnimation(HistoryActivity.class);
         } else if (item.getItemId() == R.id.nav_logout) {

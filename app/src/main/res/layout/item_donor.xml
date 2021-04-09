@@ -16,7 +16,17 @@
         <LinearLayout
             android:layout_width="@dimen/dimen_15_pt"
             android:layout_height="@dimen/dimen_15_pt"
-            android:background="@drawable/round_image"/>
+            android:background="@drawable/round_image"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/statusIconIV"
+                android:layout_width="@dimen/dimen_8_pt"
+                android:layout_height="@dimen/dimen_8_pt"
+                android:scaleType="fitXY"/>
+
+        </LinearLayout>
 
         <View
             android:layout_width="@dimen/dimen_1_pt"
@@ -39,11 +49,14 @@
             <TextView
                 android:id="@+id/statusTV"
                 android:text="Status"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/colorPrimaryLight"
+                android:layout_marginTop="@dimen/dimen_2_pt"
                 android:layout_marginLeft="@dimen/dimen_10_pt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                style="@style/TVStyle2"/>
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textAllCaps="true"
+                android:textStyle="bold"/>
 
         </LinearLayout>
 

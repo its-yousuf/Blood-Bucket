@@ -24,6 +24,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 
+import static com.example.bloodbucket.classes.UtilityClass.calculateDateTime;
+
 public class RequestRVAdapter extends RecyclerView.Adapter<RequestRVAdapter.Item_Request> {
 
     public static final String TAG = "RequestRVAdapter";
@@ -92,47 +94,10 @@ public class RequestRVAdapter extends RecyclerView.Adapter<RequestRVAdapter.Item
                 public void onClick(View v) {
                     Intent intent = new Intent(itemView.getContext(), RequestDetailActivity.class);
                     intent.putExtra("requestModel", requestModel);
-                    itemView.getContext().startActivity(intent);
+                    ((Activity)itemView.getContext()).startActivityForResult(intent, 1);
                     ((Activity)itemView.getContext()).overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
                 }
             });
-        }
-
-        private String calculateDateTime(String date) {
-            SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy, hh:mm a");
-            Date requestDate = null;
-            try {
-                 requestDate = formatter.parse(date);
-            } catch (ParseException e) {
-                Log.e(TAG, "calculateDateTime: " + e);
-                e.printStackTrace();
-                return date;
-            }
-            long different = System.currentTimeMillis() - requestDate.getTime();
-
-            long secondsInMilli = 1000;
-            long minutesInMilli = secondsInMilli * 60;
-            long hoursInMilli = minutesInMilli * 60;
-            long daysInMilli = hoursInMilli * 24;
-
-            long elapsedDays = different / daysInMilli;
-            different = different % daysInMilli;
-
-            long elapsedHours = different / hoursInMilli;
-            different = different % hoursInMilli;
-
-            long elapsedMinutes = different / minutesInMilli;
-            different = different % minutesInMilli;
-
-            long elapsedSeconds = different / secondsInMilli;
-
-            String output = "";
-            if (elapsedDays > 0) output += elapsedDays + (elapsedDays == 1 ? " day" : " days");
-            else if (elapsedHours > 0) output += elapsedHours + (elapsedHours == 1 ? " hour" : " hours");
-            else if (elapsedMinutes > 0) output += elapsedMinutes + (elapsedMinutes == 1 ? " minute" : " minutes");
-            else if (elapsedSeconds > 0) output += elapsedSeconds + (elapsedSeconds == 1 ? " second" : " seconds");
-
-            return output + " ago";
         }
     }
 }

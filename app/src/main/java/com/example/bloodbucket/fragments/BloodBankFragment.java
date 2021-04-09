@@ -21,7 +21,9 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class BloodBankFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
@@ -117,15 +119,9 @@ public class BloodBankFragment extends Fragment implements View.OnClickListener,
             utilityClass.enableTILError(bloodBankTIL, "Please select a Blood bank");
         } else if (!bloodBankTIL.isErrorEnabled()) {
             reviewModelList.add(new ReviewModel("Is your selected Blood Bank correct?", bloodBankList.get(bloodBankPosition)));
-            Fragment fragment = new ReviewFragment();
-            Bundle bundle = new Bundle();
-            bundle.putSerializable("reviewModelList", (Serializable) reviewModelList);
-            fragment.setArguments(bundle);
-            getActivity().getSupportFragmentManager().beginTransaction()
-                    .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left)
-                    .replace(R.id.fragment_container, fragment, ReviewFragment.TAG)
-                    .addToBackStack(null)
-                    .commit();
+            Map<String, Object> arguments = new HashMap<>();
+            arguments.put("reviewModelList", (Serializable) reviewModelList);
+            utilityClass.setUpFragment(new ReviewFragment(), ReviewFragment.TAG, R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right, arguments, (String) null);
         }
     }
 

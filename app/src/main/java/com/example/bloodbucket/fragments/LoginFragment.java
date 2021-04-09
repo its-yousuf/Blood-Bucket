@@ -31,6 +31,8 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 
+import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
+
 public class LoginFragment extends Fragment implements View.OnClickListener {
 
     public static final String TAG = "LoginFragment";
@@ -42,8 +44,6 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
     private TextInputLayout numberTIL;
     private TextInputEditText numberTIET;
     private FloatingActionButton signupFAB, loginFAB;
-    // Firebase variable
-    private FirebaseFirestore firebaseDB;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -69,8 +69,6 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
         numberTIET = view.findViewById(R.id.numberTIET);
         signupFAB = view.findViewById(R.id.signupFAB);
         loginFAB = view.findViewById(R.id.loginFAB);
-        // Firebase variable
-        firebaseDB = FirebaseFirestore.getInstance();
 
         bindListeners();
     }
@@ -107,10 +105,7 @@ public class LoginFragment extends Fragment implements View.OnClickListener {
             validateFields();
             utilityClass.hideSoftKeyboard();
         } else if (v == signupFAB) {
-            getActivity().getSupportFragmentManager().beginTransaction()
-                    .setCustomAnimations(R.anim.slide_in_up, R.anim.slide_out_up)
-                    .replace(R.id.fragment_container, new SignupFragment(), SignupFragment.TAG)
-                    .commit();
+            utilityClass.setUpFragment(new SignupFragment(), SignupFragment.TAG, R.anim.slide_in_up, R.anim.slide_out_up,R.anim.slide_in_down, R.anim.slide_out_down, (String) null);
         }
     }
 

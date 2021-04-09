@@ -22,6 +22,11 @@ import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.fragments.LoginFragment;
 import com.example.bloodbucket.fragments.SignupFragment;
 
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public class LoginSignupActivity extends AppCompatActivity {
 
     public static final String TAG = "LoginSignupActivity";
@@ -29,10 +34,6 @@ public class LoginSignupActivity extends AppCompatActivity {
     private UtilityClass utilityClass;
     // Toolbar UI
     private Toolbar toolbar;
-    // Fragment variables
-    private FragmentManager fragmentManager;
-    private FragmentTransaction fragmentTransaction;
-    private Fragment fragment;
     // Data variables
     private String activityName;
 
@@ -48,9 +49,6 @@ public class LoginSignupActivity extends AppCompatActivity {
         Bundle bundle = getIntent().getExtras();
         if (bundle != null) {
             activityName = bundle.getString("activityName", null);
-//            if (activityName.equalsIgnoreCase(ProfileTAG)) {
-//                oldNumber = bundle.getString("oldNumber", null);
-//            }
         }
 
         bindUI();
@@ -70,33 +68,22 @@ public class LoginSignupActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayShowTitleEnabled(false);
 
         if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
-            setUpFragment(new SignupFragment(), ProfileActivity.TAG, 0, 0);
+            Map<String, Object> arguments = new HashMap<>();
+            arguments.put("activityName", ProfileActivity.TAG);
+            utilityClass.setUpFragment(new SignupFragment(), ProfileActivity.TAG, arguments);
         } else {
-            setUpFragment(new LoginFragment(), LoginFragment.TAG, 0, 0);
+            utilityClass.setUpFragment(new LoginFragment(), LoginFragment.TAG);
         }
-    }
-
-    private void setUpFragment(Fragment frag, String tag, int startAnimation, int endAnimation) {
-        fragmentManager = getSupportFragmentManager();
-        fragmentTransaction = fragmentManager.beginTransaction();
-        fragment = frag;
-        if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
-            Bundle bundle = new Bundle();
-            bundle.putString("activityName", ProfileActivity.TAG);
-            fragment.setArguments(bundle);
-        }
-        fragmentTransaction.setCustomAnimations(startAnimation, endAnimation);
-        fragmentTransaction.replace(R.id.fragment_container, fragment, tag);
-        fragmentTransaction.commit();
     }
 
     @Override
     public void onBackPressed() {
-        fragment = fragmentManager.findFragmentById(R.id.fragment_container);
+        Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
         if (fragment.getTag().equals(SignupFragment.TAG)) {
-            setUpFragment(new LoginFragment(), LoginFragment.TAG, R.anim.slide_in_down, R.anim.slide_out_down);
+            super.onBackPressed();
         } else if (fragment.getTag().equals(ProfileActivity.TAG)) {
             super.onBackPressed();
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
         } else {
             showExitDialog();
         }

@@ -1,16 +1,13 @@
 package com.example.bloodbucket.activities;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
-
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
@@ -27,10 +24,6 @@ public class RequestBloodActivity extends AppCompatActivity {
     private TextView toolbarTitleTV;
     // Data variables
     private String donateBloodRequestId;
-    // Fragment variables
-    private FragmentManager fragmentManager;
-    private FragmentTransaction fragmentTransaction;
-    private Fragment fragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,16 +52,7 @@ public class RequestBloodActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayShowHomeEnabled(true);
         toolbarTitleTV.setText("Receive Blood");
 
-        setUpFragment(new ReceivingRequirementFragment(), ReceivingRequirementFragment.TAG, 0, 0);
-    }
-
-    private void setUpFragment(Fragment frag, String tag, int startAnimation, int endAnimation) {
-        fragmentManager = getSupportFragmentManager();
-        fragmentTransaction = fragmentManager.beginTransaction();
-        fragment = frag;
-        fragmentTransaction.setCustomAnimations(startAnimation, endAnimation);
-        fragmentTransaction.replace(R.id.fragment_container, fragment, tag);
-        fragmentTransaction.commit();
+        utilityClass.setUpFragment(new ReceivingRequirementFragment(), ReceivingRequirementFragment.TAG);
     }
 
     @Override

@@ -55,7 +55,8 @@ public class SplashActivity extends AppCompatActivity {
 
     private void bindUI() {
         activity = this;
-        utilityClass = new UtilityClass(this);
+        utilityClass = new UtilityClass(activity);
+        utilityClass.initializeFirebaseVariables();
 
         // Subscribing to Firebase Notification
         FirebaseMessaging.getInstance().subscribeToTopic("/topics/Receive");
@@ -72,6 +73,7 @@ public class SplashActivity extends AppCompatActivity {
             public void run() {
                 if (userModel != null) {
                     startActivity(new Intent(activity, HomeActivity.class));
+//                    startActivity(new Intent(activity, HistoryActivity.class));
                 } else {
                     startActivity(new Intent(activity, LoginSignupActivity.class));
                     overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
