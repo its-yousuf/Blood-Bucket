@@ -70,6 +70,10 @@ public class UserModel implements Serializable {
         return documentId;
     }
 
+    public void setDocumentId(String documentId) {
+        this.documentId = documentId;
+    }
+
     public String getLastDonationDate() {
         return lastDonationDate;
     }

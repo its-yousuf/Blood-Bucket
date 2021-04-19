@@ -377,6 +377,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                         userModel.getBloodReceived(),
                         userModel.getLastDonationDate()
                 );
+                updatedUserModel.setDocumentId(userModel.getDocumentId());
                 checkForDuplication(updatedUserModel);
             }
 
