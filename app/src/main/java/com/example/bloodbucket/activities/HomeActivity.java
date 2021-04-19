@@ -44,8 +44,6 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.infideap.drawerbehavior.Advance3DDrawerLayout;
 import com.mikhaellopez.circularimageview.CircularImageView;
@@ -57,6 +55,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
 import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
@@ -217,8 +216,8 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
                         if (requestStatus.equalsIgnoreCase("Pending")) {
                             Intent intent = new Intent(activity, DonorDonationActivity.class);
                             intent.putExtra("requestModel", new RequestModel(receiveBloodUserId, receiveBloodRequestId, c_receiveBloodRequestModel));
-                            startActivity(intent);
-                            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
+                            activity.startActivity(intent);
+                            activity.overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_left);
                             utilityClass.hideProgressbar();
                         } else if (requestStatus.equalsIgnoreCase("Completed")) {
                             DonateBloodRequestModel model = new DonateBloodRequestModel(
@@ -229,14 +228,14 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
                                     "Rejected",
                                     c_receiveBloodRequestModel.bloodBankLocationModel
                             );
-                            firebaseDB.collection("Users").document(userModel.getId())
+                            firebaseDB.collection("Users").document(userModel.getDocumentId())
                                     .collection("Donor-History").document(receiveBloodRequestId).set(model)
                                     .addOnSuccessListener(new OnSuccessListener<Void>() {
                                         @Override
                                         public void onSuccess(Void aVoid) {
                                             utilityClass.putValueInSharedPreference("receiveBloodUserId", null);
                                             utilityClass.putValueInSharedPreference("receiveBloodRequestId", null);
-                                            showAlertDialog();
+                                            showAlertDialog("Unfortunately you did not donate on time, the request has been completed.");
                                             utilityClass.hideProgressbar();
                                         }
                                     });
@@ -253,10 +252,10 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
                 });
     }
 
-    private void showAlertDialog() {
+    private void showAlertDialog(String message) {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
         builder.setTitle("DONATION");
-        builder.setMessage("Unfortunately you did not donate on time, the request has been completed.");
+        builder.setMessage(message);
 
         builder.setNeutralButton("OK", new DialogInterface.OnClickListener() {
             @Override
@@ -344,7 +343,7 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         if (item.getItemId() == R.id.nav_profile) {
             openActivityWithAnimation(ProfileActivity.class, 1);
         } else if (item.getItemId() == R.id.nav_donate_blood) {
-            openActivityWithAnimation(DonateBloodActivity.class);
+            checkValidity();
         } else if (item.getItemId() == R.id.nav_request_blood) {
             openActivityWithAnimation(RequestBloodActivity.class, 1);
         } else if (item.getItemId() == R.id.nav_history) {
@@ -357,10 +356,39 @@ public class HomeActivity extends AppCompatActivity implements NavigationView.On
         return true;
     }
 
+    private void checkValidity() {
+        if (!isAbleToDonate(userModel.getLastDonationDate())) {
+            showAlertDialog("Sorry, seems like your 90 days duration is still not completed yet, since the last time you donated.");
+        } else {
+            openActivityWithAnimation(DonateBloodActivity.class);
+        }
+    }
+
+    private boolean isAbleToDonate(String date) {
+        if (date.equals("")) {
+            return true;
+        }
+        SimpleDateFormat formatter = new SimpleDateFormat("EEE, dd MMM, yyyy");
+        Date requestDate = null;
+        try {
+            requestDate = formatter.parse(date);
+        } catch (ParseException e) {
+            Log.e(TAG, "isAbleToDonate: " + e);
+            e.printStackTrace();
+            return false;
+        }
+        long different = System.currentTimeMillis() - requestDate.getTime();
+        long days = TimeUnit.DAYS.convert(different, TimeUnit.MILLISECONDS);
+
+        if (days <= 90)
+            return false;
+        else return true;
+    }
+
     @Override
     public void onClick(View v) {
         if (v == donateBloodCV) {
-            openActivityWithAnimation(DonateBloodActivity.class);
+            checkValidity();
         } else if (v == receiveBloodCV) {
             openActivityWithAnimation(RequestBloodActivity.class);
         } else if (v == mainLL) {

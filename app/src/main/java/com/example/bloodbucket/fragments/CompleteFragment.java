@@ -67,7 +67,7 @@ public class CompleteFragment extends Fragment {
 
     private void setUpRV() {
         UserModel userModel = utilityClass.getUser();
-        firebaseDB.collection("Users").document(userModel.getId()).collection("Receiver-History").get()
+        firebaseDB.collection("Users").document(userModel.getDocumentId()).collection("Receiver-History").get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
@@ -76,7 +76,7 @@ public class CompleteFragment extends Fragment {
                                 List<RequestModel> requestModelList = new ArrayList<>();
                                 for (QueryDocumentSnapshot document : task.getResult()) {
                                     requestModelList.add(new RequestModel(
-                                            userModel.getId(),
+                                            userModel.getDocumentId(),
                                             document.getId(),
                                             document.toObject(ReceiveBloodRequestModel.class)
                                     ));

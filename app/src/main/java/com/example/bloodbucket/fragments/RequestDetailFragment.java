@@ -16,14 +16,12 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -35,7 +33,6 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
-import com.example.bloodbucket.models.DonorStatusModel;
 import com.example.bloodbucket.models.ReceiveBloodRequestModel;
 import com.example.bloodbucket.models.RequestModel;
 import com.example.bloodbucket.models.UserModel;
@@ -47,31 +44,18 @@ import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.gson.Gson;
 import com.mikhaellopez.circularimageview.CircularImageView;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static com.example.bloodbucket.classes.UtilityClass.calculateDateTime;
-import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
-import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
 
 public class RequestDetailFragment extends Fragment implements View.OnClickListener, OnMapReadyCallback {
 
@@ -161,7 +145,7 @@ public class RequestDetailFragment extends Fragment implements View.OnClickListe
         addressTV.setText(receiveBloodRequestModel.bloodBankLocationModel.getAddress());
 
         userModel = utilityClass.getUser();
-        if (!userModel.getId().equals(receiveBloodRequestModel.receiverUserModel.getId())) {
+        if (!userModel.getDocumentId().equals(receiveBloodRequestModel.receiverUserModel.getDocumentId())) {
             callFAB.setVisibility(View.VISIBLE);
             viewProfileBN.setVisibility(View.VISIBLE);
             secondVW.setVisibility(View.VISIBLE);

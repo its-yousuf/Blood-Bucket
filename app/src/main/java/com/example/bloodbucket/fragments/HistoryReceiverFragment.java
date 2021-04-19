@@ -20,7 +20,6 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.viewpager.widget.ViewPager;
 
 import com.example.bloodbucket.R;
-import com.example.bloodbucket.adapters.RequestRVAdapter;
 import com.example.bloodbucket.adapters.ViewPagerAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.FragmentModel;
@@ -115,14 +114,14 @@ public class HistoryReceiverFragment extends Fragment implements View.OnClickLis
     private void refreshMethod() {
         executedOnce = false;
         refreshBN.setVisibility(View.GONE);
-        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getId()).removeEventListener(allPendingRequestsListener);
-        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getId()).addValueEventListener(allPendingRequestsListener);
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).removeEventListener(allPendingRequestsListener);
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).addValueEventListener(allPendingRequestsListener);
     }
 
     private void getData() {
         userModel = utilityClass.getUser();
 
-        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getId()).addValueEventListener(allPendingRequestsListener);
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).addValueEventListener(allPendingRequestsListener);
     }
 
     private ValueEventListener allPendingRequestsListener = new ValueEventListener() {
@@ -134,7 +133,7 @@ public class HistoryReceiverFragment extends Fragment implements View.OnClickLis
                 String requestStatus = singleRequest.child("requestStatus").getValue(String.class);
                 if (requestStatus.equalsIgnoreCase("Pending") || requestStatus.equalsIgnoreCase("Accepted")) {
                     requestModelList.add(new RequestModel(
-                            userModel.getId(),
+                            userModel.getDocumentId(),
                             singleRequest.getKey(),
                             singleRequest.getValue(ReceiveBloodRequestModel.class)
                     ));

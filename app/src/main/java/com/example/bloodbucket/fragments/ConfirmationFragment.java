@@ -18,13 +18,17 @@ import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.DonateBloodRequestModel;
+import com.example.bloodbucket.models.UserModel;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.gson.Gson;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
 import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
@@ -111,16 +115,29 @@ public class ConfirmationFragment extends Fragment implements View.OnClickListen
 
     private void clearSharedPreference() {
         utilityClass.showProgressbar();
-        firebaseDB.collection("Users").document(utilityClass.getUser().getId()).collection("Donor-History")
-                .document(donateBloodRequestId).set(model)
+        UserModel userModel = utilityClass.getUser();
+        String currentDate = new SimpleDateFormat("EEE, dd MMM, yyyy", Locale.getDefault()).format(new Date());
+        firebaseDB.collection("Users").document(userModel.getDocumentId())
+                .update("lastDonationDate", currentDate)
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
-                        utilityClass.putValueInSharedPreference("donateBloodRequestId", null);
-                        utilityClass.putValueInSharedPreference("bloodBankName", null);
-                        activity.finish();
-                        activity.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
-                        utilityClass.hideProgressbar();
+                        userModel.setLastDonationDate(currentDate);
+                        Gson gson = new Gson();
+                        String userJson = gson.toJson(userModel);
+                        utilityClass.putValueInSharedPreference("userJson", userJson);
+                        firebaseDB.collection("Users").document(userModel.getDocumentId()).collection("Donor-History")
+                                .document(donateBloodRequestId).set(model)
+                                .addOnSuccessListener(new OnSuccessListener<Void>() {
+                                    @Override
+                                    public void onSuccess(Void aVoid) {
+                                        utilityClass.putValueInSharedPreference("donateBloodRequestId", null);
+                                        utilityClass.putValueInSharedPreference("bloodBankName", null);
+                                        activity.finish();
+                                        activity.overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_right);
+                                        utilityClass.hideProgressbar();
+                                    }
+                                });
                     }
                 });
     }

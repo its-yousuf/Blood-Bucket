@@ -22,7 +22,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
@@ -33,9 +32,7 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.classes.UtilityClass;
-import com.example.bloodbucket.fragments.QuestionnaireFragment;
 import com.example.bloodbucket.models.DonateBloodRequestModel;
-import com.example.bloodbucket.models.DonorStatusModel;
 import com.example.bloodbucket.models.ReceiveBloodRequestModel;
 import com.example.bloodbucket.models.RequestModel;
 import com.example.bloodbucket.models.UserModel;
@@ -53,18 +50,12 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.firestore.auth.User;
 import com.google.gson.Gson;
 import com.mikhaellopez.circularimageview.CircularImageView;
 
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import static com.example.bloodbucket.classes.UtilityClass.calculateDateTime;
 import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
@@ -323,8 +314,8 @@ public class DonorDonationActivity extends AppCompatActivity implements View.OnC
                         ReceiveBloodRequestModel c_receiveBloodRequestModel = snapshot.getValue(ReceiveBloodRequestModel.class);
                         if (c_receiveBloodRequestModel.requestStatus.equalsIgnoreCase("Pending")) {
                             for (int i = 0; i < c_receiveBloodRequestModel.donorStatusModelList.size(); i++) {
-                                String donorId = c_receiveBloodRequestModel.donorStatusModelList.get(i).getDonorUserModel().getId();
-                                if (donorId.equalsIgnoreCase(userModel.getId())) {
+                                String donorId = c_receiveBloodRequestModel.donorStatusModelList.get(i).getDonorUserModel().getDocumentId();
+                                if (donorId.equalsIgnoreCase(userModel.getDocumentId())) {
                                     firebaseRTDB.child("Receive-Blood-Request").child(requestModel.getUserID()).child(requestModel.getRequestID())
                                             .child("donorStatusModelList").child(String.valueOf(i)).child("donationStatus").setValue(status)
                                             .addOnSuccessListener(new OnSuccessListener<Void>() {
@@ -332,7 +323,7 @@ public class DonorDonationActivity extends AppCompatActivity implements View.OnC
                                                 public void onSuccess(Void aVoid) {
                                                     if (status.equalsIgnoreCase("Donated")) {
                                                         String currentDate = new SimpleDateFormat("EEE, dd MMM, yyyy", Locale.getDefault()).format(new Date());
-                                                        firebaseDB.collection("Users").document(userModel.getId())
+                                                        firebaseDB.collection("Users").document(userModel.getDocumentId())
                                                                 .update("lastDonationDate", currentDate)
                                                                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                                                                     @Override
@@ -352,7 +343,7 @@ public class DonorDonationActivity extends AppCompatActivity implements View.OnC
                                                             status,
                                                             c_receiveBloodRequestModel.bloodBankLocationModel
                                                     );
-                                                    firebaseDB.collection("Users").document(userModel.getId())
+                                                    firebaseDB.collection("Users").document(userModel.getDocumentId())
                                                             .collection("Donor-History").document(requestModel.getRequestID()).set(model)
                                                             .addOnSuccessListener(new OnSuccessListener<Void>() {
                                                                 @Override
@@ -380,7 +371,7 @@ public class DonorDonationActivity extends AppCompatActivity implements View.OnC
                                     "Rejected",
                                     c_receiveBloodRequestModel.bloodBankLocationModel
                             );
-                            firebaseDB.collection("Users").document(userModel.getId())
+                            firebaseDB.collection("Users").document(userModel.getDocumentId())
                                     .collection("Donor-History").document(requestModel.getRequestID()).set(model)
                                     .addOnSuccessListener(new OnSuccessListener<Void>() {
                                         @Override

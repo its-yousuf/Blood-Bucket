@@ -2,12 +2,10 @@ package com.example.bloodbucket.fragments;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import android.text.Editable;
@@ -34,10 +32,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -243,7 +238,7 @@ public class ReceivingRequirementFragment extends Fragment implements View.OnCli
         FirebaseMessaging.getInstance().unsubscribeFromTopic("/topics/Receive");
         String requestID = firebaseRTDB.push().getKey();
         UserModel userModel = utilityClass.getUser();
-        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getId()).child(requestID)
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).child(requestID)
                 .setValue(new ReceiveBloodRequestModel(
                         userModel,
                         bloodType,

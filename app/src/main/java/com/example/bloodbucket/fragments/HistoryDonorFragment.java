@@ -66,7 +66,7 @@ public class HistoryDonorFragment extends Fragment {
 
     private void setUpRV() {
         UserModel userModel = utilityClass.getUser();
-        firebaseDB.collection("Users").document(userModel.getId()).collection("Donor-History").get()
+        firebaseDB.collection("Users").document(userModel.getDocumentId()).collection("Donor-History").get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
