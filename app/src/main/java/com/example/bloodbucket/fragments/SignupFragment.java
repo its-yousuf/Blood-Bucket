@@ -380,7 +380,6 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                 updatedUserModel.setDocumentId(userModel.getDocumentId());
                 checkForDuplication(updatedUserModel);
             }
-
         }
     }
 
