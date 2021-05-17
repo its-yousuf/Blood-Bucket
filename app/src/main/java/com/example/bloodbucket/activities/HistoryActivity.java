@@ -71,18 +71,12 @@ public class HistoryActivity extends AppCompatActivity {
     }
 
     private void setUpFragmentList() {
+        utilityClass.showProgressbar();
         fragmentModelList = new ArrayList<>();
-        fragmentModelList.add(new FragmentModel("Donor", setUpFragmentWithArguments(new HistoryDonorFragment(), new ArrayList<RequestModel>())));
+        fragmentModelList.add(new FragmentModel("Donor", new HistoryDonorFragment()));
         fragmentModelList.add(new FragmentModel("Receiver", new HistoryReceiverFragment()));
 
         setUpTabs();
-    }
-
-    private Fragment setUpFragmentWithArguments(Fragment fragment, List<RequestModel> list) {
-        Bundle bundle = new Bundle();
-        bundle.putSerializable("requestModelList", (Serializable) list);
-        fragment.setArguments(bundle);
-        return fragment;
     }
 
     private void setUpTabs() {

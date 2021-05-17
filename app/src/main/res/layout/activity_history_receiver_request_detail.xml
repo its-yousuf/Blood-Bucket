@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.StatusDetailActivity">
+    tools:context=".activities.HistoryReceiverRequestDetailActivity">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -30,7 +30,8 @@
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -194,20 +195,24 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight=".7"
-                            android:orientation="vertical">
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:src="@drawable/ic_address"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:tint="@color/colorAccent" />
 
                             <TextView
                                 android:id="@+id/addressTV"
                                 android:text="location"
-                                android:drawableStart="@drawable/ic_address"
-                                android:drawableTint="@color/colorPrimary"
                                 style="@style/TextAppearance.AppCompat.Medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"/>
 
                         </LinearLayout>
 
-                        <Button
+                        <TextView
                             android:id="@+id/getDirectionBN"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -220,6 +225,7 @@
                             android:autoSizeTextType="uniform"
                             android:maxLines="1"
                             android:layout_gravity="bottom"
+                            android:background="?android:selectableItemBackground"
                             style="@style/Widget.AppCompat.Button.Borderless.Colored"/>
 
                     </LinearLayout>
@@ -259,7 +265,6 @@
                         android:layout_gravity="right"/>
 
                     <View
-                        android:id="@+id/secondVW"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/dimen_1_pt"
                         android:background="@color/colorGray"/>
@@ -277,7 +282,41 @@
                         android:id="@+id/donorRV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        tools:listitem="@layout/item_donor"/>
+                        tools:listitem="@layout/item_donor"
+                        tools:itemCount="3"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/completeLL"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dimen_1_pt"
+                        android:background="@color/colorGray"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/completeBN"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="complete"
+                        android:textAllCaps="true"
+                        android:paddingTop="@dimen/dimen_5_pt"
+                        android:paddingBottom="@dimen/dimen_5_pt"
+                        android:textColor="@android:color/white"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                        android:layout_marginTop="@dimen/dimen_5_pt"
+                        android:layout_marginLeft="@dimen/dimen_10_pt"
+                        android:layout_marginRight="@dimen/dimen_10_pt"
+                        android:layout_marginBottom="@dimen/dimen_5_pt"
+                        app:cornerRadius="@dimen/dimen_20_pt"
+                        app:backgroundTint="@color/colorAccent"
+                        app:elevation="@dimen/dimen_3_pt"
+                        android:elevation="@dimen/dimen_3_pt"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
 
                 </LinearLayout>
 

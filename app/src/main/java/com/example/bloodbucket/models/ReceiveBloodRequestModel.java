@@ -33,4 +33,12 @@ public class ReceiveBloodRequestModel implements Serializable {
                         new SimpleDateFormat("hh:mm a", Locale.getDefault()).format(new Date());
 
     }
+
+    public void setRequestStatus(String requestStatus) {
+        this.requestStatus = requestStatus;
+    }
+
+    public void setDonorStatusModelList(List<DonorStatusModel> donorStatusModelList) {
+        this.donorStatusModelList = donorStatusModelList;
+    }
 }

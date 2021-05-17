@@ -59,6 +59,8 @@ import pl.aprilapps.easyphotopicker.EasyImage;
 import pl.aprilapps.easyphotopicker.MediaFile;
 import pl.aprilapps.easyphotopicker.MediaSource;
 
+import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
+
 public class SignupFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
     public static final String TAG = "SignupFragment";
@@ -84,8 +86,6 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     private UserModel userModel;
     // Image variable
     private EasyImage easyImage;
-    // Firebase variable
-    private FirebaseFirestore firebaseDB;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -104,7 +104,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
     private void getValuesOnCreate() {
         Bundle bundle = this.getArguments();
         if (bundle != null) {
-            activityName = bundle.getString("activityName", null);
+            activityName = (String) bundle.getSerializable("activityName");
         }
     }
 
@@ -138,8 +138,6 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
         addPhotoFAB = view.findViewById(R.id.profileFAB);
         // Image variable
         easyImage = new EasyImage.Builder(activity).allowMultiple(false).setChooserTitle("Pick media").setChooserType(ChooserType.CAMERA_AND_GALLERY).build();
-        // Firebase variable
-        firebaseDB = FirebaseFirestore.getInstance();
 
         if (activityName != null && activityName.equals(ProfileActivity.TAG)) {
             toolbarTitleTV.setText("edit profile");
@@ -311,11 +309,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
             }
 
         } else if (v == loginFAB) {
-            getActivity().getSupportFragmentManager().beginTransaction()
-                    .setCustomAnimations(R.anim.slide_in_down, R.anim.slide_out_down)
-                    .replace(R.id.fragment_container, new LoginFragment(), LoginFragment.TAG)
-//                    .addToBackStack(null)
-                    .commit();
+            activity.onBackPressed();
         } else if (v == addPhotoFAB) {
             easyImage.openChooser(fragment);
         } else if (v == dobBN) {
@@ -383,9 +377,9 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                         userModel.getBloodReceived(),
                         userModel.getLastDonationDate()
                 );
+                updatedUserModel.setDocumentId(userModel.getDocumentId());
                 checkForDuplication(updatedUserModel);
             }
-
         }
     }
 
@@ -592,10 +586,7 @@ public class SignupFragment extends Fragment implements View.OnClickListener, Vi
                     @Override
                     public void run() {
                         Toast.makeText(activity, "Please login to continue.", Toast.LENGTH_SHORT).show();
-                        getActivity().getSupportFragmentManager().beginTransaction()
-                                .setCustomAnimations(R.anim.slide_in_down, R.anim.slide_out_down)
-                                .replace(R.id.fragment_container, new LoginFragment(), LoginFragment.TAG)
-                                .commit();
+                        activity.onBackPressed();
                     }
                 }, 1000);
             }

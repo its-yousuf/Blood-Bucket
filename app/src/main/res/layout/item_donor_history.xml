@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardElevation="@dimen/dimen_5_pt"
+    app:cardCornerRadius="0dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginBottom="@dimen/dimen_5_pt">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/timeTypeRL"
+            android:padding="@dimen/dimen_2_pt"
+            android:layout_width="@dimen/dimen_70_pt"
+            android:layout_height="wrap_content"
+            android:background="@drawable/round_time_type"
+            android:layout_gravity="left|bottom">
+
+            <TextView
+                android:id="@+id/timeTypeTV"
+                android:text="Urgent"
+                android:layout_centerInParent="true"
+                android:textColor="@android:color/white"
+                style="@style/TVStyle3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"/>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/bloodTypeLL"
+                android:layout_width="@dimen/dimen_30_pt"
+                android:layout_height="@dimen/dimen_30_pt"
+                android:layout_margin="10pt"
+                android:background="@drawable/round_blood_type"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/bloodTypeTV"
+                    android:text="AB+"
+                    style="@style/TextAppearance.AppCompat.Large"
+                    android:textColor="@android:color/white"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/nameTV"
+                android:text="name"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@id/bloodTypeLL"
+                style="@style/TextAppearance.AppCompat.Medium"
+                android:layout_width="match_parent"
+                android:layout_marginRight="@dimen/dimen_30_pt"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:layout_height="wrap_content"/>
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/detailsFAB"
+                android:layout_width="wrap_content"
+                android:src="@drawable/ic_arrow_right"
+                android:layout_height="wrap_content"
+                android:elevation="@dimen/dimen_5_pt"
+                app:elevation="@dimen/dimen_5_pt"
+                android:layout_margin="6pt"
+                android:layout_centerVertical="true"
+                android:layout_alignParentRight="true"
+                app:fabSize="mini"/>
+
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:id="@+id/addressLL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_3_pt"
+            android:layout_marginLeft="@dimen/dimen_10_pt"
+            android:layout_marginRight="@dimen/dimen_10_pt"
+            android:layout_marginBottom="@dimen/dimen_3_pt"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:src="@drawable/ic_address"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:tint="@color/colorAccent" />
+
+            <TextView
+                android:id="@+id/addressTV"
+                android:text="location"
+                style="@style/TextAppearance.AppCompat.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="3"
+                android:ellipsize="end"/>
+
+        </LinearLayout>
+
+
+
+        <RelativeLayout
+            android:padding="@dimen/dimen_2_pt"
+            android:layout_width="@dimen/dimen_70_pt"
+            android:layout_height="wrap_content"
+            android:background="@drawable/round_time"
+            android:layout_gravity="right|bottom">
+
+            <TextView
+                android:id="@+id/timeTV"
+                android:text="57 seconds ago"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:textColor="@android:color/white"
+                style="@style/TVStyle3"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"/>
+
+        </RelativeLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorGray"/>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

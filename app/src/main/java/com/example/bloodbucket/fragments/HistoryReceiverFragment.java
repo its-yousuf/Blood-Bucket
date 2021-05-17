@@ -1,37 +1,44 @@
 package com.example.bloodbucket.fragments;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.os.Build;
 import android.os.Bundle;
-
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-import androidx.viewpager.widget.ViewPager;
-
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.ScrollView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.core.widget.NestedScrollView;
+import androidx.fragment.app.Fragment;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.viewpager.widget.ViewPager;
 
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.adapters.ViewPagerAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.FragmentModel;
-import com.example.bloodbucket.models.RequestModel;
 import com.example.bloodbucket.models.ReceiveBloodRequestModel;
+import com.example.bloodbucket.models.RequestModel;
 import com.example.bloodbucket.models.UserModel;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HistoryReceiverFragment extends Fragment {
+import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
+
+public class HistoryReceiverFragment extends Fragment implements View.OnClickListener {
 
     public static final String TAG = "HistoryReceiverFragment";
     private Activity activity;
@@ -39,12 +46,14 @@ public class HistoryReceiverFragment extends Fragment {
     // History UI
     private ViewPager statusVP;
     private TabLayout statusTL;
+    private SwipeRefreshLayout swipeRL;
+    private NestedScrollView homeNSV;
+    private MaterialButton refreshBN;
     // Data variables
     private UserModel userModel;
     private List<FragmentModel> fragmentModelList;
-    private List<RequestModel> requestModelList, completedRequestModelList;
-    // Firebase variables
-    private DatabaseReference firebaseRTDB;
+    private List<RequestModel> requestModelList;
+    private boolean executedOnce = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -60,28 +69,97 @@ public class HistoryReceiverFragment extends Fragment {
     }
 
 
+    @SuppressLint("NewApi")
     private void bindUI(View view) {
         activity = getActivity();
         utilityClass = new UtilityClass(this);
         // History UI
         statusVP = view.findViewById(R.id.statusVP);
         statusTL = view.findViewById(R.id.statusTL);
-        // Firebase variables
-        firebaseRTDB = FirebaseDatabase.getInstance().getReference();
+        homeNSV = view.findViewById(R.id.homeNSV);
+        swipeRL = view.findViewById(R.id.swipeRL);
+        swipeRL.setColorSchemeColors(activity.getColor(R.color.colorPrimaryDark), activity.getColor(R.color.colorPrimary), activity.getColor(R.color.colorPrimaryLight));
+        refreshBN = view.findViewById(R.id.refreshBN);
+
+        bindListeners();
+    }
+
+    private void bindListeners() {
+        refreshBN.setOnClickListener(this);
+        swipeRL.setOnRefreshListener(refreshListener);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            homeNSV.setOnScrollChangeListener(new View.OnScrollChangeListener() {
+                @Override
+                public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+                    if (scrollY == 0)
+                        swipeRL.setEnabled(true);
+                    else
+                        swipeRL.setEnabled(false);
+
+                }
+            });
+        }
 
         getData();
     }
 
+    private SwipeRefreshLayout.OnRefreshListener refreshListener = new SwipeRefreshLayout.OnRefreshListener() {
+        @Override
+        public void onRefresh() {
+            swipeRL.setRefreshing(false);
+            refreshMethod();
+        }
+    };
+
+    private void refreshMethod() {
+        executedOnce = false;
+        refreshBN.setVisibility(View.GONE);
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).removeEventListener(allPendingRequestsListener);
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).addValueEventListener(allPendingRequestsListener);
+    }
+
     private void getData() {
         userModel = utilityClass.getUser();
-//        firebaseRTDB.child("Receive-Blood-Request").addValueEventListener(allPendingRequestsListener);
-        setUpFragmentList();
+
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).addValueEventListener(allPendingRequestsListener);
     }
+
+    private ValueEventListener allPendingRequestsListener = new ValueEventListener() {
+        @Override
+        public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+            List<RequestModel> previousRequestModelList = requestModelList;
+            requestModelList = new ArrayList<>();
+            for (DataSnapshot singleRequest: dataSnapshot.getChildren()) {
+                String requestStatus = singleRequest.child("requestStatus").getValue(String.class);
+                if (requestStatus.equalsIgnoreCase("Pending") || requestStatus.equalsIgnoreCase("Accepted")) {
+                    requestModelList.add(new RequestModel(
+                            userModel.getDocumentId(),
+                            singleRequest.getKey(),
+                            singleRequest.getValue(ReceiveBloodRequestModel.class)
+                    ));
+                }
+            }
+            if (!executedOnce) {
+                setUpFragmentList();
+                executedOnce = true;
+            } else if (previousRequestModelList.size() > 0 || requestModelList.size() > 0){
+                refreshBN.setVisibility(View.VISIBLE);
+                Animation animation = AnimationUtils.loadAnimation(activity, R.anim.top_to_bottom);
+                refreshBN.startAnimation(animation);
+            }
+        }
+
+        @Override
+        public void onCancelled(@NonNull DatabaseError databaseError) {
+            Toast.makeText(activity, "" + databaseError.getMessage(), Toast.LENGTH_SHORT).show();
+            Log.e(TAG, "allPendingRequestsListener: onCancelled: " + databaseError);
+        }
+    };
 
     private void setUpFragmentList() {
         fragmentModelList = new ArrayList<>();
-        fragmentModelList.add(new FragmentModel("Pending", setUpFragmentWithArguments(new PendingFragment(), new ArrayList<RequestModel>())));
-        fragmentModelList.add(new FragmentModel("Completed", setUpFragmentWithArguments(new CompleteFragment(), new ArrayList<RequestModel>())));
+        fragmentModelList.add(new FragmentModel("Pending", setUpFragmentWithArguments(new PendingFragment(), requestModelList)));
+        fragmentModelList.add(new FragmentModel("Completed", new CompleteFragment()));
 
         setUpTabs();
     }
@@ -93,43 +171,17 @@ public class HistoryReceiverFragment extends Fragment {
         return fragment;
     }
 
-    private ValueEventListener allPendingRequestsListener = new ValueEventListener() {
-        @Override
-        public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-            requestModelList = new ArrayList<>();
-            completedRequestModelList = new ArrayList<>();
-//            for (DataSnapshot singleRequest: dataSnapshot.getChildren()) {
-//                UserModel receiverUserModel = singleRequest.child("receiverUserModel").getValue(UserModel.class);
-//                if (userModel.getId().equals(receiverUserModel.getId())) {
-//                    String requestStatus = singleRequest.child("requestStatus").getValue(String.class);
-//                    if (requestStatus.equalsIgnoreCase("pending")) {
-//                        requestModelList.add(new RequestModel(
-//                                singleRequest.getKey(),
-//                                singleRequest.getValue(ReceiveBloodRequestModel.class)
-//                        ));
-//                    } else if (requestStatus.equalsIgnoreCase("completed")) {
-//                        requestModelList.add(new RequestModel(
-//                                singleRequest.getKey(),
-//                                singleRequest.getValue(ReceiveBloodRequestModel.class)
-//                        ));
-//                    }
-//                }
-//            }
-            setUpFragmentList();
-//            RequestRVAdapter adapter = new RequestRVAdapter(pendingRequestModelList);
-//            requestRV.setAdapter(adapter);
-        }
-
-        @Override
-        public void onCancelled(@NonNull DatabaseError databaseError) {
-            Toast.makeText(activity, "" + databaseError.getMessage(), Toast.LENGTH_SHORT).show();
-            Log.e(TAG, "allPendingRequestsListener: onCancelled: " + databaseError);
-        }
-    };
-
     private void setUpTabs() {
         ViewPagerAdapter adapter = new ViewPagerAdapter(getChildFragmentManager(), fragmentModelList);
         statusVP.setAdapter(adapter);
         statusTL.setupWithViewPager(statusVP);
+    }
+
+    @Override
+    public void onClick(View v) {
+        if (v == refreshBN) {
+            homeNSV.fullScroll(ScrollView.FOCUS_UP);
+            refreshMethod();
+        }
     }
 }

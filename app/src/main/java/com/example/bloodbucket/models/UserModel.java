@@ -7,7 +7,7 @@ import java.io.Serializable;
 public class UserModel implements Serializable {
 
     @DocumentId
-    private String id;
+    private String documentId;
     private String profileImageURL, fullName, email, number, address, bloodType, dateOfBirth, lastDonationDate;
     private Long bloodDonated, bloodReceived;
 
@@ -66,8 +66,12 @@ public class UserModel implements Serializable {
         return bloodReceived;
     }
 
-    public String getId() {
-        return id;
+    public String getDocumentId() {
+        return documentId;
+    }
+
+    public void setDocumentId(String documentId) {
+        this.documentId = documentId;
     }
 
     public String getLastDonationDate() {

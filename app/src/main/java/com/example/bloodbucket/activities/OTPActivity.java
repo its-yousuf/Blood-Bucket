@@ -49,6 +49,10 @@ import com.google.gson.Gson;
 import java.io.ByteArrayOutputStream;
 import java.util.concurrent.TimeUnit;
 
+import static com.example.bloodbucket.classes.UtilityClass.firebaseAuth;
+import static com.example.bloodbucket.classes.UtilityClass.firebaseDB;
+import static com.example.bloodbucket.classes.UtilityClass.firebaseST;
+
 public class OTPActivity extends AppCompatActivity implements View.OnClickListener {
 
     public static final String TAG = "OTPActivity";
@@ -60,10 +64,7 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
     private TextView numberTV;
     private RelativeLayout mainRL;
     private Snackbar resendCodeSB;
-    // Firebase variables
-    private FirebaseAuth firebaseAuth;
-    private FirebaseFirestore firebaseDB;
-    private StorageReference firebaseST;
+    // Authentication variables
     private String firebaseVerificationId;
     private PhoneAuthCredential credential;
     // Data variables
@@ -105,10 +106,6 @@ public class OTPActivity extends AppCompatActivity implements View.OnClickListen
             numberTV.setText(getString(R.string.otp_code_text) + " " + userModel.getNumber());
         }
         mainRL = findViewById(R.id.mainRL);
-        // Firebase variables
-        firebaseAuth = FirebaseAuth.getInstance();
-        firebaseDB = FirebaseFirestore.getInstance();
-        firebaseST = FirebaseStorage.getInstance().getReference();
 
         bindListeners();
     }

@@ -28,6 +28,7 @@ import android.widget.Toast;
 import com.example.bloodbucket.R;
 import com.example.bloodbucket.adapters.QuestionnaireRVAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
+import com.example.bloodbucket.models.RequestModel;
 import com.example.bloodbucket.models.ReviewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -35,7 +36,9 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class QuestionnaireFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
 
@@ -50,9 +53,11 @@ public class QuestionnaireFragment extends Fragment implements View.OnClickListe
     private AutoCompleteTextView genderACTV;
     private NestedScrollView mainNSV;
     // Data variables
+    private String activityName;
     private List<String> genderList, questionList, reasonList;
     private List<ReviewModel> reviewModelList;
     private int genderPosition = -1;
+    private RequestModel requestModel;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -63,8 +68,17 @@ public class QuestionnaireFragment extends Fragment implements View.OnClickListe
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_questionnaire, container, false);
 
+        getValuesOnCreate();
         bindUI(view);
         return view;
+    }
+
+    private void getValuesOnCreate() {
+        Bundle bundle = this.getArguments();
+        if (bundle != null) {
+            activityName = (String) bundle.getSerializable("activityName");
+            requestModel = (RequestModel) bundle.getSerializable("requestModel");
+        }
     }
 
     private void bindUI(View view) {
@@ -395,15 +409,16 @@ public class QuestionnaireFragment extends Fragment implements View.OnClickListe
                     reviewModelList.add(new ReviewModel(questionList.get(i), optionText));
                 }
             }
-            Fragment fragment = new BloodBankFragment();
-            Bundle bundle = new Bundle();
-            bundle.putSerializable("reviewModelList", (Serializable) reviewModelList);
-            fragment.setArguments(bundle);
-            getActivity().getSupportFragmentManager().beginTransaction()
-                    .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left)
-                    .replace(R.id.fragment_container, fragment, BloodBankFragment.TAG)
-                    .addToBackStack(null)
-                    .commit();
+            Map<String, Object> arguments = new HashMap<>();
+            arguments.put("reviewModelList", (Serializable) reviewModelList);
+            if (activityName != null && activityName.equals(RequestDetailFragment.TAG)) {
+                arguments.put("activityName", activityName);
+                arguments.put("requestModel", requestModel);
+                utilityClass.setUpFragment(new ReviewFragment(), ReviewFragment.TAG, R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right, arguments, (String) null);
+            } else {
+                utilityClass.setUpFragment(new BloodBankFragment(), BloodBankFragment.TAG, R.anim.slide_in_left, R.anim.slide_out_left, R.anim.slide_in_right, R.anim.slide_out_right, arguments, (String) null);
+            }
+
         }
     }
 

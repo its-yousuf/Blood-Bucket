@@ -13,7 +13,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.example.bloodbucket.R;
-import com.example.bloodbucket.adapters.ReceiverHistoryRVAdapter;
+import com.example.bloodbucket.adapters.HistoryReceiverRVAdapter;
 import com.example.bloodbucket.classes.UtilityClass;
 import com.example.bloodbucket.models.RequestModel;
 
@@ -65,9 +65,10 @@ public class PendingFragment extends Fragment {
 
     private void setUpRV() {
         if (requestModelList != null && requestModelList.size() > 0) {
-            ReceiverHistoryRVAdapter adapter = new ReceiverHistoryRVAdapter(requestModelList);
+            HistoryReceiverRVAdapter adapter = new HistoryReceiverRVAdapter(requestModelList);
             requestRV.setAdapter(adapter);
         } else {
+            requestRV.setVisibility(View.GONE);
             noRequestTV.setVisibility(View.VISIBLE);
         }
     }

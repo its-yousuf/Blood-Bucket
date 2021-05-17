@@ -29,10 +29,6 @@ public class DonateBloodActivity extends AppCompatActivity {
     private TextView toolbarTitleTV;
     // Data variables
     private String donateBloodRequestId;
-    // Fragment variables
-    private FragmentManager fragmentManager;
-    private FragmentTransaction fragmentTransaction;
-    private Fragment fragment;
 
 
     @Override
@@ -69,21 +65,11 @@ public class DonateBloodActivity extends AppCompatActivity {
         donateBloodRequestId = utilityClass.getValueFromSharedPreference("donateBloodRequestId");
 
         if (donateBloodRequestId != null) {
-            setUpFragment(new ConfirmationFragment(), ConfirmationFragment.TAG, 0, 0);
+            utilityClass.setUpFragment(new ConfirmationFragment(), ConfirmationFragment.TAG, 0, 0);
         } else {
-            setUpFragment(new QuestionnaireFragment(), QuestionnaireFragment.TAG, 0, 0);
+            utilityClass.setUpFragment(new QuestionnaireFragment(), QuestionnaireFragment.TAG, 0, 0);
         }
     }
-
-    private void setUpFragment(Fragment frag, String tag, int startAnimation, int endAnimation) {
-        fragmentManager = getSupportFragmentManager();
-        fragmentTransaction = fragmentManager.beginTransaction();
-        fragment = frag;
-        fragmentTransaction.setCustomAnimations(startAnimation, endAnimation);
-        fragmentTransaction.replace(R.id.fragment_container, fragment, tag);
-        fragmentTransaction.commit();
-    }
-
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
@@ -96,7 +82,7 @@ public class DonateBloodActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        fragment = fragmentManager.findFragmentById(R.id.fragment_container);
+        Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
         if (fragment.getTag().equals(ConfirmationFragment.TAG)) {
             showExitDialog();
         } else {

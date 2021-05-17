@@ -2,12 +2,10 @@ package com.example.bloodbucket.fragments;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import android.text.Editable;
@@ -34,10 +32,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +44,7 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 import static android.app.Activity.RESULT_OK;
+import static com.example.bloodbucket.classes.UtilityClass.firebaseRTDB;
 
 @SuppressLint("LongLogTag")
 public class ReceivingRequirementFragment extends Fragment implements View.OnClickListener, View.OnFocusChangeListener {
@@ -65,8 +61,6 @@ public class ReceivingRequirementFragment extends Fragment implements View.OnCli
     private List<String> bloodTypeList, timeList;
     private int bloodTypePosition = -1, timePosition = -1;
     private BloodBankLocationModel bloodBankLocationModel;
-    // Firebase variables
-    private DatabaseReference firebaseRTDB;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -98,8 +92,6 @@ public class ReceivingRequirementFragment extends Fragment implements View.OnCli
         timeACTV = view.findViewById(R.id.timeACTV);
         timeACTV.setInputType(InputType.TYPE_NULL);
         doneFAB = view.findViewById(R.id.doneFAB);
-        // Firebase variables
-        firebaseRTDB = FirebaseDatabase.getInstance().getReference();
 
         bindListeners();
     }
@@ -246,7 +238,7 @@ public class ReceivingRequirementFragment extends Fragment implements View.OnCli
         FirebaseMessaging.getInstance().unsubscribeFromTopic("/topics/Receive");
         String requestID = firebaseRTDB.push().getKey();
         UserModel userModel = utilityClass.getUser();
-        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getId()).child(requestID)
+        firebaseRTDB.child("Receive-Blood-Request").child(userModel.getDocumentId()).child(requestID)
                 .setValue(new ReceiveBloodRequestModel(
                         userModel,
                         bloodType,
