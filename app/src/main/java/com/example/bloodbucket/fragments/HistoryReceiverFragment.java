@@ -99,7 +99,6 @@ public class HistoryReceiverFragment extends Fragment implements View.OnClickLis
                 }
             });
         }
-
         getData();
     }
 

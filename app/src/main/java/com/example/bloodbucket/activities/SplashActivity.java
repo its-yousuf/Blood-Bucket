@@ -80,7 +80,7 @@ public class SplashActivity extends AppCompatActivity {
                 }
                 finish();
             }
-        },2000 );
+        },2000);
     }
 
     @Override

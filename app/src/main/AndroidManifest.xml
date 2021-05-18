@@ -41,10 +41,10 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activities.HistoryDonorRequestDetailActivity"></activity>
-        <activity android:name=".activities.DonorDonationActivity" />
-        <activity android:name=".activities.HistoryReceiverRequestDetailActivity" />
-        <activity android:name=".activities.RequestDetailActivity" />
+        <activity android:name=".activities.HistoryDonorRequestDetailActivity" android:screenOrientation="portrait" />
+        <activity android:name=".activities.DonorDonationActivity" android:screenOrientation="portrait" />
+        <activity android:name=".activities.HistoryReceiverRequestDetailActivity" android:screenOrientation="portrait" />
+        <activity android:name=".activities.RequestDetailActivity" android:screenOrientation="portrait" />
 
         <service
             android:name=".service.MyFirebaseMessagingService"
