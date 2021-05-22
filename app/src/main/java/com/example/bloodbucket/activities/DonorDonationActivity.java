@@ -209,9 +209,14 @@ public class DonorDonationActivity extends AppCompatActivity implements View.OnC
 
     private void openLocationInGoogleMap() {
         String[] arr = receiveBloodRequestModel.bloodBankLocationModel.getAddress().split(",");
-        String uri = "http://maps.google.com/maps?q=loc:" + receiveBloodRequestModel.bloodBankLocationModel.getLatitude() + receiveBloodRequestModel.bloodBankLocationModel.getLongitude() + " (" + arr[0] + ")";
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
-        startActivity(intent);
+//        String uri = "http://maps.google.com/maps?q=loc:" + receiveBloodRequestModel.bloodBankLocationModel.getLatitude() + receiveBloodRequestModel.bloodBankLocationModel.getLongitude() + " (" + arr[0] + ")";
+//        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+//        startActivity(intent);
+
+        Uri gmmIntentUri = Uri.parse("geo:" + receiveBloodRequestModel.bloodBankLocationModel.getLatitude() + "," + receiveBloodRequestModel.bloodBankLocationModel.getLongitude() + "?q=" + arr[1].trim());
+        Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+        mapIntent.setPackage("com.google.android.apps.maps");
+        startActivity(mapIntent);
     }
 
     private void showProfileDialog() {
